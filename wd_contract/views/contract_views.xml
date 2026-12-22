@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_wd_contract_list" model="ir.ui.view">
+        <field name="name">wd.contract.list</field>
+        <field name="model">wd.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" default_order="id desc">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner,wd_contract.group_contract_reader"/>
+                <field name="partner_name"/>
+                <field name="category_id"/>
+                <field name="owner_id"/>
+                <field name="signature_status_id"/>
+                <field name="validity_status_id"/>
+                <field name="fulfillment_status_id"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="amount" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wd_contract_form" model="ir.ui.view">
+        <field name="name">wd.contract.form</field>
+        <field name="model">wd.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <!-- 档案状态操作集中在表单头部，模型方法仍负责完整授权与数据校验。 -->
+                <header>
+                    <button name="register" type="object" string="Register" class="btn-primary"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="registration_state != 'draft'"/>
+                    <button name="action_open_owner_transfer" type="object" string="Transfer Owner"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"/>
+                    <button name="action_archive" type="object" string="Archive"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="not active"/>
+                    <button name="action_unarchive" type="object" string="Restore"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="active"/>
+                    <field name="registration_state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Contract name"/></h1>
+                        <div><field name="code" readonly="1"/></div>
+                        <field name="original_contract_number"/>
+                    </div>
+                    <group>
+                        <group string="Parties">
+                            <field name="company_id" readonly="id"/>
+                            <field name="partner_name"/>
+                            <field name="partner_id"/>
+                            <field name="commercial_partner_id" readonly="1"/>
+                        </group>
+                        <group string="Responsibility">
+                            <field name="owner_id" readonly="id"/>
+                            <field name="category_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Business Status">
+                        <group>
+                            <field name="signature_status_id"/>
+                            <field name="validity_status_id"/>
+                        </group>
+                        <group>
+                            <field name="fulfillment_status_id"/>
+                        </group>
+                    </group>
+                    <group string="Financial Reference">
+                        <field name="currency_id"/>
+                        <field name="amount"/>
+                    </group>
+                    <group string="Contract Dates">
+                        <group>
+                            <field name="signature_date"/>
+                            <field name="effective_date"/>
+                            <field name="original_start_date"/>
+                        </group>
+                        <group>
+                            <field name="original_end_date"/>
+                            <field name="current_start_date"/>
+                            <field name="main_end_date"/>
+                        </group>
+                    </group>
+                    <group string="Commercial Terms">
+                        <group>
+                            <field name="renewal_method"/>
+                            <field name="renewal_interval"/>
+                            <field name="renewal_unit"/>
+                            <field name="notice_clause_text"/>
+                        </group>
+                        <group>
+                            <field name="settlement_terms"/>
+                            <field name="summary"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wd_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">wd.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>

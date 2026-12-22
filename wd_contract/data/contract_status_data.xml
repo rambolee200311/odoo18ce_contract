@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 各维度使用稳定语义 key；可编辑展示名和固定卡片映射不改变业务语义。 -->
+        <record id="status_signature_unsigned" model="wd.contract.status">
+            <field name="dimension">signature</field>
+            <field name="semantic_key">unsigned</field>
+            <field name="name">Unsigned</field>
+            <field name="sequence">10</field>
+            <field name="is_default" eval="True"/>
+            <field name="workbench_group_key">pending_signature</field>
+        </record>
+        <record id="status_signature_signed" model="wd.contract.status">
+            <field name="dimension">signature</field>
+            <field name="semantic_key">signed</field>
+            <field name="name">Signed</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="status_validity_verification" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">verification</field>
+            <field name="name">Needs Verification</field>
+            <field name="sequence">10</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="status_validity_pending_effective" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">pending_effective</field>
+            <field name="name">Pending Effectiveness</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="status_validity_valid" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">valid</field>
+            <field name="name">Valid</field>
+            <field name="sequence">30</field>
+            <field name="workbench_group_key">valid_contracts</field>
+        </record>
+        <record id="status_validity_expired" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">expired</field>
+            <field name="name">Expired</field>
+            <field name="sequence">40</field>
+            <field name="workbench_group_key">expired_contracts</field>
+        </record>
+        <record id="status_validity_terminated" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">terminated</field>
+            <field name="name">Terminated</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="status_validity_voided" model="wd.contract.status">
+            <field name="dimension">validity</field>
+            <field name="semantic_key">voided</field>
+            <field name="name">Voided</field>
+            <field name="sequence">60</field>
+            <field name="workbench_group_key">voided_contracts</field>
+        </record>
+        <record id="status_fulfillment_not_started" model="wd.contract.status">
+            <field name="dimension">fulfillment</field>
+            <field name="semantic_key">not_started</field>
+            <field name="name">Not Started</field>
+            <field name="sequence">10</field>
+            <field name="is_default" eval="True"/>
+        </record>
+        <record id="status_fulfillment_in_progress" model="wd.contract.status">
+            <field name="dimension">fulfillment</field>
+            <field name="semantic_key">in_progress</field>
+            <field name="name">In Progress</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="status_fulfillment_completed" model="wd.contract.status">
+            <field name="dimension">fulfillment</field>
+            <field name="semantic_key">completed</field>
+            <field name="name">Completed</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="status_fulfillment_suspended" model="wd.contract.status">
+            <field name="dimension">fulfillment</field>
+            <field name="semantic_key">suspended</field>
+            <field name="name">Suspended</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="status_fulfillment_verification" model="wd.contract.status">
+            <field name="dimension">fulfillment</field>
+            <field name="semantic_key">verification</field>
+            <field name="name">Needs Verification</field>
+            <field name="sequence">50</field>
+        </record>
+    </data>
+</odoo>

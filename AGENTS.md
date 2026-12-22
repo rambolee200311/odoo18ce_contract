@@ -2,11 +2,14 @@
 
 ## 项目状态
 
-- 本项目已形成 SRS v1.0 正式需求基线和 TDD v1.1 技术设计基线，尚未开始模块开发。
+- 本项目已形成 SRS v1.0、Business Decisions v1.0、TDD v1.1 和 Implementation Plan v1.0 正式基线；实施计划已启动。CC-00 已关闭；CC-01 v1.0 已正式关闭并 PASS；CC-02 v1.0 已由用户正式关闭并 PASS；CC-03 v0.1 Draft 已提交评审，尚未实施。
+- CC-01 冻结工作包及执行记录见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-01_IHR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_ATR_v1.0.md`。
+- CC-02 冻结工作包、ATR 和 IHR 分别见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-02_ATR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_IHR_v1.0.md`；CC-02 已正式关闭并 PASS。
+- CC-03 生命周期、续约及变更管理工作包为 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_v0.1.md`；当前仅为 Draft，必须先评审冻结再执行。
 - Odoo 模块技术名称为 `wd_contract`；作者公司为 `beesmart group`；作者为 `lijianqiang`。
 - 需求基线见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.0.md`；已确认业务原则与可在集成验证/UAT 调整的初始规则分别记录于 `docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.0.md`。
 - 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v1.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。
-- 未经用户明确要求，不在本项目中开始实现、安装模块或升级数据库。
+- 后续实施按已批准的 Implementation Plan v1.0 一次性授权范围及各 CC 冻结工作包执行；授权边界外仍须取得用户明确授权。
 
 ## GitHub 仓库配置
 
@@ -83,6 +86,13 @@
 - 开发者验证不能由用户验收替代。
 - 未完成验证的功能必须明确标记 `INCOMPLETE` 或 `BLOCKED`，不得宣称验收通过。
 - 不得通过降低权限要求、修改主数据、删除测试或放宽业务约束使测试通过。
+
+## CC 实施记录规范（Mandatory）
+
+- 每个 CC 实施必须形成独立的自动化测试报告（ATR）和实施记录（IHR），作为该 CC 关闭及状态评审的必备交付物。
+- ATR 记录目标环境/数据库、被测模块版本、确切命令、测试范围、实际用例数与结果、静态/组件检查、失败及重跑历史、未覆盖项和结论。若无自动测试或测试被阻断，须明确记录原因、影响和状态，不得留空或以计划代替结果。
+- IHR 记录实施时间线、实际修改文件/配置、执行命令及数据库目标、服务停止/恢复结果、ORM 数据影响与边界复核、偏差/异常处理、遗留事项和 CC READY/BLOCKED/PASS/INCOMPLETE 结论，并链接对应 ATR。
+- 文件命名使用 `BeeSmart_3PL_Contract_Management_CC-NN_ATR_vX.Y.md` 与 `BeeSmart_3PL_Contract_Management_CC-NN_IHR_vX.Y.md`；不得将实施计划或预期结果写成已执行证据。
 
 ## AI 与第三方组件复用原则（Mandatory）
 

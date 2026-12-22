@@ -1,0 +1,26 @@
+# 使用 Odoo CE 核心模块作为唯一依赖，保持模块可在社区版安装。
+{
+    "name": "BeeSmart Contract Management",
+    "summary": "Manage contract records and foundational access rules",
+    "version": "18.0.2.0.0",
+    "category": "Operations/Contracts",
+    "author": "beesmart group",
+    "license": "LGPL-3",
+    "website": "https://github.com/rambolee200311/odoo18ce_contract",
+    "depends": ["base", "mail", "web"],
+    "data": [
+        "security/security_groups.xml",
+        "security/ir.model.access.csv",
+        "security/contract_rules.xml",
+        "data/ir_sequence.xml",
+        "data/contract_category_data.xml",
+        "data/contract_status_data.xml",
+        "views/contract_views.xml",
+        "views/owner_transfer_wizard_views.xml",
+        "views/configuration_views.xml",
+        "views/contract_menus.xml",
+    ],
+    "installable": True,
+    "application": True,
+    "auto_install": False,
+}

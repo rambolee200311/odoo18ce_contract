@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- 三个业务角色相互独立，不通过 Odoo 系统管理员组自动赋予合同权限。 -->
+    <record id="group_contract_admin" model="res.groups">
+        <field name="name">Contract Administrator</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_contract_owner" model="res.groups">
+        <field name="name">Contract Owner</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_contract_reader" model="res.groups">
+        <field name="name">Authorized Contract Reader</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

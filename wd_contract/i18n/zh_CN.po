@@ -1,0 +1,740 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BeeSmart Contract Management 18.0.1.0.0\n"
+"Language: zh_CN\n"
+"Language-Team: Chinese (Simplified)\n"
+"PO-Revision-Date: 2026-12-22 00:00+0800\n"
+"Last-Translator: BeeSmart\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__name
+msgid "Contract Name"
+msgstr "合同名称"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__code
+msgid "Contract Number"
+msgstr "合同编号"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__owner_id
+#: model:res.groups,name:wd_contract.group_contract_owner
+msgid "Contract Owner"
+msgstr "合同负责人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__category_id
+msgid "Category"
+msgstr "合同分类"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__partner_name
+msgid "Counterparty Name"
+msgstr "对方主体名称"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__partner_id
+msgid "Counterparty Contact"
+msgstr "对方联系人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "商业主体"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__currency_id
+msgid "Currency"
+msgstr "币种"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__amount
+msgid "Amount"
+msgstr "金额"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__registration_state
+msgid "Archive Status"
+msgstr "档案状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__signature_status_id
+msgid "Signature Status"
+msgstr "签署状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__validity_status_id
+msgid "Validity Status"
+msgstr "有效状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__fulfillment_status_id
+msgid "Fulfillment Status"
+msgstr "履约状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__active
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__active
+msgid "Active"
+msgstr "启用"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__name
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__name
+msgid "Name"
+msgstr "名称"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__parent_id
+msgid "Parent Category"
+msgstr "上级分类"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__sequence
+msgid "Sequence"
+msgstr "排序"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__default_warning_days
+msgid "Default Warning Days"
+msgstr "默认预警提前天数"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__business_skill_code
+msgid "Business Skill Code"
+msgstr "Business Skill 标识"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__dimension
+msgid "Dimension"
+msgstr "状态维度"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__semantic_key
+msgid "Semantic Key"
+msgstr "语义标识"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__workbench_group_key
+msgid "Fixed Workbench Group"
+msgstr "固定工作台分组"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__is_default
+msgid "Default for Dimension"
+msgstr "维度默认状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__contract_id
+msgid "Contract"
+msgstr "合同"
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__user_id
+msgid "Shared With"
+msgstr "授权用户"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__granted_by
+msgid "Granted By"
+msgstr "授权人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__granted_at
+msgid "Granted At"
+msgstr "授权时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__revoked_by
+msgid "Revoked By"
+msgstr "撤销人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__revoked_at
+msgid "Revoked At"
+msgstr "撤销时间"
+
+#. module: wd_contract
+#: model:res.groups,name:wd_contract.group_contract_admin
+msgid "Contract Administrator"
+msgstr "合同管理员"
+
+#. module: wd_contract
+#: model:res.groups,name:wd_contract.group_contract_reader
+msgid "Authorized Contract Reader"
+msgstr "授权查阅人员"
+
+#. module: wd_contract
+#: model:ir.ui.menu,name:wd_contract.menu_wd_contract_root
+#: model:ir.actions.act_window,name:wd_contract.action_wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_list
+msgid "Contracts"
+msgstr "合同"
+
+#. module: wd_contract
+#: model:ir.ui.menu,name:wd_contract.menu_wd_contract_records
+msgid "Contract Records"
+msgstr "合同档案"
+
+#. module: wd_contract
+#: model:ir.ui.menu,name:wd_contract.menu_wd_contract_configuration
+msgid "Configuration"
+msgstr "配置"
+
+#. module: wd_contract
+#: model:ir.ui.menu,name:wd_contract.menu_wd_contract_categories
+#: model:ir.actions.act_window,name:wd_contract.action_wd_contract_category
+msgid "Contract Categories"
+msgstr "合同分类"
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_category_list
+
+#. module: wd_contract
+#: model:ir.ui.menu,name:wd_contract.menu_wd_contract_statuses
+#: model:ir.actions.act_window,name:wd_contract.action_wd_contract_status
+msgid "Contract Statuses"
+msgstr "合同状态"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Parties"
+msgstr "合同主体"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Responsibility"
+msgstr "责任归属"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Business Status"
+msgstr "业务状态"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Financial Reference"
+msgstr "金额信息"
+
+#. module: wd_contract
+#: model:ir.model.fields,help:wd_contract.field_wd_contract_category__default_warning_days
+msgid "Default calendar-day warning lead time for contracts in this category."
+msgstr "此分类合同的默认日历日预警提前量。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:84
+msgid "A contract status must match its field dimension."
+msgstr "合同状态必须与字段对应的状态维度一致。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:96
+msgid "Contract numbers are generated by the system."
+msgstr "合同编号由系统生成。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:98
+msgid "A contract must be created as a draft."
+msgstr "合同必须以草稿状态创建。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:101
+msgid "You cannot create a contract outside your allowed companies."
+msgstr "您不能在无权访问的公司中创建合同。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:104
+msgid "Only a contract administrator may assign another owner at creation."
+msgstr "只有合同管理员可以在创建时指派其他负责人。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:107
+msgid "The contract owner must have access to the selected company."
+msgstr "合同负责人必须有权访问所选公司。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:113
+msgid "The contract owner must have an administrator or owner role."
+msgstr "合同负责人必须具有合同管理员或合同负责人角色。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:119
+msgid "The contract number sequence is not configured."
+msgstr "未配置合同编号序列。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:127
+msgid "Contract number, company, and owner cannot be changed by direct write."
+msgstr "合同编号、公司和负责人不能通过直接写入修改。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:131
+msgid "Formal registration is implemented in a later work package."
+msgstr "正式登记将在后续工作包实现。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:137
+msgid "Contract records cannot be deleted."
+msgstr "合同档案不能删除。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_category.py:33
+msgid "Default warning days must be zero or greater."
+msgstr "默认预警提前天数必须为零或正数。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_category.py:39
+msgid "A category used by a contract cannot be deleted; archive it instead."
+msgstr "已被合同使用的分类不能删除，请将其停用。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:33
+msgid "Select an existing contract and active user."
+msgstr "请选择现有合同和启用的用户。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:37
+msgid "The recipient must have access to the contract company."
+msgstr "接收人必须有权访问合同所属公司。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:42
+msgid "The recipient must have a contract business role."
+msgstr "接收人必须具有合同业务角色。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:44
+msgid "You already have direct access to this contract."
+msgstr "您已经可以直接访问此合同。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:63
+msgid "The share record no longer exists."
+msgstr "共享记录已不存在。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:75
+msgid "You cannot share a contract outside your allowed companies."
+msgstr "您不能共享不属于您可访问公司的合同。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:79
+msgid "Only the contract administrator or owner may manage read-only shares."
+msgstr "只有合同管理员或负责人可以管理只读共享。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:86
+msgid "Use the controlled grant_read service to create a share."
+msgstr "请使用受控授权服务创建共享。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:88
+msgid "Share audit fields are assigned by the server."
+msgstr "共享审计字段由系统生成。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:95
+msgid "Use the controlled revoke_read service to update a share."
+msgstr "请使用受控撤销服务更新共享。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:97
+msgid "Only server-authored revocation fields may be written."
+msgstr "仅可写入系统生成的撤销审计字段。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:103
+msgid "Share audit records cannot be deleted."
+msgstr "共享审计记录不能删除。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:67
+msgid "Status dimension and semantic key are immutable."
+msgstr "状态维度和语义标识不可修改。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:80
+msgid "Migrate contracts to another status before archiving this status."
+msgstr "请先将合同迁移至其他状态，再停用此状态。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:94
+msgid "Choose another default status before clearing this default."
+msgstr "请先选择新的默认状态，再取消当前默认值。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:103
+msgid "The default status must remain active."
+msgstr "默认状态必须保持启用。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:113
+msgid "Only one default status is allowed per dimension."
+msgstr "每个状态维度只能有一个默认值。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:125
+msgid "This status cannot map to the selected workbench group."
+msgstr "此状态不能映射到所选工作台分组。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:131
+msgid "A default status cannot be deleted."
+msgstr "默认状态不能删除。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_status.py:142
+msgid "A status used by a contract cannot be deleted; archive it instead."
+msgstr "已被合同使用的状态不能删除，请先迁移合同并停用状态。"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Contract name"
+msgstr "合同名称"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__signature
+msgid "Signature"
+msgstr "签署"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__validity
+msgid "Validity"
+msgstr "有效性"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__fulfillment
+msgid "Fulfillment"
+msgstr "履约"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract__registration_state__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract__registration_state__registered
+msgid "Registered"
+msgstr "已登记"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__valid_contracts
+msgid "Valid Contracts"
+msgstr "有效合同"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__expired_contracts
+msgid "Expired Contracts"
+msgstr "已到期"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__pending_signature
+msgid "Pending Signature"
+msgstr "待签署"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__voided_contracts
+msgid "Voided Contracts"
+msgstr "已作废"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_customer_logistics
+msgid "Customer Logistics Service"
+msgstr "客户物流服务"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_supplier_services
+msgid "Supplier Services"
+msgstr "供应商服务"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_rental
+msgid "Rental"
+msgstr "租赁"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_procurement
+msgid "Procurement"
+msgstr "采购"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_insurance
+msgid "Insurance"
+msgstr "保险"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_nda
+msgid "Non-Disclosure Agreement"
+msgstr "保密协议"
+
+#. module: wd_contract
+#: model:wd.contract.category,name:wd_contract.category_other
+msgid "Other"
+msgstr "其他"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_signature_unsigned
+msgid "Unsigned"
+msgstr "未签署"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_signature_signed
+msgid "Signed"
+msgstr "已签署"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_fulfillment_verification
+msgid "Needs Verification"
+msgstr "待核实"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_validity_pending_effective
+msgid "Pending Effectiveness"
+msgstr "待生效"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_validity_valid
+msgid "Valid"
+msgstr "有效"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_validity_expired
+msgid "Expired"
+msgstr "已到期"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_validity_terminated
+msgid "Terminated"
+msgstr "已终止"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_validity_voided
+msgid "Voided"
+msgstr "已作废"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_fulfillment_not_started
+msgid "Not Started"
+msgstr "未开始"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_fulfillment_in_progress
+msgid "In Progress"
+msgstr "履行中"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_fulfillment_completed
+msgid "Completed"
+msgstr "已完成"
+
+#. module: wd_contract
+#: model:wd.contract.status,name:wd_contract.status_fulfillment_suspended
+msgid "Suspended"
+msgstr "已暂停"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_contract_number
+msgid "Original Contract Number"
+msgstr "原合同编号"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__signature_date
+msgid "Signing Date"
+msgstr "签订日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__effective_date
+msgid "Effective Date"
+msgstr "生效日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_start_date
+msgid "Original Start Date"
+msgstr "原始开始日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_end_date
+msgid "Original End Date"
+msgstr "原始结束日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__current_start_date
+msgid "Current Period Start Date"
+msgstr "当前周期开始日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__main_end_date
+msgid "Main End Date"
+msgstr "主终止日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_method
+msgid "Renewal Method"
+msgstr "续约方式"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_interval
+msgid "Renewal Interval"
+msgstr "续约周期数值"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_unit
+msgid "Renewal Unit"
+msgstr "续约周期单位"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__notice_clause_text
+msgid "Renewal Notice Clause"
+msgstr "续约通知条款"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__settlement_terms
+msgid "Settlement and Payment Terms"
+msgstr "结算及付款条件"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__summary
+msgid "Contract Summary"
+msgstr "合同概要"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__notes
+msgid "Internal Notes"
+msgstr "内部备注"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_owner_transfer_wizard__new_owner_id
+msgid "New Contract Owner"
+msgstr "新合同负责人"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+msgid "Transfer Contract Owner"
+msgstr "转移合同负责人"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Register"
+msgstr "正式登记"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+msgid "Transfer Owner"
+msgstr "转移负责人"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Archive"
+msgstr "归档"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Restore"
+msgstr "恢复"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Commercial Terms"
+msgstr "商务条款"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Contract Dates"
+msgstr "合同日期"
+
+#. module: wd_contract
+msgid "Complete contract archive information"
+msgstr "补全合同档案信息"
+
+#. module: wd_contract
+msgid "Contractarchief aanvullen"
+msgstr "补全合同档案信息"
+
+#. module: wd_contract
+msgid "Signing date"
+msgstr "签订日期"
+
+#. module: wd_contract
+msgid "Effective date"
+msgstr "生效日期"
+
+#. module: wd_contract
+msgid "Original start date"
+msgstr "原始开始日期"
+
+#. module: wd_contract
+msgid "Original end date"
+msgstr "原始结束日期"
+
+#. module: wd_contract
+msgid "Main end date"
+msgstr "主终止日期"
+
+#. module: wd_contract
+msgid "Contract attachment"
+msgstr "合同附件"
+
+#. module: wd_contract
+msgid "Complete these required fields before registration: %s"
+msgstr "正式登记前请补全以下必填项：%s"
+
+#. module: wd_contract
+msgid "Only the assigned contract owner or a contract administrator may register."
+msgstr "仅当前合同负责人或合同管理员可以正式登记。"
+
+#. module: wd_contract
+msgid "Registered contracts must retain all seven required fields: %s"
+msgstr "正式登记合同必须持续保留七项必填信息：%s"
+
+#. module: wd_contract
+msgid "Use the controlled registration action to change archive status."
+msgstr "请使用受控登记操作变更档案状态。"
+
+#. module: wd_contract
+msgid "Only the assigned contract owner or a contract administrator may transfer ownership."
+msgstr "仅当前合同负责人或合同管理员可以转移负责人。"
+
+#. module: wd_contract
+msgid "The new owner must be active, have a contract business role, and access this company."
+msgstr "新负责人必须处于启用状态、拥有合同业务角色并可访问该公司。"
+
+#. module: wd_contract
+msgid "Verify the following archive information, or complete this activity with a note when an item is not applicable."
+msgstr "请核实以下档案信息；如某项不适用，可在完成此活动时填写说明。"
+
+#. module: wd_contract
+msgid "No archive information is currently missing. Complete this activity to confirm the review."
+msgstr "当前没有缺失档案信息。请完成此活动以确认核查结果。"
+
+#. module: wd_contract
+msgid "Duplicate archive follow-ups were consolidated into the existing activity."
+msgstr "重复的档案补充待办已合并至现有活动。"
+
+#. module: wd_contract
+msgid "Duplicate archive follow-ups were consolidated during owner transfer."
+msgstr "转移负责人时，重复的档案补充待办已合并。"
+
+#. module: wd_contract
+msgid "The open archive completion activity was reassigned from %s to %s."
+msgstr "未完成的档案补充活动已从 %s 转交给 %s。"
+
+#. module: wd_contract
+msgid "Contract archive registered."
+msgstr "合同档案已正式登记。"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__share_ids
+msgid "Read-only Shares"
+msgstr "只读共享"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+msgid "Cancel"
+msgstr "取消"

@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wd_contract_admin,wd.contract admin,model_wd_contract,group_contract_admin,1,1,1,0
+access_wd_contract_owner,wd.contract owner,model_wd_contract,group_contract_owner,1,1,1,0
+access_wd_contract_reader,wd.contract reader,model_wd_contract,group_contract_reader,1,0,0,0
+access_wd_contract_category_admin,wd.contract.category admin,model_wd_contract_category,group_contract_admin,1,1,1,1
+access_wd_contract_category_owner,wd.contract.category owner,model_wd_contract_category,group_contract_owner,1,0,0,0
+access_wd_contract_category_reader,wd.contract.category reader,model_wd_contract_category,group_contract_reader,1,0,0,0
+access_wd_contract_status_admin,wd.contract.status admin,model_wd_contract_status,group_contract_admin,1,1,1,1
+access_wd_contract_status_owner,wd.contract.status owner,model_wd_contract_status,group_contract_owner,1,0,0,0
+access_wd_contract_status_reader,wd.contract.status reader,model_wd_contract_status,group_contract_reader,1,0,0,0
+access_wd_contract_share_admin,wd.contract.share admin service,model_wd_contract_share,group_contract_admin,1,1,1,0
+access_wd_contract_share_owner,wd.contract.share owner service,model_wd_contract_share,group_contract_owner,1,1,1,0
+access_wd_contract_share_reader,wd.contract.share reader,model_wd_contract_share,group_contract_reader,1,0,0,0
+access_wd_contract_owner_transfer_wizard_admin,wd.contract.owner.transfer wizard admin,model_wd_contract_owner_transfer_wizard,group_contract_admin,1,1,1,1
+access_wd_contract_owner_transfer_wizard_owner,wd.contract.owner.transfer wizard owner,model_wd_contract_owner_transfer_wizard,group_contract_owner,1,1,1,1

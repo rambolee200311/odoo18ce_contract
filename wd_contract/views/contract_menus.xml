@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- CC-01 只提供基础档案入口；合同工作台默认首页留待后续工作包实现。 -->
+    <menuitem id="menu_wd_contract_root" name="Contracts" sequence="30"
+              groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+    <menuitem id="menu_wd_contract_records" name="Contract Records" parent="menu_wd_contract_root"
+              action="action_wd_contract" sequence="10"
+              groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+    <menuitem id="menu_wd_contract_configuration" name="Configuration" parent="menu_wd_contract_root"
+              sequence="90" groups="group_contract_admin"/>
+    <menuitem id="menu_wd_contract_categories" name="Contract Categories"
+              parent="menu_wd_contract_configuration" action="action_wd_contract_category"
+              sequence="10" groups="group_contract_admin"/>
+    <menuitem id="menu_wd_contract_statuses" name="Contract Statuses"
+              parent="menu_wd_contract_configuration" action="action_wd_contract_status"
+              sequence="20" groups="group_contract_admin"/>
+</odoo>

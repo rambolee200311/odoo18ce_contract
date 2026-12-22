@@ -1,0 +1,421 @@
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools import html_escape
+from odoo.addons.mail.models.mail_activity_mixin import MailActivityMixin
+
+
+# 仅受控档案服务持有这些进程内令牌；普通 RPC 无法伪造对象身份。
+_REGISTRATION_CAPABILITY = object()
+_OWNER_TRANSFER_CAPABILITY = object()
+_ARCHIVE_ACTIVITY_SUMMARIES = (
+    "Complete contract archive information",
+    "补全合同档案信息",
+    "Contractarchief aanvullen",
+)
+
+
+class WdContract(models.Model):
+    _name = "wd.contract"
+    _description = "Contract"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _check_company_auto = True
+    _order = "id desc"
+
+    _sql_constraints = [
+        ("code_uniq", "unique(code)", "The contract number must be globally unique."),
+    ]
+
+    # 档案字段只保存用户提供或确认的事实；日期与条款缺失时不自动推断。
+    name = fields.Char(string="Contract Name", tracking=True)
+    code = fields.Char(string="Contract Number", required=True, readonly=True, copy=False, index=True)
+    company_id = fields.Many2one(
+        "res.company", string="Company", required=True, index=True, default=lambda self: self.env.company
+    )
+    owner_id = fields.Many2one(
+        "res.users", string="Contract Owner", required=True, index=True, tracking=True,
+        default=lambda self: self.env.user,
+    )
+    category_id = fields.Many2one("wd.contract.category", string="Category", ondelete="restrict", index=True)
+    partner_name = fields.Char(string="Counterparty Name")
+    partner_id = fields.Many2one(
+        "res.partner", string="Counterparty Contact", ondelete="restrict", check_company=True
+    )
+    commercial_partner_id = fields.Many2one(
+        "res.partner", string="Commercial Entity", related="partner_id.commercial_partner_id", store=True, readonly=True
+    )
+    currency_id = fields.Many2one(
+        "res.currency", string="Currency", required=True, default=lambda self: self._default_eur_currency()
+    )
+    amount = fields.Monetary(string="Amount", currency_field="currency_id", tracking=True)
+    original_contract_number = fields.Char(string="Original Contract Number", tracking=True)
+    signature_date = fields.Date(string="Signing Date", tracking=True)
+    effective_date = fields.Date(string="Effective Date", tracking=True)
+    original_start_date = fields.Date(string="Original Start Date", tracking=True)
+    original_end_date = fields.Date(string="Original End Date", tracking=True)
+    current_start_date = fields.Date(string="Current Period Start Date", tracking=True)
+    main_end_date = fields.Date(string="Main End Date", tracking=True)
+    renewal_method = fields.Char(string="Renewal Method", tracking=True)
+    renewal_interval = fields.Integer(string="Renewal Interval", tracking=True)
+    renewal_unit = fields.Char(string="Renewal Unit", tracking=True)
+    notice_clause_text = fields.Text(string="Renewal Notice Clause", tracking=True)
+    settlement_terms = fields.Text(string="Settlement and Payment Terms", tracking=True)
+    summary = fields.Text(string="Contract Summary", tracking=True)
+    notes = fields.Text(string="Internal Notes", tracking=True)
+    registration_state = fields.Selection(
+        [("draft", "Draft"), ("registered", "Registered")],
+        string="Archive Status",
+        default="draft",
+        required=True,
+        readonly=True,
+        copy=False,
+        tracking=True,
+    )
+    signature_status_id = fields.Many2one(
+        "wd.contract.status", string="Signature Status", required=True, ondelete="restrict", tracking=True,
+        default=lambda self: self._default_status("signature"),
+    )
+    validity_status_id = fields.Many2one(
+        "wd.contract.status", string="Validity Status", required=True, ondelete="restrict", tracking=True,
+        default=lambda self: self._default_status("validity"),
+    )
+    fulfillment_status_id = fields.Many2one(
+        "wd.contract.status", string="Fulfillment Status", required=True, ondelete="restrict", tracking=True,
+        default=lambda self: self._default_status("fulfillment"),
+    )
+    share_ids = fields.One2many("wd.contract.share", "contract_id", string="Read-only Shares", copy=False)
+    active = fields.Boolean(string="Active", default=True, index=True)
+
+    _REGISTRATION_REQUIRED_FIELDS = (
+        "name", "category_id", "company_id", "partner_name", "owner_id", "currency_id", "signature_status_id"
+    )
+    _ARCHIVE_COMPLETENESS_FIELDS = {
+        "signature_date", "effective_date", "original_start_date", "original_end_date", "main_end_date"
+    }
+
+    @api.model
+    def _default_eur_currency(self):
+        # 新档案默认引用既有 EUR 币种记录，不创建或修改币种主数据。
+        return self.env["res.currency"].search([("name", "=", "EUR"), ("active", "=", True)], limit=1)
+
+    @api.model
+    def _default_status(self, dimension):
+        # 三个状态字段分别选取各自维度的预置默认值，绝不混用状态语义。
+        return self.env["wd.contract.status"].search(
+            [("dimension", "=", dimension), ("is_default", "=", True), ("active", "=", True)], limit=1
+        )
+
+    @api.constrains("signature_status_id", "validity_status_id", "fulfillment_status_id")
+    def _check_status_dimensions(self):
+        # Many2one 引用必须与各自状态维度相符，避免 RPC 跨维度写入状态。
+        expected = {
+            "signature_status_id": "signature",
+            "validity_status_id": "validity",
+            "fulfillment_status_id": "fulfillment",
+        }
+        for record in self:
+            for field_name, dimension in expected.items():
+                status = record[field_name]
+                if status and status.dimension != dimension:
+                    raise ValidationError(self.env._("A contract status must match its field dimension."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self.check_access("create")
+        prepared = []
+        allowed_company_ids = self.env.user.company_ids.ids
+        is_admin = self.env.user.has_group("wd_contract.group_contract_admin")
+        for incoming in vals_list:
+            vals = dict(incoming)
+            supplied_code = vals.pop("code", False)
+            if supplied_code:
+                raise AccessError(self.env._("Contract numbers are generated by the system."))
+            if vals.get("registration_state", "draft") != "draft":
+                raise AccessError(self.env._("A contract must be created as a draft."))
+            company_id = vals.get("company_id") or self.env.company.id
+            if company_id not in allowed_company_ids:
+                raise AccessError(self.env._("You cannot create a contract outside your allowed companies."))
+            owner_id = vals.get("owner_id") or self.env.uid
+            if owner_id != self.env.uid and not is_admin:
+                raise AccessError(self.env._("Only a contract administrator may assign another owner at creation."))
+            owner = self.env["res.users"].browse(owner_id).exists()
+            if not owner or not owner.active or company_id not in owner.company_ids.ids:
+                raise ValidationError(self.env._("The contract owner must have access to the selected company."))
+            owner_has_business_role = bool(
+                owner.groups_id & self.env.ref("wd_contract.group_contract_admin")
+                or owner.groups_id & self.env.ref("wd_contract.group_contract_owner")
+            )
+            if not owner_has_business_role:
+                raise ValidationError(self.env._("The contract owner must have an administrator or owner role."))
+            vals["company_id"] = company_id
+            vals["owner_id"] = owner_id
+            vals["registration_state"] = "draft"
+            vals["code"] = self.env["ir.sequence"].next_by_code("wd.contract")
+            if not vals["code"]:
+                raise UserError(self.env._("The contract number sequence is not configured."))
+            prepared.append(vals)
+        return super().create(prepared)
+
+    def _get_registration_missing_fields(self, proposed_vals=None):
+        """Validate seven registration facts using current or proposed ORM values."""
+        self.ensure_one()
+        proposed_vals = proposed_vals or {}
+        labels = {
+            "name": "Contract Name",
+            "category_id": "Category",
+            "company_id": "Company",
+            "partner_name": "Counterparty Name",
+            "owner_id": "Contract Owner",
+            "currency_id": "Currency",
+            "signature_status_id": "Signature Status",
+        }
+        missing = []
+        for field_name in self._REGISTRATION_REQUIRED_FIELDS:
+            field = self._fields[field_name]
+            raw_value = proposed_vals.get(field_name, self[field_name])
+            if field.type == "many2one":
+                if hasattr(raw_value, "_name"):
+                    value = raw_value
+                else:
+                    value = self.env[field.comodel_name].browse(raw_value).exists() if raw_value else False
+            else:
+                value = raw_value
+            is_missing = not value
+            if field_name in ("name", "partner_name"):
+                is_missing = not str(value or "").strip()
+            elif field_name == "category_id" and value:
+                is_missing = not value.active
+            elif field_name == "currency_id" and value:
+                is_missing = not value.active
+            elif field_name == "owner_id" and value:
+                is_missing = (
+                    not value.active
+                    or self.company_id.id not in value.company_ids.ids
+                    or not bool(
+                        value.groups_id & self.env.ref("wd_contract.group_contract_admin")
+                        or value.groups_id & self.env.ref("wd_contract.group_contract_owner")
+                    )
+                )
+            elif field_name == "signature_status_id" and value:
+                is_missing = not value.active or value.dimension != "signature"
+            if is_missing:
+                missing.append(self.env._(labels[field_name]))
+        return missing
+
+    def register(self):
+        """Register a complete draft; registration and its single follow-up are atomic."""
+        self.ensure_one()
+        self.check_access("write")
+        if not (
+            self.env.user.has_group("wd_contract.group_contract_admin")
+            or (
+                self.env.user.has_group("wd_contract.group_contract_owner")
+                and self.owner_id == self.env.user
+            )
+        ):
+            raise AccessError(self.env._("Only the assigned contract owner or a contract administrator may register."))
+        if self.registration_state == "registered":
+            return True
+        missing = self._get_registration_missing_fields()
+        if missing:
+            raise ValidationError(
+                self.env._("Complete these required fields before registration: %s", ", ".join(missing))
+            )
+        self.with_context(_wd_contract_registration_capability=_REGISTRATION_CAPABILITY).write(
+            {"registration_state": "registered"}
+        )
+        # 用带作者与时间的 Chatter 事件明确留痕，避免登记审计依赖客户端 tracking 汇总时机。
+        self.message_post(body=self.env._("Contract archive registered."), subtype_xmlid="mail.mt_note")
+        self._sync_archive_completion_activity(create_if_missing=True)
+        return True
+
+    def _get_archive_completeness_missing(self):
+        """Return date/attachment gaps without inferring any contract facts."""
+        self.ensure_one()
+        missing = []
+        date_labels = {
+            "signature_date": "Signing date",
+            "effective_date": "Effective date",
+            "original_start_date": "Original start date",
+            "original_end_date": "Original end date",
+            "main_end_date": "Main end date",
+        }
+        for field_name, label in date_labels.items():
+            if not self[field_name]:
+                missing.append(self.env._(label))
+        attachments = self.message_ids.mapped("attachment_ids")
+        if not attachments:
+            attachments = self.env["ir.attachment"].search(
+                [("res_model", "=", self._name), ("res_id", "=", self.id)], limit=1
+            )
+        if not attachments:
+            missing.append(self.env._("Contract attachment"))
+        return missing
+
+    def _find_archive_completion_activities(self):
+        self.ensure_one()
+        model = self.env["ir.model"]._get(self._name)
+        activity_type = self.env.ref("mail.mail_activity_data_todo")
+        return self.env["mail.activity"].search(
+            [
+                ("res_model_id", "=", model.id),
+                ("res_id", "=", self.id),
+                ("activity_type_id", "=", activity_type.id),
+                ("summary", "in", list(_ARCHIVE_ACTIVITY_SUMMARIES)),
+            ],
+            order="id",
+        )
+
+    def _sync_archive_completion_activity(self, create_if_missing=False):
+        """Keep one open activity for missing facts; its completion feedback is the history."""
+        activity_model = self.env["mail.activity"]
+        model = self.env["ir.model"]._get(self._name)
+        activity_type = self.env.ref("mail.mail_activity_data_todo")
+        for contract in self:
+            if contract.registration_state != "registered":
+                continue
+            missing = contract._get_archive_completeness_missing()
+            activities = contract._find_archive_completion_activities()
+            activity = activities[:1]
+            if len(activities) > 1:
+                # 兼容历史重复数据：保留最早的一条，其余以活动反馈方式留痕后完成。
+                (activities - activity).action_feedback(
+                    feedback=self.env._("Duplicate archive follow-ups were consolidated into the existing activity.")
+                )
+            labels = "<li>%s</li>" % "</li><li>".join(html_escape(item) for item in missing)
+            note = (
+                "<p>%s</p><ul>%s</ul>"
+                % (
+                    html_escape(self.env._("Verify the following archive information, or complete this activity with a note when an item is not applicable.")),
+                    labels,
+                )
+            ) if missing else html_escape(self.env._("No archive information is currently missing. Complete this activity to confirm the review."))
+            if activity:
+                activity.write({"note": note, "user_id": contract.owner_id.id})
+            elif missing and create_if_missing:
+                activity_model.create(
+                    {
+                        "activity_type_id": activity_type.id,
+                        "res_model_id": model.id,
+                        "res_id": contract.id,
+                        "user_id": contract.owner_id.id,
+                        "summary": self.env._(_ARCHIVE_ACTIVITY_SUMMARIES[0]),
+                        "date_deadline": fields.Date.context_today(self),
+                        "note": note,
+                    }
+                )
+        return True
+
+    def change_owner(self, new_owner_id):
+        """Transfer ownership with server validation and reassign the existing open follow-up."""
+        self.ensure_one()
+        self.check_access("write")
+        is_admin = self.env.user.has_group("wd_contract.group_contract_admin")
+        is_current_owner = (
+            self.env.user.has_group("wd_contract.group_contract_owner") and self.owner_id == self.env.user
+        )
+        if not (is_admin or is_current_owner):
+            raise AccessError(self.env._("Only the assigned contract owner or a contract administrator may transfer ownership."))
+        target = self.env["res.users"].browse(new_owner_id).exists()
+        valid_target = bool(
+            target
+            and target.active
+            and self.company_id.id in target.company_ids.ids
+            and (
+                target.groups_id & self.env.ref("wd_contract.group_contract_owner")
+                or target.groups_id & self.env.ref("wd_contract.group_contract_admin")
+            )
+        )
+        if not valid_target:
+            raise ValidationError(self.env._("The new owner must be active, have a contract business role, and access this company."))
+        old_owner = self.owner_id
+        if target == old_owner:
+            return True
+        activities = self._find_archive_completion_activities()
+        if activities:
+            # 先在原负责人仍可访问合同期间交接活动，兼容 mail.activity 的订阅回调权限检查。
+            activities[:1].write({"user_id": target.id})
+            (activities[1:]).action_feedback(
+                feedback=self.env._("Duplicate archive follow-ups were consolidated during owner transfer.")
+            )
+            self.message_post(
+                body=self.env._("The open archive completion activity was reassigned from %s to %s.",
+                                html_escape(old_owner.name), html_escape(target.name)),
+                subtype_xmlid="mail.mt_note",
+            )
+        self.with_context(_wd_contract_owner_transfer_capability=_OWNER_TRANSFER_CAPABILITY).write(
+            {"owner_id": target.id}
+        )
+        return True
+
+    def action_open_owner_transfer(self):
+        """Open the transient owner chooser after checking access on the target contract."""
+        self.ensure_one()
+        self.check_access("write")
+        allowed_actor = self.env.user.has_group("wd_contract.group_contract_admin") or (
+            self.env.user.has_group("wd_contract.group_contract_owner") and self.owner_id == self.env.user
+        )
+        if not allowed_actor:
+            raise AccessError(self.env._("Only the assigned contract owner or a contract administrator may transfer ownership."))
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Transfer Contract Owner"),
+            "res_model": "wd.contract.owner.transfer.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_contract_id": self.id},
+        }
+
+    def write(self, vals):
+        # 普通 ORM/RPC 不得改变编号/公司/负责人或登记状态；已登记档案持续校验七项必填。
+        protected_fields = {"code", "company_id", "owner_id"}
+        registration_capability = self.env.context.get("_wd_contract_registration_capability") is _REGISTRATION_CAPABILITY
+        owner_transfer_capability = self.env.context.get("_wd_contract_owner_transfer_capability") is _OWNER_TRANSFER_CAPABILITY
+        if "registration_state" in vals and not (
+            registration_capability
+            and set(vals) == {"registration_state"}
+            and vals["registration_state"] == "registered"
+            and all(record.registration_state == "draft" for record in self)
+        ):
+            raise AccessError(self.env._("Use the controlled registration action to change archive status."))
+        if protected_fields & set(vals) and not (
+            owner_transfer_capability and set(vals) == {"owner_id"}
+        ):
+            raise AccessError(self.env._("Contract number, company, and owner cannot be changed by direct write."))
+        for record in self.filtered(lambda item: item.registration_state == "registered"):
+            missing = record._get_registration_missing_fields(vals)
+            if missing:
+                raise ValidationError(
+                    self.env._("Registered contracts must retain all seven required fields: %s", ", ".join(missing))
+                )
+        if vals.get("active") is False:
+            # Odoo 18 邮件活动 mixin 的 write 会 sudo 删除所有活动；这里只绕过该破坏性副作用。
+            # 其余字段仍走完整继承链，active 则由 ACL/记录规则保护的基础 ORM write 保存。
+            other_values = {key: value for key, value in vals.items() if key != "active"}
+            if other_values:
+                super().write(other_values)
+            result = super(MailActivityMixin, self).write({"active": False})
+        else:
+            result = super().write(vals)
+        if not owner_transfer_capability and self._ARCHIVE_COMPLETENESS_FIELDS & set(vals):
+            self.filtered(lambda item: item.registration_state == "registered")._sync_archive_completion_activity(
+                create_if_missing=True
+            )
+        return result
+
+    def unlink(self):
+        # 合同档案及全局编号按基线保留，业务角色只能归档或作废。
+        self.check_access("unlink")
+        raise UserError(self.env._("Contract records cannot be deleted."))
+
+    def toggle_active(self):
+        """Preserve Odoo archive semantics without the mail mixin's activity deletion."""
+        # MailActivityMixin.toggle_active 会删除记录上的所有待办；合同归档要求保留活动历史。
+        # 直接对 active 做权限受控的 ORM write，仍由本模型 ACL、记录规则和 write 校验兜底。
+        self.check_access("write")
+        to_archive = self.filtered("active")
+        if to_archive:
+            to_archive.write({"active": False})
+        to_restore = self - to_archive
+        if to_restore:
+            to_restore.write({"active": True})
+        return True

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 七类初始配置服务于首期档案分类，用户后续可维护显示名、层级和提醒天数。 -->
+        <record id="category_customer_logistics" model="wd.contract.category">
+            <field name="name">Customer Logistics Service</field>
+            <field name="sequence">10</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_supplier_services" model="wd.contract.category">
+            <field name="name">Supplier Services</field>
+            <field name="sequence">20</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_rental" model="wd.contract.category">
+            <field name="name">Rental</field>
+            <field name="sequence">30</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_procurement" model="wd.contract.category">
+            <field name="name">Procurement</field>
+            <field name="sequence">40</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_insurance" model="wd.contract.category">
+            <field name="name">Insurance</field>
+            <field name="sequence">50</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_nda" model="wd.contract.category">
+            <field name="name">Non-Disclosure Agreement</field>
+            <field name="sequence">60</field>
+            <field name="default_warning_days">30</field>
+        </record>
+        <record id="category_other" model="wd.contract.category">
+            <field name="name">Other</field>
+            <field name="sequence">70</field>
+            <field name="default_warning_days">30</field>
+        </record>
+    </data>
+</odoo>

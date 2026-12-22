@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- 基础配置视图仅供合同管理员维护，普通业务用户只读引用数据。 -->
+    <record id="view_wd_contract_category_list" model="ir.ui.view">
+        <field name="name">wd.contract.category.list</field>
+        <field name="model">wd.contract.category</field>
+        <field name="arch" type="xml">
+            <list string="Contract Categories" default_order="sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="default_warning_days"/>
+                <field name="business_skill_code" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wd_contract_category_form" model="ir.ui.view">
+        <field name="name">wd.contract.category.form</field>
+        <field name="model">wd.contract.category</field>
+        <field name="arch" type="xml">
+            <form string="Contract Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="parent_id"/>
+                        <field name="sequence"/>
+                        <field name="default_warning_days"/>
+                        <field name="business_skill_code"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_wd_contract_category" model="ir.actions.act_window">
+        <field name="name">Contract Categories</field>
+        <field name="res_model">wd.contract.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_wd_contract_status_list" model="ir.ui.view">
+        <field name="name">wd.contract.status.list</field>
+        <field name="model">wd.contract.status</field>
+        <field name="arch" type="xml">
+            <list string="Contract Statuses" default_order="dimension, sequence, name">
+                <field name="sequence" widget="handle"/>
+                <field name="dimension"/>
+                <field name="semantic_key" readonly="1"/>
+                <field name="name"/>
+                <field name="workbench_group_key"/>
+                <field name="is_default"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wd_contract_status_form" model="ir.ui.view">
+        <field name="name">wd.contract.status.form</field>
+        <field name="model">wd.contract.status</field>
+        <field name="arch" type="xml">
+            <form string="Contract Status">
+                <sheet>
+                    <group>
+                        <field name="dimension" readonly="id"/>
+                        <field name="semantic_key" readonly="1"/>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="workbench_group_key"/>
+                        <field name="is_default"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_wd_contract_status" model="ir.actions.act_window">
+        <field name="name">Contract Statuses</field>
+        <field name="res_model">wd.contract.status</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
