@@ -174,4 +174,60 @@
         <field name="groups" eval="[(4, ref('group_contract_reader'))]"/>
     </record>
 
+    <!-- 预警与风险都必须同时落在允许公司和父合同可见范围内。 -->
+    <record id="rule_contract_warning_company" model="ir.rule">
+        <field name="name">Contract warnings: allowed companies</field>
+        <field name="model_id" ref="model_wd_contract_warning"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="rule_contract_warning_admin" model="ir.rule">
+        <field name="name">Contract warnings: administrator</field>
+        <field name="model_id" ref="model_wd_contract_warning"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_contract_admin'))]"/>
+    </record>
+    <record id="rule_contract_warning_service" model="ir.rule">
+        <field name="name">Contract warnings: lifecycle service</field>
+        <field name="model_id" ref="model_wd_contract_warning"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_contract_lifecycle_service'))]"/>
+    </record>
+    <record id="rule_contract_warning_owner" model="ir.rule">
+        <field name="name">Contract warnings: owner or shared reader</field>
+        <field name="model_id" ref="model_wd_contract_warning"/>
+        <field name="domain_force">['|', ('contract_id.owner_id', '=', user.id), ('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_owner'))]"/>
+    </record>
+    <record id="rule_contract_warning_reader" model="ir.rule">
+        <field name="name">Contract warnings: explicitly shared reader</field>
+        <field name="model_id" ref="model_wd_contract_warning"/>
+        <field name="domain_force">[('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_reader'))]"/>
+    </record>
+    <record id="rule_contract_risk_company" model="ir.rule">
+        <field name="name">Contract risks: allowed companies</field>
+        <field name="model_id" ref="model_wd_contract_risk"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="rule_contract_risk_admin" model="ir.rule">
+        <field name="name">Contract risks: administrator</field>
+        <field name="model_id" ref="model_wd_contract_risk"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_contract_admin'))]"/>
+    </record>
+    <record id="rule_contract_risk_owner" model="ir.rule">
+        <field name="name">Contract risks: owner or shared reader</field>
+        <field name="model_id" ref="model_wd_contract_risk"/>
+        <field name="domain_force">['|', ('contract_id.owner_id', '=', user.id), ('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_owner'))]"/>
+    </record>
+    <record id="rule_contract_risk_reader" model="ir.rule">
+        <field name="name">Contract risks: explicitly shared reader</field>
+        <field name="model_id" ref="model_wd_contract_risk"/>
+        <field name="domain_force">[('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_reader'))]"/>
+    </record>
+
 </odoo>

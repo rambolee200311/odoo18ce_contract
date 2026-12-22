@@ -475,6 +475,8 @@ msgstr "Geheimhoudingsovereenkomst"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_other
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__other
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__other
 msgid "Other"
 msgstr "Overig"
 
@@ -525,8 +527,9 @@ msgstr "Niet gestart"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_in_progress
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__in_progress
 msgid "In Progress"
-msgstr "In uitvoering"
+msgstr "In behandeling"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_completed
@@ -1392,3 +1395,467 @@ msgstr "Contractbijlagen kunnen niet worden verwijderd."
 #. module: wd_contract
 msgid "A document version already exists."
 msgstr "Deze documentversie bestaat al."
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_notice_deadline
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_notice
+msgid "Contractual Non-Renewal Notice Deadline"
+msgstr "Contractuele uiterste datum voor kennisgeving van niet-verlenging"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__warning_advance_days
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_days
+msgid "Expiry Reminder Lead Days"
+msgstr "Voorlooptijd voor einddatumherinnering"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__alert_recipient_ids
+msgid "Additional Alert Recipients"
+msgstr "Aanvullende meldingsontvangers"
+
+#. module: wd_contract
+msgid "Warning Items"
+msgstr "Waarschuwingsitems"
+
+#. module: wd_contract
+msgid "Performance Risks"
+msgstr "Uitvoeringsrisico's"
+
+#. module: wd_contract
+msgid "Warning Item"
+msgstr "Waarschuwingsitem"
+
+#. module: wd_contract
+msgid "Mark Handled"
+msgstr "Markeren als afgehandeld"
+
+#. module: wd_contract
+msgid "Cancel Item"
+msgstr "Item annuleren"
+
+#. module: wd_contract
+msgid "Business Item"
+msgstr "Bedrijfsitem"
+
+#. module: wd_contract
+msgid "Notification Progress"
+msgstr "Meldingsvoortgang"
+
+#. module: wd_contract
+msgid "Handling"
+msgstr "Afhandeling"
+
+#. module: wd_contract
+msgid "Performance Risk"
+msgstr "Uitvoeringsrisico"
+
+#. module: wd_contract
+msgid "Start Handling"
+msgstr "Afhandeling starten"
+
+#. module: wd_contract
+msgid "Mark Resolved"
+msgstr "Markeren als opgelost"
+
+#. module: wd_contract
+msgid "Close Risk"
+msgstr "Risico sluiten"
+
+#. module: wd_contract
+msgid "Verified Risk Facts"
+msgstr "Geverifieerde risicofeiten"
+
+#. module: wd_contract
+msgid "Responsibility and Follow-up"
+msgstr "Verantwoordelijkheid en opvolging"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__title
+msgid "Risk Title"
+msgstr "Risicotitel"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__description
+msgid "Verified Facts"
+msgstr "Geverifieerde feiten"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_reference
+msgid "Source Clause or Evidence"
+msgstr "Bronclausule of bewijs"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_document_id
+msgid "Source Contract File"
+msgstr "Broncontractbestand"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__discovered_date
+msgid "Discovered Date"
+msgstr "Ontdekkingsdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__risk_level
+msgid "Internal Priority"
+msgstr "Interne prioriteit"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__responsible_user_id
+msgid "Risk Responsible"
+msgstr "Risicoverantwoordelijke"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__next_action
+msgid "Next Action"
+msgstr "Volgende actie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__target_date
+msgid "Target Date"
+msgstr "Streefdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__state
+msgid "Handling Status"
+msgstr "Afhandelingsstatus"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__resolution_note
+msgid "Resolution Note"
+msgstr "Oplossingsnotitie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__closure_note
+msgid "Closure Reason"
+msgstr "Reden van sluiting"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_open
+msgid "Open Risk"
+msgstr "Openstaand risico"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_overdue
+msgid "Handling Overdue"
+msgstr "Afhandeling te laat"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__source_key
+msgid "Business Item Key"
+msgstr "Sleutel van het bedrijfsitem"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__warning_type
+msgid "Item Type"
+msgstr "Itemtype"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__title
+msgid "Title"
+msgstr "Titel"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__description
+msgid "Details"
+msgstr "Details"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_date
+msgid "Handling Deadline"
+msgstr "Uiterste afhandelingsdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome
+msgid "Handling Result"
+msgstr "Afhandelingsresultaat"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome_note
+msgid "Handling Note"
+msgstr "Afhandelingsnotitie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancel_reason
+msgid "Cancellation Reason"
+msgstr "Reden van annulering"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancel_reason
+msgid "System Cancellation Cause"
+msgstr "Reden van systeemannulering"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancelled
+msgid "Cancelled by System"
+msgstr "Door systeem geannuleerd"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_notified_at
+msgid "Advance Reminder Sent At"
+msgstr "Tijdstip van voorafgaande herinnering"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_notified_at
+msgid "Deadline Reminder Sent At"
+msgstr "Tijdstip van herinnering op de uiterste datum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__initial_notified_at
+msgid "Initial Candidate Reminder Sent At"
+msgstr "Tijdstip van eerste herinnering voor kandidaatverlenging"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__followup_notified_at
+msgid "Candidate Follow-up Sent At"
+msgstr "Tijdstip van opvolgherinnering voor kandidaatverlenging"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__last_notification_error
+msgid "Last Notification Error"
+msgstr "Laatste meldingsfout"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_by
+msgid "Handled By"
+msgstr "Afgehandeld door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_at
+msgid "Handled At"
+msgstr "Afgehandeld op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_by
+msgid "Cancelled By"
+msgstr "Geannuleerd door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_at
+msgid "Cancelled At"
+msgstr "Geannuleerd op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_by
+msgid "Reactivated By"
+msgstr "Opnieuw geactiveerd door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_at
+msgid "Reactivated At"
+msgstr "Opnieuw geactiveerd op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__is_overdue
+msgid "Overdue"
+msgstr "Te laat"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__expiry
+msgid "Contract End Date"
+msgstr "Contracteinddatum"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__known_termination
+msgid "Known Termination Date"
+msgstr "Bekende beëindigingsdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__contract_date
+msgid "Other Contract Date"
+msgstr "Overige contractdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_candidate
+msgid "Renewal Candidate Confirmation"
+msgstr "Bevestiging van kandidaatverlenging"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__pending
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__pending
+msgid "Pending"
+msgstr "In behandeling"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__done
+msgid "Handled"
+msgstr "Afgehandeld"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__cancelled
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__action_taken
+msgid "Action Taken"
+msgstr "Actie ondernomen"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__no_action
+msgid "No Action Required"
+msgstr "Geen actie vereist"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__source_changed
+msgid "Source Date or Cycle Changed"
+msgstr "Bronddatum of cyclus gewijzigd"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__renewal_confirmed
+msgid "Renewal Candidate Confirmed"
+msgstr "Kandidaatverlenging bevestigd"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_terminated
+msgid "Contract Terminated"
+msgstr "Contract beëindigd"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_voided
+msgid "Contract Voided"
+msgstr "Contract nietig verklaard"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_archived
+msgid "Contract Archived"
+msgstr "Contract gearchiveerd"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__performance_period
+msgid "Performance Period"
+msgstr "Uitvoeringstermijn"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__service_sla
+msgid "Service Standard / SLA"
+msgstr "Servicenorm / SLA"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__settlement_payment
+msgid "Settlement or Payment Terms"
+msgstr "Afwikkelings- of betalingsvoorwaarden"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__goods_authority
+msgid "Goods, Inventory or Operational Authority"
+msgstr "Goederen, voorraad of operationele bevoegdheid"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__liability_insurance
+msgid "Liability, Insurance or Indemnity"
+msgstr "Aansprakelijkheid, verzekering of schadeloosstelling"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__low
+msgid "Low"
+msgstr "Laag"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__medium
+msgid "Medium"
+msgstr "Gemiddeld"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__high
+msgid "High"
+msgstr "Hoog"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__resolved
+msgid "Resolved"
+msgstr "Opgelost"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__closed
+msgid "Closed"
+msgstr "Gesloten"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:247
+msgid "No authorized internal recipient is currently available."
+msgstr "Er is momenteel geen bevoegde interne ontvanger beschikbaar."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:626
+msgid "System warning dates follow verified contract facts and cannot be edited directly."
+msgstr "Systeemwaarschuwingsdatums volgen geverifieerde contractfeiten en kunnen niet rechtstreeks worden gewijzigd."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:631
+msgid "A notified warning date cannot be changed; cancel it and create a new verified date item."
+msgstr "De datum van een reeds gemeld item kan niet worden gewijzigd; annuleer het item en maak een nieuw geverifieerd datumitem aan."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:620
+msgid "Warning business identity, state and notification history require controlled services."
+msgstr "De identiteit, status en meldingsgeschiedenis van een waarschuwing worden door gecontroleerde services beheerd."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:648
+msgid "Only pending warning items can be handled."
+msgstr "Alleen openstaande waarschuwingsitems kunnen worden afgehandeld."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:650
+msgid "Choose a handling result."
+msgstr "Kies een afhandelingsresultaat."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:684
+msgid "A cancellation reason is required."
+msgstr "Een reden voor annulering is verplicht."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:641
+msgid "Contract warning history cannot be deleted."
+msgstr "De contractwaarschuwingsgeschiedenis kan niet worden verwijderd."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:123
+msgid "Risk changes require existing write access to the contract."
+msgstr "Voor het wijzigen van risico's is bestaande schrijfrechten op het contract vereist."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:131
+msgid "The risk responsible user must be active and allowed in the contract company."
+msgstr "De risicoverantwoordelijke moet actief zijn en toegang hebben tot het contractbedrijf."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:136
+msgid "The risk responsible user must already have read access to the contract."
+msgstr "De risicoverantwoordelijke moet al leesrechten op het contract hebben."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:183
+msgid "A resolved or closed risk cannot be reopened or edited."
+msgstr "Een opgelost of gesloten risico kan niet opnieuw worden geopend of gewijzigd."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:209
+msgid "A resolution note is required."
+msgstr "Een toelichting op de oplossing is verplicht."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:223
+msgid "A closure reason is required."
+msgstr "Een reden voor sluiting is verplicht."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:188
+msgid "Performance risk history cannot be deleted."
+msgstr "De geschiedenis van uitvoeringsrisico's kan niet worden verwijderd."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:89
+msgid "This read grant is required by an assigned performance risk. Reassign the risk to an existing reader before revoking it."
+msgstr "Deze leestoegang is vereist door een toegewezen uitvoeringsrisico. Wijs het risico vóór intrekking toe aan een bestaande lezer."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:138
+msgid "The expiry reminder lead days cannot be negative."
+msgstr "De voorlooptijd voor de einddatumherinnering mag niet negatief zijn."
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:153
+msgid "Each alert recipient must already have read access to the contract."
+msgstr "Elke meldingsontvanger moet al leesrechten op het contract hebben."

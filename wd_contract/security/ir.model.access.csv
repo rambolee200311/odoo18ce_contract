@@ -28,3 +28,10 @@ access_wd_contract_lifecycle_wizard_owner,wd.contract.lifecycle.wizard owner,mod
 access_wd_contract_document_admin,wd.contract.document admin,model_wd_contract_document,group_contract_admin,1,1,1,0
 access_wd_contract_document_owner,wd.contract.document owner,model_wd_contract_document,group_contract_owner,1,1,1,0
 access_wd_contract_document_reader,wd.contract.document reader,model_wd_contract_document,group_contract_reader,1,0,0,0
+access_wd_contract_warning_admin,wd.contract.warning admin,model_wd_contract_warning,group_contract_admin,1,1,1,0
+access_wd_contract_warning_owner,wd.contract.warning owner,model_wd_contract_warning,group_contract_owner,1,1,1,0
+access_wd_contract_warning_reader,wd.contract.warning reader,model_wd_contract_warning,group_contract_reader,1,0,0,0
+access_wd_contract_warning_service,wd.contract.warning lifecycle service,model_wd_contract_warning,group_contract_lifecycle_service,1,1,1,0
+access_wd_contract_risk_admin,wd.contract.risk admin,model_wd_contract_risk,group_contract_admin,1,1,1,0
+access_wd_contract_risk_owner,wd.contract.risk owner,model_wd_contract_risk,group_contract_owner,1,1,1,0
+access_wd_contract_risk_reader,wd.contract.risk reader,model_wd_contract_risk,group_contract_reader,1,0,0,0

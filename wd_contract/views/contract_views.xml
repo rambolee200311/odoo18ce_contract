@@ -105,7 +105,36 @@
                             <field name="notes"/>
                         </group>
                     </group>
+                    <group string="Reminder Settings" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner">
+                        <field name="warning_advance_days" placeholder="Use category value or 30 days"/>
+                        <field name="renewal_notice_deadline"/>
+                        <field name="alert_recipient_ids" widget="many2many_tags"/>
+                    </group>
                     <notebook>
+                        <page string="Warning Items">
+                            <field name="warning_ids" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner,wd_contract.group_contract_reader">
+                                <list create="1" edit="0" delete="0">
+                                    <field name="warning_type"/>
+                                    <field name="title"/>
+                                    <field name="due_date"/>
+                                    <field name="state"/>
+                                    <field name="is_overdue"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Performance Risks">
+                            <field name="risk_ids" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner,wd_contract.group_contract_reader">
+                                <list create="1" edit="0" delete="0">
+                                    <field name="title"/>
+                                    <field name="risk_category"/>
+                                    <field name="risk_level"/>
+                                    <field name="responsible_user_id"/>
+                                    <field name="target_date"/>
+                                    <field name="state"/>
+                                    <field name="is_overdue"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Renewal History">
                             <field name="renewal_ids" readonly="1">
                                 <list create="0" edit="0" delete="0">

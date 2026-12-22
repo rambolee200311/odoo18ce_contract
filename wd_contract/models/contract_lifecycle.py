@@ -378,6 +378,8 @@ class WdContractLifecycle(models.Model):
                         "candidate_end_date": end_date,
                     }
                 )
+        # 新候选/刷新候选立即落到同一业务事项提醒，不等待下次 Cron 才出现待办。
+        self.env["wd.contract.warning"]._sync_warning_dates(self)
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Renewal Candidate"),
@@ -407,10 +409,7 @@ class WdContractLifecycle(models.Model):
         if renewal.confirmed_by or renewal.confirmed_at:
             raise UserError(self.env._("The renewal candidate has inconsistent confirmation history."))
         now = fields.Datetime.now()
-        # 主档案周期和不可变历史在同一事务中更新；异常会由 Odoo 回滚整个操作。
-        self.with_context(_wd_contract_lifecycle_capability=_LIFECYCLE_CAPABILITY).write(
-            {"current_start_date": renewal.candidate_start_date, "main_end_date": renewal.candidate_end_date}
-        )
+        # 先标记同事务内的历史确认，再改当前周期；失败时 Odoo 回滚两者。
         renewal.with_context(_wd_contract_renewal_confirm=_RENEWAL_CONFIRM_CAPABILITY).write(
             {
                 "state": "confirmed",
@@ -420,6 +419,11 @@ class WdContractLifecycle(models.Model):
                 "confirmed_at": now,
             }
         )
+        self.with_context(_wd_contract_lifecycle_capability=_LIFECYCLE_CAPABILITY).write(
+            {"current_start_date": renewal.candidate_start_date, "main_end_date": renewal.candidate_end_date}
+        )
+        # 候选提醒与新周期期限提醒在同一 ORM 事务内对齐，不留重复待办。
+        self.env["wd.contract.warning"]._sync_warning_dates(self)
         self._post_lifecycle_note(
             self.env._("Renewal period confirmed by %s: %s to %s.", self.env.user.name,
                        fields.Date.to_string(renewal.candidate_start_date), fields.Date.to_string(renewal.candidate_end_date))

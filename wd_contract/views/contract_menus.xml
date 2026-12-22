@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <!-- CC-01 只提供基础档案入口；合同工作台默认首页留待后续工作包实现。 -->
+    <!-- 顶级菜单显式引用模块图标，供 Odoo 应用启动器显示。 -->
     <menuitem id="menu_wd_contract_root" name="Contracts" sequence="30"
+              web_icon="wd_contract,static/description/icon.png"
               groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
     <menuitem id="menu_wd_contract_records" name="Contract Records" parent="menu_wd_contract_root"
               action="action_wd_contract" sequence="10"
+              groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+    <menuitem id="menu_wd_contract_warnings" name="Warning Items" parent="menu_wd_contract_root"
+              action="action_wd_contract_warning" sequence="20"
+              groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+    <menuitem id="menu_wd_contract_risks" name="Performance Risks" parent="menu_wd_contract_root"
+              action="action_wd_contract_risk" sequence="30"
               groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
     <menuitem id="menu_wd_contract_configuration" name="Configuration" parent="menu_wd_contract_root"
               sequence="90" groups="group_contract_admin"/>

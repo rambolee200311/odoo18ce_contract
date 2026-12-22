@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- 风险表单只记录经业务人员核实的事实、措施与人工结论。 -->
+    <record id="view_wd_contract_risk_list" model="ir.ui.view">
+        <field name="name">wd.contract.risk.list</field>
+        <field name="model">wd.contract.risk</field>
+        <field name="arch" type="xml">
+            <list string="Performance Risks" default_order="target_date asc">
+                <field name="contract_id"/>
+                <field name="title"/>
+                <field name="risk_category"/>
+                <field name="risk_level"/>
+                <field name="responsible_user_id"/>
+                <field name="target_date"/>
+                <field name="state"/>
+                <field name="is_overdue"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wd_contract_risk_search" model="ir.ui.view">
+        <field name="name">wd.contract.risk.search</field>
+        <field name="model">wd.contract.risk</field>
+        <field name="arch" type="xml">
+            <search string="Performance Risks">
+                <field name="contract_id"/>
+                <field name="title"/>
+                <field name="responsible_user_id"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('pending', 'in_progress'))]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_contract" string="Contract" context="{'group_by': 'contract_id'}"/>
+                    <filter name="group_level" string="Priority" context="{'group_by': 'risk_level'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_wd_contract_risk_form" model="ir.ui.view">
+        <field name="name">wd.contract.risk.form</field>
+        <field name="model">wd.contract.risk</field>
+        <field name="arch" type="xml">
+            <form string="Performance Risk">
+                <header>
+                    <button name="action_start" type="object" string="Start Handling" class="btn-primary"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="state != 'pending'"/>
+                    <button name="action_resolve_from_form" type="object" string="Mark Resolved"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="state not in ('pending', 'in_progress')"/>
+                    <button name="action_close_from_form" type="object" string="Close Risk"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="state not in ('pending', 'in_progress')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,in_progress,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="title"/>
+                        <h1><field name="title" readonly="state in ('resolved', 'closed')"/></h1>
+                    </div>
+                    <group>
+                        <group string="Verified Risk Facts">
+                            <field name="contract_id" readonly="id"/>
+                            <field name="risk_category" readonly="state in ('resolved', 'closed')"/>
+                            <field name="risk_level" readonly="state in ('resolved', 'closed')"/>
+                            <field name="discovered_date" readonly="state in ('resolved', 'closed')"/>
+                            <field name="source_document_id" readonly="state in ('resolved', 'closed')"/>
+                            <field name="source_reference" readonly="state in ('resolved', 'closed')"/>
+                        </group>
+                        <group string="Responsibility and Follow-up">
+                            <field name="responsible_user_id" readonly="state in ('resolved', 'closed')"/>
+                            <field name="next_action" readonly="state in ('resolved', 'closed')"/>
+                            <field name="target_date" readonly="state in ('resolved', 'closed')"/>
+                            <field name="is_open" readonly="1"/>
+                            <field name="is_overdue" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state in ('resolved', 'closed')"/>
+                        <field name="resolution_note" readonly="state in ('resolved', 'closed')"/>
+                        <field name="closure_note" readonly="state in ('resolved', 'closed')"/>
+                        <field name="resolved_by" readonly="1"/>
+                        <field name="resolved_at" readonly="1"/>
+                        <field name="closed_by" readonly="1"/>
+                        <field name="closed_at" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wd_contract_risk" model="ir.actions.act_window">
+        <field name="name">Performance Risks</field>
+        <field name="res_model">wd.contract.risk</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

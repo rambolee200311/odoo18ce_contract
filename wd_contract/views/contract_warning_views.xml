@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- 每个业务事项在同一条表单中追踪多次提醒、处理结果与取消原因。 -->
+    <record id="view_wd_contract_warning_list" model="ir.ui.view">
+        <field name="name">wd.contract.warning.list</field>
+        <field name="model">wd.contract.warning</field>
+        <field name="arch" type="xml">
+            <list string="Warning Items" default_order="due_date asc">
+                <field name="contract_id"/>
+                <field name="warning_type"/>
+                <field name="title"/>
+                <field name="due_date"/>
+                <field name="state"/>
+                <field name="is_overdue"/>
+                <field name="advance_notified_at" optional="hide"/>
+                <field name="due_notified_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_wd_contract_warning_search" model="ir.ui.view">
+        <field name="name">wd.contract.warning.search</field>
+        <field name="model">wd.contract.warning</field>
+        <field name="arch" type="xml">
+            <search string="Warning Items">
+                <field name="contract_id"/>
+                <field name="title"/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_contract" string="Contract" context="{'group_by': 'contract_id'}"/>
+                    <filter name="group_type" string="Item Type" context="{'group_by': 'warning_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_wd_contract_warning_form" model="ir.ui.view">
+        <field name="name">wd.contract.warning.form</field>
+        <field name="model">wd.contract.warning</field>
+        <field name="arch" type="xml">
+            <form string="Warning Item">
+                <header>
+                    <button name="action_handle_from_form" type="object" string="Mark Handled" class="btn-primary"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="state != 'pending'"/>
+                    <button name="action_cancel_from_form" type="object" string="Cancel Item"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="title"/>
+                        <h1><field name="title" readonly="state != 'pending'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Business Item">
+                            <field name="contract_id" readonly="id"/>
+                            <field name="warning_type" readonly="id"/>
+                            <field name="due_date" readonly="state != 'pending'"/>
+                            <field name="advance_days" readonly="1" invisible="warning_type != 'expiry'"/>
+                        </group>
+                        <group string="Notification Progress">
+                            <field name="advance_notified_at" readonly="1"/>
+                            <field name="due_notified_at" readonly="1"/>
+                            <field name="initial_notified_at" readonly="1"/>
+                            <field name="followup_notified_at" readonly="1"/>
+                            <field name="is_overdue" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state != 'pending'"/>
+                    </group>
+                    <group string="Handling">
+                        <field name="outcome" readonly="state != 'pending'"/>
+                        <field name="outcome_note" readonly="state != 'pending'"/>
+                        <field name="cancel_reason" readonly="state != 'pending'"/>
+                        <field name="handled_by" readonly="1"/>
+                        <field name="handled_at" readonly="1"/>
+                        <field name="cancelled_by" readonly="1"/>
+                        <field name="cancelled_at" readonly="1"/>
+                        <field name="system_cancelled" readonly="1"/>
+                        <field name="system_cancel_reason" readonly="1"/>
+                        <field name="reactivated_by" readonly="1"/>
+                        <field name="reactivated_at" readonly="1"/>
+                    </group>
+                    <field name="last_notification_error" readonly="1" invisible="not last_notification_error"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_wd_contract_warning" model="ir.actions.act_window">
+        <field name="name">Warning Items</field>
+        <field name="res_model">wd.contract.warning</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+</odoo>

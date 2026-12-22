@@ -65,6 +65,30 @@ class WdContractShare(models.Model):
         self._check_grant_authority(share.contract_id)
         if share.revoked_at:
             return False
+        # 风险责任字段不授予权限；若该共享是责任人的唯一合同读取来源，先完成人工改派。
+        dependent_risks = self.env["wd.contract.risk"].search_count(
+            [
+                ("contract_id", "=", share.contract_id.id),
+                ("responsible_user_id", "=", share.user_id.id),
+            ]
+        )
+        independent_share = self.search_count(
+            [
+                ("id", "!=", share.id), ("contract_id", "=", share.contract_id.id),
+                ("user_id", "=", share.user_id.id), ("revoked_at", "=", False),
+            ]
+        )
+        is_owner = share.contract_id.owner_id == share.user_id
+        is_admin = bool(
+            share.user_id.groups_id & self.env.ref("wd_contract.group_contract_admin")
+            and share.contract_id.company_id in share.user_id.company_ids
+        )
+        if dependent_risks and not (independent_share or is_owner or is_admin):
+            raise ValidationError(
+                self.env._(
+                    "This read grant is required by an assigned performance risk. Reassign the risk to an existing reader before revoking it."
+                )
+            )
         return share.with_context(**{_SHARE_CAPABILITY_KEY: _SHARE_WRITE_CAPABILITY}).write(
             {"revoked_by": self.env.uid, "revoked_at": fields.Datetime.now()}
         )

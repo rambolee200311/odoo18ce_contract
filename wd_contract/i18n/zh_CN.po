@@ -475,6 +475,8 @@ msgstr "保密协议"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_other
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__other
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__other
 msgid "Other"
 msgstr "其他"
 
@@ -525,8 +527,9 @@ msgstr "未开始"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_in_progress
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__in_progress
 msgid "In Progress"
-msgstr "履行中"
+msgstr "处理中"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_completed
@@ -1392,3 +1395,467 @@ msgstr "合同附件不能删除。"
 #. module: wd_contract
 msgid "A document version already exists."
 msgstr "该文件版本已存在。"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_notice_deadline
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_notice
+msgid "Contractual Non-Renewal Notice Deadline"
+msgstr "合同约定的不续约通知截止日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__warning_advance_days
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_days
+msgid "Expiry Reminder Lead Days"
+msgstr "到期预警提前天数"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__alert_recipient_ids
+msgid "Additional Alert Recipients"
+msgstr "其他预警接收人"
+
+#. module: wd_contract
+msgid "Warning Items"
+msgstr "预警事项"
+
+#. module: wd_contract
+msgid "Performance Risks"
+msgstr "履约风险"
+
+#. module: wd_contract
+msgid "Warning Item"
+msgstr "预警事项"
+
+#. module: wd_contract
+msgid "Mark Handled"
+msgstr "标记为已处理"
+
+#. module: wd_contract
+msgid "Cancel Item"
+msgstr "取消事项"
+
+#. module: wd_contract
+msgid "Business Item"
+msgstr "业务事项"
+
+#. module: wd_contract
+msgid "Notification Progress"
+msgstr "提醒进度"
+
+#. module: wd_contract
+msgid "Handling"
+msgstr "处理记录"
+
+#. module: wd_contract
+msgid "Performance Risk"
+msgstr "履约风险"
+
+#. module: wd_contract
+msgid "Start Handling"
+msgstr "开始处理"
+
+#. module: wd_contract
+msgid "Mark Resolved"
+msgstr "标记为已解决"
+
+#. module: wd_contract
+msgid "Close Risk"
+msgstr "关闭风险"
+
+#. module: wd_contract
+msgid "Verified Risk Facts"
+msgstr "已核实的风险事实"
+
+#. module: wd_contract
+msgid "Responsibility and Follow-up"
+msgstr "责任与跟进"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__title
+msgid "Risk Title"
+msgstr "风险标题"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__description
+msgid "Verified Facts"
+msgstr "已核实事实"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_reference
+msgid "Source Clause or Evidence"
+msgstr "来源条款或证据"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_document_id
+msgid "Source Contract File"
+msgstr "来源合同文件"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__discovered_date
+msgid "Discovered Date"
+msgstr "发现日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__risk_level
+msgid "Internal Priority"
+msgstr "内部优先级"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__responsible_user_id
+msgid "Risk Responsible"
+msgstr "风险责任人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__next_action
+msgid "Next Action"
+msgstr "下一步措施"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__target_date
+msgid "Target Date"
+msgstr "目标日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__state
+msgid "Handling Status"
+msgstr "处理状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__resolution_note
+msgid "Resolution Note"
+msgstr "解决说明"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__closure_note
+msgid "Closure Reason"
+msgstr "关闭原因"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_open
+msgid "Open Risk"
+msgstr "未解决风险"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_overdue
+msgid "Handling Overdue"
+msgstr "处理逾期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__source_key
+msgid "Business Item Key"
+msgstr "业务事项键"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__warning_type
+msgid "Item Type"
+msgstr "事项类型"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__title
+msgid "Title"
+msgstr "标题"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__description
+msgid "Details"
+msgstr "详情"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_date
+msgid "Handling Deadline"
+msgstr "处理截止日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome
+msgid "Handling Result"
+msgstr "处理结果"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome_note
+msgid "Handling Note"
+msgstr "处理说明"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancel_reason
+msgid "Cancellation Reason"
+msgstr "取消原因"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancel_reason
+msgid "System Cancellation Cause"
+msgstr "系统取消原因"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancelled
+msgid "Cancelled by System"
+msgstr "由系统取消"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_notified_at
+msgid "Advance Reminder Sent At"
+msgstr "提前提醒时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_notified_at
+msgid "Deadline Reminder Sent At"
+msgstr "截止日提醒时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__initial_notified_at
+msgid "Initial Candidate Reminder Sent At"
+msgstr "续约候选初次提醒时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__followup_notified_at
+msgid "Candidate Follow-up Sent At"
+msgstr "续约候选跟进提醒时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__last_notification_error
+msgid "Last Notification Error"
+msgstr "最近通知错误"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_by
+msgid "Handled By"
+msgstr "处理人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_at
+msgid "Handled At"
+msgstr "处理时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_by
+msgid "Cancelled By"
+msgstr "取消人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_at
+msgid "Cancelled At"
+msgstr "取消时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_by
+msgid "Reactivated By"
+msgstr "恢复人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_at
+msgid "Reactivated At"
+msgstr "恢复时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__is_overdue
+msgid "Overdue"
+msgstr "逾期"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__expiry
+msgid "Contract End Date"
+msgstr "合同到期日"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__known_termination
+msgid "Known Termination Date"
+msgstr "已知终止日期"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__contract_date
+msgid "Other Contract Date"
+msgstr "其他合同日期"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_candidate
+msgid "Renewal Candidate Confirmation"
+msgstr "续约候选确认"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__pending
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__pending
+msgid "Pending"
+msgstr "待处理"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__done
+msgid "Handled"
+msgstr "已处理"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__cancelled
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__action_taken
+msgid "Action Taken"
+msgstr "已采取措施"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__no_action
+msgid "No Action Required"
+msgstr "无需处理"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__source_changed
+msgid "Source Date or Cycle Changed"
+msgstr "来源日期或周期已变更"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__renewal_confirmed
+msgid "Renewal Candidate Confirmed"
+msgstr "续约候选已确认"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_terminated
+msgid "Contract Terminated"
+msgstr "合同已终止"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_voided
+msgid "Contract Voided"
+msgstr "合同已作废"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_archived
+msgid "Contract Archived"
+msgstr "合同已归档"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__performance_period
+msgid "Performance Period"
+msgstr "履行期限"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__service_sla
+msgid "Service Standard / SLA"
+msgstr "服务标准 / SLA"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__settlement_payment
+msgid "Settlement or Payment Terms"
+msgstr "结算或付款条款"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__goods_authority
+msgid "Goods, Inventory or Operational Authority"
+msgstr "货权、库存或操作授权"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__liability_insurance
+msgid "Liability, Insurance or Indemnity"
+msgstr "责任、保险或赔偿"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__low
+msgid "Low"
+msgstr "低"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__medium
+msgid "Medium"
+msgstr "中"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__high
+msgid "High"
+msgstr "高"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__resolved
+msgid "Resolved"
+msgstr "已解决"
+
+#. module: wd_contract
+#: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__closed
+msgid "Closed"
+msgstr "已关闭"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:247
+msgid "No authorized internal recipient is currently available."
+msgstr "当前没有已授权的内部接收人。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:626
+msgid "System warning dates follow verified contract facts and cannot be edited directly."
+msgstr "系统预警日期依据已核实的合同事实，不能直接修改。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:631
+msgid "A notified warning date cannot be changed; cancel it and create a new verified date item."
+msgstr "已发出提醒的事项日期不能修改；请取消该事项并新建经核实的日期事项。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:620
+msgid "Warning business identity, state and notification history require controlled services."
+msgstr "预警事项标识、状态和提醒历史只能由受控服务维护。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:648
+msgid "Only pending warning items can be handled."
+msgstr "只有待处理的预警事项可以标记为已处理。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:650
+msgid "Choose a handling result."
+msgstr "请选择处理结果。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:684
+msgid "A cancellation reason is required."
+msgstr "取消事项时必须填写原因。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_warning.py:641
+msgid "Contract warning history cannot be deleted."
+msgstr "合同预警历史不能删除。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:123
+msgid "Risk changes require existing write access to the contract."
+msgstr "维护履约风险必须已具备相关合同的写入权限。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:131
+msgid "The risk responsible user must be active and allowed in the contract company."
+msgstr "风险责任人必须为有效用户，并有权访问合同所属公司。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:136
+msgid "The risk responsible user must already have read access to the contract."
+msgstr "风险责任人必须已经拥有该合同的读取权限。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:183
+msgid "A resolved or closed risk cannot be reopened or edited."
+msgstr "已解决或已关闭的风险不能重新打开或修改。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:209
+msgid "A resolution note is required."
+msgstr "标记风险已解决时必须填写解决说明。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:223
+msgid "A closure reason is required."
+msgstr "关闭风险时必须填写原因。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_risk.py:188
+msgid "Performance risk history cannot be deleted."
+msgstr "履约风险历史不能删除。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract_share.py:89
+msgid "This read grant is required by an assigned performance risk. Reassign the risk to an existing reader before revoking it."
+msgstr "此读取授权是已指派风险责任人的唯一访问来源。撤销前，请先将风险改派给现有合同读取者。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:138
+msgid "The expiry reminder lead days cannot be negative."
+msgstr "到期预警提前天数不能为负数。"
+
+#. module: wd_contract
+#: code:addons/wd_contract/models/contract.py:153
+msgid "Each alert recipient must already have read access to the contract."
+msgstr "每位预警接收人必须已经拥有该合同的读取权限。"

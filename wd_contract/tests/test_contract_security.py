@@ -30,6 +30,10 @@ class TestContractSecurity(TransactionCase):
         cls.owner_b = cls._make_user("owner_b", [cls.company_b], [cls.group_owner])
         cls.reader_a = cls._make_user("reader_a", [cls.company_a], [cls.group_reader])
         cls.no_contract_role = cls._make_user("no_contract_role", [cls.company_a], [])
+        # 使用独立的纯技术管理员夹具，不依赖实际 base.user_admin 是否另有业务角色。
+        cls.technical_admin_only = cls._make_user(
+            "technical_admin_only", [cls.company_a], [cls.env.ref("base.group_system")]
+        )
         cls.combo_owner_reader = cls._make_user(
             "combo_owner_reader", [cls.company_a, cls.company_b], [cls.group_owner, cls.group_reader]
         )
@@ -190,9 +194,9 @@ class TestContractSecurity(TransactionCase):
         self.assertEqual(self._contract_model(self.env, self.reader_a).search([]).ids, [])
         with self.assertRaises(AccessError):
             self._contract_model(self.env, self.no_contract_role).search([])
-        # Odoo technical administrators receive no contract ACL implicitly.
+        # 纯技术管理员只有系统组时不应自动取得合同业务 ACL。
         with self.assertRaises(AccessError):
-            self._contract_model(self.env, self.env.ref("base.user_admin")).search([])
+            self._contract_model(self.env, self.technical_admin_only).search([])
 
     def test_share_service_and_direct_orm_crud_are_separated(self):
         shares = self._share_model(self.env, self.owner_a)

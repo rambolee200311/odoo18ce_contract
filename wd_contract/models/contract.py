@@ -62,6 +62,13 @@ class WdContract(models.Model):
     renewal_interval = fields.Integer(string="Renewal Interval", tracking=True)
     renewal_unit = fields.Char(string="Renewal Unit", tracking=True)
     notice_clause_text = fields.Text(string="Renewal Notice Clause", tracking=True)
+    # 合同约定的不续约通知截止日是经人工核实的合同事实，与系统提醒提前期独立。
+    renewal_notice_deadline = fields.Date(string="Contractual Non-Renewal Notice Deadline", tracking=True)
+    warning_advance_days = fields.Integer(string="Expiry Reminder Lead Days", default=False, tracking=True)
+    alert_recipient_ids = fields.Many2many(
+        "res.users", "wd_contract_alert_recipient_rel", "contract_id", "user_id",
+        string="Additional Alert Recipients",
+    )
     settlement_terms = fields.Text(string="Settlement and Payment Terms", tracking=True)
     summary = fields.Text(string="Contract Summary", tracking=True)
     notes = fields.Text(string="Internal Notes", tracking=True)
@@ -87,6 +94,8 @@ class WdContract(models.Model):
         default=lambda self: self._default_status("fulfillment"),
     )
     share_ids = fields.One2many("wd.contract.share", "contract_id", string="Read-only Shares", copy=False)
+    warning_ids = fields.One2many("wd.contract.warning", "contract_id", string="Warning Items", copy=False)
+    risk_ids = fields.One2many("wd.contract.risk", "contract_id", string="Performance Risks", copy=False)
     active = fields.Boolean(string="Active", default=True, index=True)
 
     _REGISTRATION_REQUIRED_FIELDS = (
@@ -121,6 +130,28 @@ class WdContract(models.Model):
                 status = record[field_name]
                 if status and status.dimension != dimension:
                     raise ValidationError(self.env._("A contract status must match its field dimension."))
+
+    @api.constrains("warning_advance_days")
+    def _check_warning_advance_days(self):
+        for record in self:
+            if record.warning_advance_days is not False and record.warning_advance_days < 0:
+                raise ValidationError(self.env._("The expiry reminder lead days cannot be negative."))
+
+    @api.constrains("alert_recipient_ids", "company_id")
+    def _check_alert_recipient_access(self):
+        # 仅允许配置已经拥有合同读取权的内部用户；接收配置绝不创建共享授权。
+        for record in self:
+            for recipient in record.alert_recipient_ids:
+                if not recipient.active or record.company_id not in recipient.company_ids:
+                    raise ValidationError(self.env._("Each alert recipient must be active and allowed in the contract company."))
+                try:
+                    record.with_user(recipient).with_context(
+                        allowed_company_ids=recipient.company_ids.ids
+                    ).check_access("read")
+                except AccessError as error:
+                    raise ValidationError(
+                        self.env._("Each alert recipient must already have read access to the contract.")
+                    ) from error
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -350,6 +381,12 @@ class WdContract(models.Model):
         old_owner = self.owner_id
         if target == old_owner:
             return True
+        # 与预警 Cron 共享合同级 ORM 串行点，避免交接与提醒派发同时改写待办。
+        self._acquire_lifecycle_lock()
+        # 风险责任人不是访问授权；若负责人离任会失去合同读取权，先要求独立授权或人工改派。
+        self.env["wd.contract.risk"]._check_owner_transfer_preserves_risk_read(self, old_owner)
+        # 在旧负责人仍有合同写权时转交同一 warning Activity；不新建重复待办。
+        self.env["wd.contract.warning"]._transfer_open_activities(self, target)
         activities = self._find_archive_completion_activities()
         if activities:
             # 先在原负责人仍可访问合同期间交接活动，兼容 mail.activity 的订阅回调权限检查。
@@ -407,17 +444,28 @@ class WdContract(models.Model):
             owner_transfer_capability and set(vals) == {"owner_id"}
         ) and not lifecycle_capability:
             raise AccessError(self.env._("Protected contract and lifecycle fields require a controlled operation."))
-        if "main_end_date" in vals and not lifecycle_capability:
-            # 可编辑主终止日也与续约确认/到期任务共享同一 ORM 行串行点。
+        warning_lock_fields = {
+            "main_end_date", "renewal_notice_deadline", "warning_advance_days", "alert_recipient_ids",
+            "validity_status_id", "registration_state", "active",
+        }
+        if warning_lock_fields & set(vals) and not lifecycle_capability and not owner_transfer_capability:
+            # 预警来源日期、收件权限及生命周期变更与定时计算共享同一 ORM 行串行点。
             for contract in self.sorted("id"):
                 contract._acquire_lifecycle_lock()
             self.invalidate_recordset(["lifecycle_revision", "current_start_date", "main_end_date"])
-        for record in self.filtered(lambda item: item.registration_state == "registered"):
-            missing = record._get_registration_missing_fields(vals)
-            if missing:
-                raise ValidationError(
-                    self.env._("Registered contracts must retain all seven required fields: %s", ", ".join(missing))
-                )
+        watched_warning_fields = {
+            "main_end_date", "validity_status_id", "renewal_notice_deadline", "warning_advance_days",
+            "alert_recipient_ids", "active", "registration_state", "owner_id",
+        }
+        # 仅递增并发锁版本号不会改动档案必填项，也不应要求 Cron 用户读取负责人权限细节。
+        lock_only_write = lifecycle_capability and set(vals) == {"lifecycle_revision"}
+        if not lock_only_write:
+            for record in self.filtered(lambda item: item.registration_state == "registered"):
+                missing = record._get_registration_missing_fields(vals)
+                if missing:
+                    raise ValidationError(
+                        self.env._("Registered contracts must retain all seven required fields: %s", ", ".join(missing))
+                    )
         if vals.get("active") is False:
             # Odoo 18 邮件活动 mixin 的 write 会 sudo 删除所有活动；这里只绕过该破坏性副作用。
             # 其余字段仍走完整继承链，active 则由 ACL/记录规则保护的基础 ORM write 保存。
@@ -427,6 +475,9 @@ class WdContract(models.Model):
             result = super(MailActivityMixin, self).write({"active": False})
         else:
             result = super().write(vals)
+        if watched_warning_fields & set(vals) and not owner_transfer_capability:
+            # 日期、权限接收人及生命周期事实变化后，基于同一事项行同步未完成提醒与待办。
+            self.env["wd.contract.warning"]._sync_warning_dates(self)
         if not owner_transfer_capability and self._ARCHIVE_COMPLETENESS_FIELDS & set(vals):
             self.filtered(lambda item: item.registration_state == "registered")._sync_archive_completion_activity(
                 create_if_missing=True
