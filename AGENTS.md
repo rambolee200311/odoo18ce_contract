@@ -4,10 +4,18 @@
 
 - 本项目已形成 SRS v1.0 正式需求基线和 TDD v0.1 初始技术设计，尚未开始模块开发。
 - Odoo 模块技术名称为 `wd_contract`；作者公司为 `beesmart group`；作者为 `lijianqiang`。
-- GitHub 仓库：`https://github.com/rambolee200311/odoo18ce_contract.git`；默认分支为 `main`。
 - 需求基线见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.0.md`；已确认业务原则与可在集成验证/UAT 调整的初始规则分别记录于 `docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.0.md`。
 - 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v0.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。
 - 未经用户明确要求，不在本项目中开始实现、安装模块或升级数据库。
+
+## GitHub 仓库配置
+
+- 仓库：`https://github.com/rambolee200311/odoo18ce_contract`
+- Git remote 名称：`origin`
+- `origin` 推送/拉取地址：`git@github.com:rambolee200311/odoo18ce_contract.git`（当前本机 Git 将 HTTPS 地址重写为 SSH）。
+- 默认分支：`main`；本地 `main` 跟踪 `origin/main`。
+- 克隆地址使用 HTTPS：`https://github.com/rambolee200311/odoo18ce_contract.git`。
+- 不在仓库文件中保存 GitHub Token、密码或 SSH 私钥；本地环境文件和密钥由 `.gitignore` 排除。
 
 ## 本地 Odoo 测试环境
 
