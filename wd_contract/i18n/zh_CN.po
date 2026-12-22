@@ -738,3 +738,523 @@ msgstr "只读共享"
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
 msgid "Cancel"
 msgstr "取消"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__actual_termination_date
+msgid "Actual Termination Date"
+msgstr "实际终止日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_ids
+msgid "Renewal History"
+msgstr "续约历史"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__change_ids
+msgid "Change History"
+msgstr "变更历史"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__state
+msgid "State"
+msgstr "状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_start_date
+msgid "Source Period Start"
+msgstr "原周期开始日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_end_date
+msgid "Source Period End"
+msgstr "原周期结束日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_start_date
+msgid "Candidate Start"
+msgstr "候选周期开始日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_end_date
+msgid "Candidate End"
+msgstr "候选周期结束日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_start_date
+msgid "Confirmed Period Start"
+msgstr "已确认周期开始日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_end_date
+msgid "Confirmed Period End"
+msgstr "已确认周期结束日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_by
+msgid "Requested By"
+msgstr "候选创建人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_at
+msgid "Requested At"
+msgstr "候选创建时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_by
+msgid "Confirmed By"
+msgstr "确认人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_at
+msgid "Confirmed At"
+msgstr "确认时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmation_note
+msgid "Confirmation Note"
+msgstr "确认说明"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__is_stale
+msgid "Is Stale"
+msgstr "候选已过期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_type
+msgid "Event Type"
+msgstr "事件类型"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_date
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__event_date
+msgid "Event Date"
+msgstr "事件日期"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__description
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__description
+msgid "Description"
+msgstr "说明"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__reason
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__reason
+msgid "Reason"
+msgstr "原因"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_before_key
+msgid "Status Before Key"
+msgstr "变更前状态语义键"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_after_key
+msgid "Status After Key"
+msgstr "变更后状态语义键"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__actor_id
+msgid "Actor"
+msgstr "操作人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__occurred_at
+msgid "Occurred At"
+msgstr "记录时间"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__attachment_ids
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__attachment_ids
+msgid "Evidence Attachments"
+msgstr "依据附件"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__operation
+msgid "Operation"
+msgstr "操作"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_dimension
+msgid "Status Dimension"
+msgstr "状态维度"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_id
+msgid "Status"
+msgstr "状态"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__all_signatories_confirmed
+msgid "All Required Signatories Have Signed"
+msgstr "所有必需签署方均已签署"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Record Lifecycle Action"
+msgstr "记录合同生命周期事项"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Calculate Renewal Candidate"
+msgstr "计算续约候选周期"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Renewal Candidate"
+msgstr "续约候选"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Refresh Candidate"
+msgstr "刷新候选"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Confirm Renewal"
+msgstr "确认续约"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Source Period"
+msgstr "当前来源周期"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Candidate Period"
+msgstr "续约候选周期"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Confirmation History"
+msgstr "确认记录"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_change_list
+msgid "Contract Change History"
+msgstr "合同变更历史"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+msgid "Confirm"
+msgstr "确认"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+msgid "Update a Business Status"
+msgstr "更新业务状态"
+
+#. module: wd_contract
+msgid "Restore an Expired Contract"
+msgstr "恢复已到期合同"
+
+#. module: wd_contract
+msgid "Record Early Termination"
+msgstr "记录提前终止"
+
+#. module: wd_contract
+msgid "Void a Contract Record"
+msgstr "作废合同档案"
+
+#. module: wd_contract
+msgid "Record a Supplement"
+msgstr "记录补充协议"
+
+#. module: wd_contract
+msgid "Candidate"
+msgstr "候选"
+
+#. module: wd_contract
+msgid "Confirmed"
+msgstr "已确认"
+
+#. module: wd_contract
+msgid "Supplement"
+msgstr "补充协议"
+
+#. module: wd_contract
+msgid "Early Termination"
+msgstr "提前终止"
+
+#. module: wd_contract
+msgid "Void"
+msgstr "作废"
+
+#. module: wd_contract
+msgid "Contract Lifecycle Service"
+msgstr "合同生命周期服务"
+
+#. module: wd_contract
+msgid "Lifecycle dates and internal revision are set only by controlled services."
+msgstr "生命周期日期和内部版本号只能由受控服务设置。"
+
+#. module: wd_contract
+msgid "Set non-initial business statuses through the controlled lifecycle action."
+msgstr "非初始业务状态必须通过受控生命周期操作设置。"
+
+#. module: wd_contract
+msgid "The lifecycle service user may only perform scheduled lifecycle updates."
+msgstr "生命周期服务用户只能执行计划内的生命周期更新。"
+
+#. module: wd_contract
+msgid "Protected contract and lifecycle fields require a controlled operation."
+msgstr "受保护的合同及生命周期字段必须通过受控操作修改。"
+
+#. module: wd_contract
+msgid "The renewal interval must be a positive integer."
+msgstr "续约周期必须为正整数。"
+
+#. module: wd_contract
+msgid "A renewal period must start after its source period."
+msgstr "续约周期必须在来源周期之后开始。"
+
+#. module: wd_contract
+msgid "The candidate end date must not precede its start date."
+msgstr "候选周期结束日期不得早于开始日期。"
+
+#. module: wd_contract
+msgid "Renewal records must be created through the contract renewal action."
+msgstr "续约记录必须通过合同续约操作创建。"
+
+#. module: wd_contract
+msgid "A confirmed renewal history cannot be changed."
+msgstr "已确认的续约历史不可修改。"
+
+#. module: wd_contract
+msgid "Only renewal confirmation metadata may be written by the confirmation service."
+msgstr "确认服务只能写入续约确认元数据。"
+
+#. module: wd_contract
+msgid "A confirmed renewal history cannot be refreshed."
+msgstr "已确认的续约历史不可刷新。"
+
+#. module: wd_contract
+msgid "Only candidate snapshots may be refreshed."
+msgstr "刷新操作只能更新候选快照。"
+
+#. module: wd_contract
+msgid "Renewal history and source snapshots are protected."
+msgstr "续约历史及来源快照受保护。"
+
+#. module: wd_contract
+msgid "Refresh the stale renewal candidate before editing it."
+msgstr "请先刷新已过期的续约候选，再进行编辑。"
+
+#. module: wd_contract
+msgid "Only candidate dates may be edited before confirmation."
+msgstr "确认前只能编辑候选周期日期。"
+
+#. module: wd_contract
+msgid "Renewal candidates and history cannot be deleted."
+msgstr "续约候选及历史记录不可删除。"
+
+#. module: wd_contract
+msgid "Contract change events must be recorded through a controlled action."
+msgstr "合同变更事件必须通过受控操作记录。"
+
+#. module: wd_contract
+msgid "Formal contract change events are immutable."
+msgstr "正式合同变更事件不可修改。"
+
+#. module: wd_contract
+msgid "Formal contract change events cannot be deleted."
+msgstr "正式合同变更事件不可删除。"
+
+#. module: wd_contract
+msgid "Only the assigned contract owner or an administrator may open lifecycle actions."
+msgstr "仅当前合同负责人或管理员可以打开生命周期操作。"
+
+#. module: wd_contract
+msgid "Only an assigned contract owner or authorized administrator may manage lifecycle facts."
+msgstr "仅当前合同负责人或获授权管理员可以维护生命周期事实。"
+
+#. module: wd_contract
+msgid "The lifecycle operator must have access to the contract company."
+msgstr "生命周期操作人必须有权访问合同所属公司。"
+
+#. module: wd_contract
+msgid "Lifecycle operations require a registered contract."
+msgstr "生命周期操作要求合同已正式登记。"
+
+#. module: wd_contract
+msgid "One or more evidence attachments no longer exist."
+msgstr "一项或多项依据附件已不存在。"
+
+#. module: wd_contract
+msgid "Evidence attachments must already belong to this contract."
+msgstr "依据附件必须已关联至当前合同。"
+
+#. module: wd_contract
+msgid "A reason is required for a status change."
+msgstr "变更状态时必须填写原因。"
+
+#. module: wd_contract
+msgid "Select an active status from the same dimension."
+msgstr "请选择同一状态维度中的启用状态。"
+
+#. module: wd_contract
+msgid "Terminated or voided contracts cannot be restored through ordinary status maintenance."
+msgstr "已终止或已作废的合同不能通过普通状态维护恢复。"
+
+#. module: wd_contract
+msgid "Use the dedicated expiry, termination, or void action for this status."
+msgstr "请使用专门的到期、终止或作废操作设置此状态。"
+
+#. module: wd_contract
+msgid "Use the controlled expired-contract recovery action."
+msgstr "请使用受控的到期合同恢复操作。"
+
+#. module: wd_contract
+msgid "Confirm that every required signatory has signed before setting this status."
+msgstr "设置此状态前，请确认所有必需签署方均已签署。"
+
+#. module: wd_contract
+msgid "%s status changed from %s to %s. Reason: %s"
+msgstr "%s状态从%s变更为%s。原因：%s"
+
+#. module: wd_contract
+msgid "The selected status dimension is invalid."
+msgstr "所选状态维度无效。"
+
+#. module: wd_contract
+msgid "The selected status no longer exists."
+msgstr "所选状态已不存在。"
+
+#. module: wd_contract
+msgid "Only an expired contract can be restored to valid."
+msgstr "只有已到期合同可以恢复为有效。"
+
+#. module: wd_contract
+msgid "An active Valid status is required to restore this contract."
+msgstr "恢复合同需要启用的“有效”状态。"
+
+#. module: wd_contract
+msgid "Enter a positive renewal interval using days, months, or years."
+msgstr "请输入正数续约周期，并选择日、月或年。"
+
+#. module: wd_contract
+msgid "A verified main end date is required to calculate a renewal candidate."
+msgstr "计算续约候选需要已核实的主终止日期。"
+
+#. module: wd_contract
+msgid "A terminated or voided contract cannot receive a renewal candidate."
+msgstr "已终止或已作废的合同不能生成续约候选。"
+
+#. module: wd_contract
+msgid "The current period start date conflicts with its end date."
+msgstr "当前周期开始日期与结束日期冲突。"
+
+#. module: wd_contract
+msgid "The original period dates conflict; verify them before renewal."
+msgstr "原始周期日期冲突，请核实后再续约。"
+
+#. module: wd_contract
+msgid "The renewal candidate is not available for this contract."
+msgstr "此合同的续约候选不可用。"
+
+#. module: wd_contract
+msgid "The renewal candidate does not belong to this contract."
+msgstr "该续约候选不属于此合同。"
+
+#. module: wd_contract
+msgid "The renewal candidate is stale. Refresh it before confirmation."
+msgstr "续约候选已过期，请刷新后再确认。"
+
+#. module: wd_contract
+msgid "A terminated or voided contract cannot be renewed."
+msgstr "已终止或已作废的合同不能续约。"
+
+#. module: wd_contract
+msgid "The renewal candidate dates are not valid."
+msgstr "续约候选日期无效。"
+
+#. module: wd_contract
+msgid "The renewal candidate has inconsistent confirmation history."
+msgstr "续约候选的确认历史不一致。"
+
+#. module: wd_contract
+msgid "A supplement date and description are required."
+msgstr "补充协议必须填写日期和说明。"
+
+#. module: wd_contract
+msgid "A supplement event date cannot be in the future."
+msgstr "补充协议事件日期不能晚于今天。"
+
+#. module: wd_contract
+msgid "An actual termination date and reason are required."
+msgstr "必须填写实际终止日期和原因。"
+
+#. module: wd_contract
+msgid "The actual termination date cannot be in the future."
+msgstr "实际终止日期不能晚于今天。"
+
+#. module: wd_contract
+msgid "This contract is already terminated or voided."
+msgstr "此合同已终止或已作废。"
+
+#. module: wd_contract
+msgid "A termination on or after the main end date is not an early termination."
+msgstr "在主终止日当天或之后终止，不属于提前终止。"
+
+#. module: wd_contract
+msgid "An active Terminated status is required."
+msgstr "需要启用的“已终止”状态。"
+
+#. module: wd_contract
+msgid "A void reason is required."
+msgstr "作废时必须填写原因。"
+
+#. module: wd_contract
+msgid "A void event date cannot be in the future."
+msgstr "作废事件日期不能晚于今天。"
+
+#. module: wd_contract
+msgid "An active Voided status is required."
+msgstr "需要启用的“已作废”状态。"
+
+#. module: wd_contract
+msgid "Contract expiry must run as the configured lifecycle service user."
+msgstr "合同到期任务必须由已配置的生命周期服务用户执行。"
+
+#. module: wd_contract
+msgid "The cron user lacks the contract lifecycle service role."
+msgstr "定时任务用户缺少合同生命周期服务角色。"
+
+#. module: wd_contract
+msgid "An active Expired status is required for the scheduled update."
+msgstr "执行定时更新需要启用的“已到期”状态。"
+
+#. module: wd_contract
+msgid "Automatically marked expired because the confirmed main end date %s has passed."
+msgstr "已确认的主终止日期%s已过，系统自动将合同标记为已到期。"
+
+#. module: wd_contract
+msgid "Renewal period confirmed by %s: %s to %s."
+msgstr "%s已确认续约周期：%s至%s。"
+
+#. module: wd_contract
+msgid "Supplement recorded: %s"
+msgstr "已记录补充协议：%s"
+
+#. module: wd_contract
+msgid "Contract recorded as terminated on %s. Reason: %s"
+msgstr "合同已记录于%s提前终止。原因：%s"
+
+#. module: wd_contract
+msgid "Contract record voided. Reason: %s"
+msgstr "合同档案已作废。原因：%s"
+
+#. module: wd_contract
+msgid "The contract no longer exists."
+msgstr "该合同已不存在。"
+
+#. module: wd_contract
+msgid "Select a status dimension and status."
+msgstr "请选择状态维度和状态。"
+
+#. module: wd_contract
+msgid "This lifecycle operation is not available."
+msgstr "此生命周期操作不可用。"
+
+#. module: wd_contract
+msgid "Contract expiry must be invoked by the configured scheduled action."
+msgstr "合同到期任务必须由已配置的定时操作调用。"

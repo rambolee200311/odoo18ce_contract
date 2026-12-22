@@ -54,7 +54,13 @@ class TestContractSecurity(TransactionCase):
     def _make_user(cls, key, companies, roles):
         login = "wd_contract_%s_%s" % (key, uuid.uuid4().hex[:8])
         group_ids = [cls.group_internal.id] + [group.id for group in roles]
-        return cls.env["res.users"].with_context(no_reset_password=True).create(
+        # Enterprise 扩展可能要求伙伴默认值；CE 中没有该字段时不添加 EE 依赖。
+        partner_defaults = {}
+        if "autopost_bills" in cls.env["res.partner"]._fields:
+            partner_defaults["default_autopost_bills"] = cls.env["res.partner"].default_get(
+                ["autopost_bills"]
+            ).get("autopost_bills", "ask")
+        return cls.env["res.users"].with_context(no_reset_password=True, **partner_defaults).create(
             {
                 "name": "CC-01 %s" % key,
                 "login": login,
@@ -361,9 +367,10 @@ class TestContractSecurity(TransactionCase):
 
         for field_name in ("name", "category_id", "partner_name", "currency_id", "signature_status_id"):
             with self.subTest(field=field_name):
-                with self.assertRaises(ValidationError):
+                expected = AccessError if field_name == "signature_status_id" else ValidationError
+                with self.assertRaises(expected):
                     contract.write({field_name: False})
-                with self.assertRaises(ValidationError):
+                with self.assertRaises(expected):
                     contract.with_context(rpc=True).write({field_name: False})
         for field_name in ("company_id", "owner_id"):
             with self.subTest(field=field_name):

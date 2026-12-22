@@ -13,3 +13,15 @@ access_wd_contract_share_owner,wd.contract.share owner service,model_wd_contract
 access_wd_contract_share_reader,wd.contract.share reader,model_wd_contract_share,group_contract_reader,1,0,0,0
 access_wd_contract_owner_transfer_wizard_admin,wd.contract.owner.transfer wizard admin,model_wd_contract_owner_transfer_wizard,group_contract_admin,1,1,1,1
 access_wd_contract_owner_transfer_wizard_owner,wd.contract.owner.transfer wizard owner,model_wd_contract_owner_transfer_wizard,group_contract_owner,1,1,1,1
+access_wd_contract_renewal_admin,wd.contract.renewal admin,model_wd_contract_renewal,group_contract_admin,1,1,1,0
+access_wd_contract_renewal_owner,wd.contract.renewal owner,model_wd_contract_renewal,group_contract_owner,1,1,1,0
+access_wd_contract_renewal_reader,wd.contract.renewal reader,model_wd_contract_renewal,group_contract_reader,1,0,0,0
+access_wd_contract_renewal_service,wd.contract.renewal lifecycle service,model_wd_contract_renewal,group_contract_lifecycle_service,1,0,0,0
+access_wd_contract_change_admin,wd.contract.change admin,model_wd_contract_change,group_contract_admin,1,0,1,0
+access_wd_contract_change_owner,wd.contract.change owner,model_wd_contract_change,group_contract_owner,1,0,1,0
+access_wd_contract_change_reader,wd.contract.change reader,model_wd_contract_change,group_contract_reader,1,0,0,0
+access_wd_contract_lifecycle_service,wd.contract lifecycle service,model_wd_contract,group_contract_lifecycle_service,1,1,0,0
+access_wd_contract_status_lifecycle_service,wd.contract.status lifecycle service,model_wd_contract_status,group_contract_lifecycle_service,1,0,0,0
+access_wd_contract_category_lifecycle_service,wd.contract.category lifecycle service,model_wd_contract_category,group_contract_lifecycle_service,1,0,0,0
+access_wd_contract_lifecycle_wizard_admin,wd.contract.lifecycle.wizard admin,model_wd_contract_lifecycle_wizard,group_contract_admin,1,1,1,1
+access_wd_contract_lifecycle_wizard_owner,wd.contract.lifecycle.wizard owner,model_wd_contract_lifecycle_wizard,group_contract_owner,1,1,1,1

@@ -13,4 +13,10 @@
         <field name="name">Authorized Contract Reader</field>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
+    <!-- 定时任务使用独立普通用户和最小业务组，不继承管理员或超级用户权限。 -->
+    <record id="group_contract_lifecycle_service" model="res.groups">
+        <field name="name">Contract Lifecycle Service</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
 </odoo>

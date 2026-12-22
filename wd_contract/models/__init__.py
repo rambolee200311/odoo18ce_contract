@@ -4,3 +4,5 @@ from . import contract_status
 from . import contract
 from . import contract_share
 from . import contract_owner_transfer_wizard
+from . import contract_lifecycle
+from . import contract_lifecycle_wizard

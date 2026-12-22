@@ -738,3 +738,523 @@ msgstr "Alleen-lezen delen"
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
 msgid "Cancel"
 msgstr "Annuleren"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__actual_termination_date
+msgid "Actual Termination Date"
+msgstr "Werkelijke beëindigingsdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_ids
+msgid "Renewal History"
+msgstr "Verlengingsgeschiedenis"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract__change_ids
+msgid "Change History"
+msgstr "Wijzigingsgeschiedenis"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__state
+msgid "State"
+msgstr "Status"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_start_date
+msgid "Source Period Start"
+msgstr "Begindatum bronperiode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_end_date
+msgid "Source Period End"
+msgstr "Einddatum bronperiode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_start_date
+msgid "Candidate Start"
+msgstr "Begindatum kandidaatperiode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_end_date
+msgid "Candidate End"
+msgstr "Einddatum kandidaatperiode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_start_date
+msgid "Confirmed Period Start"
+msgstr "Begindatum bevestigde periode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_end_date
+msgid "Confirmed Period End"
+msgstr "Einddatum bevestigde periode"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_by
+msgid "Requested By"
+msgstr "Kandidaat aangemaakt door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_at
+msgid "Requested At"
+msgstr "Kandidaat aangemaakt op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_by
+msgid "Confirmed By"
+msgstr "Bevestigd door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_at
+msgid "Confirmed At"
+msgstr "Bevestigd op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmation_note
+msgid "Confirmation Note"
+msgstr "Toelichting bij bevestiging"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__is_stale
+msgid "Is Stale"
+msgstr "Kandidaat is verouderd"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_type
+msgid "Event Type"
+msgstr "Gebeurtenistype"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_date
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__event_date
+msgid "Event Date"
+msgstr "Gebeurtenisdatum"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__description
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__description
+msgid "Description"
+msgstr "Omschrijving"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__reason
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__reason
+msgid "Reason"
+msgstr "Reden"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_before_key
+msgid "Status Before Key"
+msgstr "Semantische sleutel vorige status"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_after_key
+msgid "Status After Key"
+msgstr "Semantische sleutel nieuwe status"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__actor_id
+msgid "Actor"
+msgstr "Uitgevoerd door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__occurred_at
+msgid "Occurred At"
+msgstr "Vastgelegd op"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__attachment_ids
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__attachment_ids
+msgid "Evidence Attachments"
+msgstr "Onderbouwing bijlagen"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__operation
+msgid "Operation"
+msgstr "Bewerking"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_dimension
+msgid "Status Dimension"
+msgstr "Statusdimensie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_id
+msgid "Status"
+msgstr "Status"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__all_signatories_confirmed
+msgid "All Required Signatories Have Signed"
+msgstr "Alle vereiste ondertekenaars hebben getekend"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Record Lifecycle Action"
+msgstr "Contractlevenscyclus vastleggen"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+msgid "Calculate Renewal Candidate"
+msgstr "Verlengingskandidaat berekenen"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Renewal Candidate"
+msgstr "Verlengingskandidaat"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Refresh Candidate"
+msgstr "Kandidaat vernieuwen"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Confirm Renewal"
+msgstr "Verlenging bevestigen"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Source Period"
+msgstr "Huidige bronperiode"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Candidate Period"
+msgstr "Kandidaatperiode"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+msgid "Confirmation History"
+msgstr "Bevestigingsgeschiedenis"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_change_list
+msgid "Contract Change History"
+msgstr "Contractwijzigingsgeschiedenis"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+msgid "Confirm"
+msgstr "Bevestigen"
+
+#. module: wd_contract
+#: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+msgid "Update a Business Status"
+msgstr "Bedrijfsstatus wijzigen"
+
+#. module: wd_contract
+msgid "Restore an Expired Contract"
+msgstr "Verlopen contract herstellen"
+
+#. module: wd_contract
+msgid "Record Early Termination"
+msgstr "Voortijdige beëindiging vastleggen"
+
+#. module: wd_contract
+msgid "Void a Contract Record"
+msgstr "Contractregistratie ongeldig maken"
+
+#. module: wd_contract
+msgid "Record a Supplement"
+msgstr "Aanvulling vastleggen"
+
+#. module: wd_contract
+msgid "Candidate"
+msgstr "Kandidaat"
+
+#. module: wd_contract
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+#. module: wd_contract
+msgid "Supplement"
+msgstr "Aanvulling"
+
+#. module: wd_contract
+msgid "Early Termination"
+msgstr "Voortijdige beëindiging"
+
+#. module: wd_contract
+msgid "Void"
+msgstr "Ongeldig"
+
+#. module: wd_contract
+msgid "Contract Lifecycle Service"
+msgstr "Contractlevenscyclusservice"
+
+#. module: wd_contract
+msgid "Lifecycle dates and internal revision are set only by controlled services."
+msgstr "Levenscyclusdatums en interne revisies mogen alleen via gecontroleerde diensten worden ingesteld."
+
+#. module: wd_contract
+msgid "Set non-initial business statuses through the controlled lifecycle action."
+msgstr "Stel niet-initiële bedrijfsstatussen in via de gecontroleerde levenscyclusactie."
+
+#. module: wd_contract
+msgid "The lifecycle service user may only perform scheduled lifecycle updates."
+msgstr "De levenscyclusservicegebruiker mag alleen geplande levenscyclusupdates uitvoeren."
+
+#. module: wd_contract
+msgid "Protected contract and lifecycle fields require a controlled operation."
+msgstr "Beveiligde contract- en levenscyclusvelden vereisen een gecontroleerde bewerking."
+
+#. module: wd_contract
+msgid "The renewal interval must be a positive integer."
+msgstr "De verlengingsperiode moet een positief geheel getal zijn."
+
+#. module: wd_contract
+msgid "A renewal period must start after its source period."
+msgstr "Een verlengingsperiode moet na de bronperiode beginnen."
+
+#. module: wd_contract
+msgid "The candidate end date must not precede its start date."
+msgstr "De einddatum van de kandidaatperiode mag niet vóór de begindatum liggen."
+
+#. module: wd_contract
+msgid "Renewal records must be created through the contract renewal action."
+msgstr "Verlengingsrecords moeten via de contractverlengingsactie worden aangemaakt."
+
+#. module: wd_contract
+msgid "A confirmed renewal history cannot be changed."
+msgstr "Een bevestigde verlengingsgeschiedenis kan niet worden gewijzigd."
+
+#. module: wd_contract
+msgid "Only renewal confirmation metadata may be written by the confirmation service."
+msgstr "De bevestigingsservice mag alleen bevestigingsmetadata van de verlenging schrijven."
+
+#. module: wd_contract
+msgid "A confirmed renewal history cannot be refreshed."
+msgstr "Een bevestigde verlengingsgeschiedenis kan niet worden vernieuwd."
+
+#. module: wd_contract
+msgid "Only candidate snapshots may be refreshed."
+msgstr "Alleen kandidaatsnapshots mogen worden vernieuwd."
+
+#. module: wd_contract
+msgid "Renewal history and source snapshots are protected."
+msgstr "Verlengingsgeschiedenis en bronsnapshots zijn beveiligd."
+
+#. module: wd_contract
+msgid "Refresh the stale renewal candidate before editing it."
+msgstr "Vernieuw de verouderde verlengingskandidaat voordat u deze bewerkt."
+
+#. module: wd_contract
+msgid "Only candidate dates may be edited before confirmation."
+msgstr "Vóór bevestiging mogen alleen de kandidaatdatums worden bewerkt."
+
+#. module: wd_contract
+msgid "Renewal candidates and history cannot be deleted."
+msgstr "Verlengingskandidaten en -geschiedenis kunnen niet worden verwijderd."
+
+#. module: wd_contract
+msgid "Contract change events must be recorded through a controlled action."
+msgstr "Contractwijzigingen moeten via een gecontroleerde actie worden vastgelegd."
+
+#. module: wd_contract
+msgid "Formal contract change events are immutable."
+msgstr "Formele contractwijzigingen zijn onveranderlijk."
+
+#. module: wd_contract
+msgid "Formal contract change events cannot be deleted."
+msgstr "Formele contractwijzigingen kunnen niet worden verwijderd."
+
+#. module: wd_contract
+msgid "Only the assigned contract owner or an administrator may open lifecycle actions."
+msgstr "Alleen de toegewezen contracteigenaar of een beheerder mag levenscyclusacties openen."
+
+#. module: wd_contract
+msgid "Only an assigned contract owner or authorized administrator may manage lifecycle facts."
+msgstr "Alleen de toegewezen contracteigenaar of een bevoegde beheerder mag levenscyclusfeiten beheren."
+
+#. module: wd_contract
+msgid "The lifecycle operator must have access to the contract company."
+msgstr "De levenscyclusuitvoerder moet toegang hebben tot het contractbedrijf."
+
+#. module: wd_contract
+msgid "Lifecycle operations require a registered contract."
+msgstr "Levenscyclusbewerkingen vereisen een geregistreerd contract."
+
+#. module: wd_contract
+msgid "One or more evidence attachments no longer exist."
+msgstr "Een of meer onderbouwende bijlagen bestaan niet meer."
+
+#. module: wd_contract
+msgid "Evidence attachments must already belong to this contract."
+msgstr "Onderbouwende bijlagen moeten al bij dit contract horen."
+
+#. module: wd_contract
+msgid "A reason is required for a status change."
+msgstr "Voor een statuswijziging is een reden vereist."
+
+#. module: wd_contract
+msgid "Select an active status from the same dimension."
+msgstr "Selecteer een actieve status uit dezelfde dimensie."
+
+#. module: wd_contract
+msgid "Terminated or voided contracts cannot be restored through ordinary status maintenance."
+msgstr "Beëindigde of ongeldig gemaakte contracten kunnen niet via gewoon statusbeheer worden hersteld."
+
+#. module: wd_contract
+msgid "Use the dedicated expiry, termination, or void action for this status."
+msgstr "Gebruik de specifieke actie voor verlopen, beëindiging of ongeldig maken om deze status in te stellen."
+
+#. module: wd_contract
+msgid "Use the controlled expired-contract recovery action."
+msgstr "Gebruik de gecontroleerde herstelactie voor verlopen contracten."
+
+#. module: wd_contract
+msgid "Confirm that every required signatory has signed before setting this status."
+msgstr "Bevestig dat alle vereiste ondertekenaars hebben getekend voordat u deze status instelt."
+
+#. module: wd_contract
+msgid "%s status changed from %s to %s. Reason: %s"
+msgstr "De status %s is gewijzigd van %s naar %s. Reden: %s"
+
+#. module: wd_contract
+msgid "The selected status dimension is invalid."
+msgstr "De geselecteerde statusdimensie is ongeldig."
+
+#. module: wd_contract
+msgid "The selected status no longer exists."
+msgstr "De geselecteerde status bestaat niet meer."
+
+#. module: wd_contract
+msgid "Only an expired contract can be restored to valid."
+msgstr "Alleen een verlopen contract kan worden hersteld naar geldig."
+
+#. module: wd_contract
+msgid "An active Valid status is required to restore this contract."
+msgstr "Voor herstel van dit contract is een actieve status Geldig vereist."
+
+#. module: wd_contract
+msgid "Enter a positive renewal interval using days, months, or years."
+msgstr "Voer een positieve verlengingsperiode in dagen, maanden of jaren in."
+
+#. module: wd_contract
+msgid "A verified main end date is required to calculate a renewal candidate."
+msgstr "Een geverifieerde hoofdeinddatum is vereist om een verlengingskandidaat te berekenen."
+
+#. module: wd_contract
+msgid "A terminated or voided contract cannot receive a renewal candidate."
+msgstr "Een beëindigd of ongeldig gemaakt contract kan geen verlengingskandidaat krijgen."
+
+#. module: wd_contract
+msgid "The current period start date conflicts with its end date."
+msgstr "De begindatum van de huidige periode is in strijd met de einddatum."
+
+#. module: wd_contract
+msgid "The original period dates conflict; verify them before renewal."
+msgstr "De oorspronkelijke periodedatums zijn tegenstrijdig; controleer ze vóór verlenging."
+
+#. module: wd_contract
+msgid "The renewal candidate is not available for this contract."
+msgstr "De verlengingskandidaat is niet beschikbaar voor dit contract."
+
+#. module: wd_contract
+msgid "The renewal candidate does not belong to this contract."
+msgstr "De verlengingskandidaat hoort niet bij dit contract."
+
+#. module: wd_contract
+msgid "The renewal candidate is stale. Refresh it before confirmation."
+msgstr "De verlengingskandidaat is verouderd. Vernieuw deze vóór bevestiging."
+
+#. module: wd_contract
+msgid "A terminated or voided contract cannot be renewed."
+msgstr "Een beëindigd of ongeldig gemaakt contract kan niet worden verlengd."
+
+#. module: wd_contract
+msgid "The renewal candidate dates are not valid."
+msgstr "De datums van de verlengingskandidaat zijn ongeldig."
+
+#. module: wd_contract
+msgid "The renewal candidate has inconsistent confirmation history."
+msgstr "De bevestigingsgeschiedenis van de verlengingskandidaat is inconsistent."
+
+#. module: wd_contract
+msgid "A supplement date and description are required."
+msgstr "Een datum en omschrijving van de aanvulling zijn vereist."
+
+#. module: wd_contract
+msgid "A supplement event date cannot be in the future."
+msgstr "De datum van een aanvulling kan niet in de toekomst liggen."
+
+#. module: wd_contract
+msgid "An actual termination date and reason are required."
+msgstr "Een werkelijke beëindigingsdatum en reden zijn vereist."
+
+#. module: wd_contract
+msgid "The actual termination date cannot be in the future."
+msgstr "De werkelijke beëindigingsdatum kan niet in de toekomst liggen."
+
+#. module: wd_contract
+msgid "This contract is already terminated or voided."
+msgstr "Dit contract is al beëindigd of ongeldig gemaakt."
+
+#. module: wd_contract
+msgid "A termination on or after the main end date is not an early termination."
+msgstr "Een beëindiging op of na de hoofdeinddatum is geen voortijdige beëindiging."
+
+#. module: wd_contract
+msgid "An active Terminated status is required."
+msgstr "Een actieve status Beëindigd is vereist."
+
+#. module: wd_contract
+msgid "A void reason is required."
+msgstr "Een reden voor ongeldig maken is vereist."
+
+#. module: wd_contract
+msgid "A void event date cannot be in the future."
+msgstr "De datum waarop het record ongeldig is gemaakt kan niet in de toekomst liggen."
+
+#. module: wd_contract
+msgid "An active Voided status is required."
+msgstr "Een actieve status Ongeldig is vereist."
+
+#. module: wd_contract
+msgid "Contract expiry must run as the configured lifecycle service user."
+msgstr "Contractverval moet worden uitgevoerd als de geconfigureerde levenscyclusservicegebruiker."
+
+#. module: wd_contract
+msgid "The cron user lacks the contract lifecycle service role."
+msgstr "De cron-gebruiker mist de rol Contractlevenscyclusservice."
+
+#. module: wd_contract
+msgid "An active Expired status is required for the scheduled update."
+msgstr "Voor de geplande update is een actieve status Verlopen vereist."
+
+#. module: wd_contract
+msgid "Automatically marked expired because the confirmed main end date %s has passed."
+msgstr "Automatisch als verlopen gemarkeerd omdat de bevestigde hoofdeinddatum %s is verstreken."
+
+#. module: wd_contract
+msgid "Renewal period confirmed by %s: %s to %s."
+msgstr "Verlengingsperiode bevestigd door %s: %s tot %s."
+
+#. module: wd_contract
+msgid "Supplement recorded: %s"
+msgstr "Aanvulling vastgelegd: %s"
+
+#. module: wd_contract
+msgid "Contract recorded as terminated on %s. Reason: %s"
+msgstr "Contract beëindigd geregistreerd op %s. Reden: %s"
+
+#. module: wd_contract
+msgid "Contract record voided. Reason: %s"
+msgstr "Contractregistratie ongeldig gemaakt. Reden: %s"
+
+#. module: wd_contract
+msgid "The contract no longer exists."
+msgstr "Het contract bestaat niet meer."
+
+#. module: wd_contract
+msgid "Select a status dimension and status."
+msgstr "Selecteer een statusdimensie en status."
+
+#. module: wd_contract
+msgid "This lifecycle operation is not available."
+msgstr "Deze levenscyclusbewerking is niet beschikbaar."
+
+#. module: wd_contract
+msgid "Contract expiry must be invoked by the configured scheduled action."
+msgstr "Contractverval moet worden gestart door de geconfigureerde geplande actie."

@@ -2,10 +2,10 @@
 
 ## 项目状态
 
-- 本项目已形成 SRS v1.0、Business Decisions v1.0、TDD v1.1 和 Implementation Plan v1.0 正式基线；实施计划已启动。CC-00 已关闭；CC-01 v1.0 已正式关闭并 PASS；CC-02 v1.0 已由用户正式关闭并 PASS；CC-03 v0.1 Draft 已提交评审，尚未实施。
+- 本项目已形成 SRS v1.0、Business Decisions v1.0、TDD v1.1 和 Implementation Plan v1.1 正式基线；实施计划已启动。Implementation Plan v1.1 仅为 CC-09 增加真实后台 Cron 调度的必需验收，其他 v1.0 范围和授权边界不变。CC-00 已关闭；CC-01 v1.0 已正式关闭并 PASS；CC-02 v1.0 已由用户正式关闭并 PASS；CC-03 v1.0 已冻结并在一次性授权下实施。
 - CC-01 冻结工作包及执行记录见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-01_IHR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_ATR_v1.0.md`。
 - CC-02 冻结工作包、ATR 和 IHR 分别见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-02_ATR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_IHR_v1.0.md`；CC-02 已正式关闭并 PASS。
-- CC-03 生命周期、续约及变更管理工作包为 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_v0.1.md`；当前仅为 Draft，必须先评审冻结再执行。
+- CC-03 生命周期、续约及变更管理工作包为 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_v1.0.md`；用户已确认未确认续约候选不阻止自动到期。经并发验收补充后，用户已正式关闭 CC-03，状态 PASS；独立 ATR/IHR v1.1 记录结论和留存测试记录。CC-04 工作包 v0.1 Draft 已起草，未实施。真实后台 Cron 调度列为 CC-09 必需验收项。报告见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_ATR_v1.1.md` 与 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_IHR_v1.1.md`。
 - Odoo 模块技术名称为 `wd_contract`；作者公司为 `beesmart group`；作者为 `lijianqiang`。
 - 需求基线见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.0.md`；已确认业务原则与可在集成验证/UAT 调整的初始规则分别记录于 `docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.0.md`。
 - 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v1.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。

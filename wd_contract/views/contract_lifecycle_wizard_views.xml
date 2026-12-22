@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- 单次操作临时收集事实和原因，不保存额外业务流程状态。 -->
+    <record id="view_wd_contract_lifecycle_wizard_form" model="ir.ui.view">
+        <field name="name">wd.contract.lifecycle.wizard.form</field>
+        <field name="model">wd.contract.lifecycle.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record Lifecycle Action">
+                <group>
+                    <field name="contract_id"/>
+                    <field name="operation"/>
+                    <field name="status_dimension" invisible="operation != 'status'"/>
+                    <field name="status_id" invisible="operation != 'status'"/>
+                    <field name="all_signatories_confirmed" invisible="operation != 'status' or status_dimension != 'signature'"/>
+                    <field name="event_date" invisible="operation not in ('termination', 'void', 'supplement')"/>
+                    <field name="description" invisible="operation != 'supplement'"/>
+                    <field name="reason" invisible="operation == 'supplement'"/>
+                    <field name="attachment_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
