@@ -6,3 +6,5 @@ from . import contract_share
 from . import contract_owner_transfer_wizard
 from . import contract_lifecycle
 from . import contract_lifecycle_wizard
+# CC-04 通过单一档案模型保存合同附件和版本，附件保护与回调安全共用 ORM 边界。
+from . import contract_document

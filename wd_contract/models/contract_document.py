@@ -1,0 +1,197 @@
+from urllib.parse import quote
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+
+_DOCUMENT_IMMUTABLE_FIELDS = {
+    "contract_id",
+    "document_type",
+    "previous_document_id",
+    "version_number",
+    "is_signed_original",
+    "file_data",
+    "file_name",
+}
+
+
+class WdContractDocument(models.Model):
+    _name = "wd.contract.document"
+    _description = "Contract Document"
+    _order = "contract_id, previous_document_id, version_number desc, id desc"
+    _check_company_auto = True
+    _sql_constraints = [
+        ("previous_version_uniq", "unique(previous_document_id, version_number)", "A document version already exists."),
+    ]
+
+    contract_id = fields.Many2one(
+        "wd.contract", string="Contract", required=True, ondelete="restrict", index=True, check_company=True
+    )
+    company_id = fields.Many2one(
+        "res.company", string="Company", related="contract_id.company_id", store=True, readonly=True, index=True
+    )
+    name = fields.Char(string="Document Name", required=True)
+    document_type = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("signed_original", "Signed Original"),
+            ("amendment", "Amendment"),
+            ("notice", "Notice"),
+            ("supporting", "Supporting Document"),
+            ("other", "Other"),
+        ],
+        string="Document Type",
+        required=True,
+        default="other",
+        index=True,
+    )
+    previous_document_id = fields.Many2one(
+        "wd.contract.document", string="Previous Version", ondelete="restrict", index=True
+    )
+    version_ids = fields.One2many("wd.contract.document", "previous_document_id", string="Next Versions")
+    version_number = fields.Integer(string="Version", required=True, readonly=True, default=1, index=True)
+    is_signed_original = fields.Boolean(string="Signed Original", readonly=True, copy=False)
+    file_name = fields.Char(string="File Name", required=True)
+    file_data = fields.Binary(string="File", required=True, attachment=True, copy=False)
+    uploaded_by = fields.Many2one(
+        "res.users", string="Uploaded By", required=True, readonly=True, default=lambda self: self.env.user
+    )
+    uploaded_at = fields.Datetime(string="Uploaded At", required=True, readonly=True, default=fields.Datetime.now)
+    notes = fields.Text(string="Notes")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # 文件首次写入必须和有写权限的父合同在同一业务记录中完成，之后通过新版本保留历史。
+        prepared = []
+        for incoming in vals_list:
+            vals = dict(incoming)
+            contract = self.env["wd.contract"].browse(vals.get("contract_id")).exists()
+            if not contract:
+                raise ValidationError(self.env._("A document must belong to an existing contract."))
+            contract.check_access("write")
+            if contract.company_id not in self.env.user.company_ids:
+                raise AccessError(self.env._("You cannot add a document outside your allowed companies."))
+            if not vals.get("file_data") or not vals.get("file_name"):
+                raise ValidationError(self.env._("Upload a file and provide its file name."))
+            previous = self.browse(vals.get("previous_document_id")).exists()
+            if previous and previous.contract_id != contract:
+                raise ValidationError(self.env._("A document version must belong to the same contract."))
+            if previous:
+                previous.check_access("read")
+                vals["version_number"] = previous.version_number + 1
+            else:
+                vals["version_number"] = 1
+            vals["uploaded_by"] = self.env.uid
+            vals["uploaded_at"] = fields.Datetime.now()
+            vals["is_signed_original"] = vals.get("document_type") == "signed_original"
+            vals.pop("company_id", None)
+            prepared.append(vals)
+        self.check_access("create")
+        return super().create(prepared)
+
+    def write(self, vals):
+        # 版本、父合同、签署原件标记和文件字节均不可通过普通 write/RPC 改写。
+        self.check_access("write")
+        if _DOCUMENT_IMMUTABLE_FIELDS.intersection(vals):
+            raise AccessError(self.env._("Create a new document version instead of changing its file or identity."))
+        for document in self:
+            document.contract_id.check_access("write")
+            if document.is_signed_original:
+                raise AccessError(self.env._("Signed original documents are read-only."))
+        return super().write(vals)
+
+    def unlink(self):
+        # 合同文件及其版本是档案证据；只允许新增版本，不物理删除。
+        self.check_access("unlink")
+        raise UserError(self.env._("Contract document history cannot be deleted."))
+
+    def action_add_version(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.contract_id.check_access("write")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("New Document Version"),
+            "res_model": "wd.contract.document",
+            "view_mode": "form",
+            "target": "current",
+            "context": {
+                "default_contract_id": self.contract_id.id,
+                "default_name": self.name,
+                "default_document_type": self.document_type,
+                "default_previous_document_id": self.id,
+            },
+        }
+
+    def _get_file_attachment(self):
+        self.ensure_one()
+        self.check_access("read")
+        self.contract_id.check_access("read")
+        attachment = self.env["ir.attachment"].search(
+            [
+                ("res_model", "=", self._name),
+                ("res_id", "=", self.id),
+                ("res_field", "=", "file_data"),
+            ],
+            limit=1,
+        )
+        if not attachment or attachment.public:
+            raise AccessError(self.env._("This contract document is not available."))
+        return attachment
+
+    def action_download(self):
+        attachment = self._get_file_attachment()
+        return {"type": "ir.actions.act_url", "url": f"/web/content/{attachment.id}?download=true", "target": "self"}
+
+    def action_preview_pdf(self):
+        self.ensure_one()
+        attachment = self._get_file_attachment()
+        if (self.file_name or "").rsplit(".", 1)[-1].lower() != "pdf":
+            raise UserError(self.env._("Only PDF files can be previewed online."))
+        # 现有 ONLYOFFICE preview 路由固定为只读；文件内容路由仍以当前用户重新校验合同权限。
+        url = f"/onlyoffice/file/content/{attachment.id}"
+        title = quote(self.file_name or self.name)
+        return {
+            "type": "ir.actions.act_url",
+            "url": f"/onlyoffice/preview?url={quote(url, safe='/')}&title={title}",
+            "target": "new",
+        }
+
+
+class WdContractDocumentContract(models.Model):
+    _inherit = "wd.contract"
+
+    document_ids = fields.One2many("wd.contract.document", "contract_id", string="Documents", copy=False)
+
+    def action_open_documents(self):
+        self.ensure_one()
+        self.check_access("read")
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Contract Documents"),
+            "res_model": "wd.contract.document",
+            "view_mode": "list,form",
+            "domain": [("contract_id", "=", self.id)],
+            "context": {"default_contract_id": self.id},
+        }
+
+
+class IrAttachment(models.Model):
+    _inherit = "ir.attachment"
+
+    def _wd_contract_document_is_protected(self):
+        # callback 使用用户上下文直接写附件；用 ORM 识别合同文档，不依赖插件端隐藏编辑按钮。
+        doc_ids = self.filtered(lambda item: item.res_model == "wd.contract.document").mapped("res_id")
+        if not doc_ids:
+            return False
+        return bool(self.env["wd.contract.document"].sudo().browse(doc_ids).exists())
+
+    def write(self, vals):
+        if self._wd_contract_document_is_protected():
+            raise AccessError(self.env._("Contract file attachments are immutable; create a new version."))
+        return super().write(vals)
+
+    def unlink(self):
+        if self._wd_contract_document_is_protected():
+            raise AccessError(self.env._("Contract file attachments cannot be deleted."))
+        return super().unlink()

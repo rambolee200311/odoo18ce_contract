@@ -1258,3 +1258,137 @@ msgstr "此生命周期操作不可用。"
 #. module: wd_contract
 msgid "Contract expiry must be invoked by the configured scheduled action."
 msgstr "合同到期任务必须由已配置的定时操作调用。"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__name
+msgid "Document Name"
+msgstr "文件名称"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__document_type
+msgid "Document Type"
+msgstr "文件类型"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__is_signed_original
+msgid "Signed Original"
+msgstr "签署原件"
+
+#. module: wd_contract
+msgid "Amendment"
+msgstr "补充协议"
+
+#. module: wd_contract
+msgid "Notice"
+msgstr "通知"
+
+#. module: wd_contract
+msgid "Supporting Document"
+msgstr "支持文件"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__previous_document_id
+msgid "Previous Version"
+msgstr "上一版本"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_ids
+msgid "Next Versions"
+msgstr "后续版本"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_number
+msgid "Version"
+msgstr "版本"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_name
+msgid "File Name"
+msgstr "文件名"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_data
+msgid "File"
+msgstr "文件"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_by
+msgid "Uploaded By"
+msgstr "上传人"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_at
+msgid "Uploaded At"
+msgstr "上传时间"
+
+#. module: wd_contract
+msgid "New Document Version"
+msgstr "新建文件版本"
+
+#. module: wd_contract
+msgid "Contract Documents"
+msgstr "合同文件"
+
+#. module: wd_contract
+msgid "Preview PDF"
+msgstr "预览 PDF"
+
+#. module: wd_contract
+msgid "Download"
+msgstr "下载"
+
+#. module: wd_contract
+msgid "Add New Version"
+msgstr "新增版本"
+
+#. module: wd_contract
+msgid "Version History"
+msgstr "版本历史"
+
+#. module: wd_contract
+msgid "Upload a file and provide its file name."
+msgstr "请上传文件并填写文件名。"
+
+#. module: wd_contract
+msgid "A document must belong to an existing contract."
+msgstr "文件必须关联到现有合同。"
+
+#. module: wd_contract
+msgid "You cannot add a document outside your allowed companies."
+msgstr "您不能在授权公司范围外添加文件。"
+
+#. module: wd_contract
+msgid "A document version must belong to the same contract."
+msgstr "文件版本必须属于同一合同。"
+
+#. module: wd_contract
+msgid "Create a new document version instead of changing its file or identity."
+msgstr "请新建文件版本，不要修改文件内容或身份信息。"
+
+#. module: wd_contract
+msgid "Signed original documents are read-only."
+msgstr "签署原件为只读。"
+
+#. module: wd_contract
+msgid "Contract document history cannot be deleted."
+msgstr "合同文件历史不能删除。"
+
+#. module: wd_contract
+msgid "This contract document is not available."
+msgstr "无法访问此合同文件。"
+
+#. module: wd_contract
+msgid "Only PDF files can be previewed online."
+msgstr "仅 PDF 文件支持在线预览。"
+
+#. module: wd_contract
+msgid "Contract file attachments are immutable; create a new version."
+msgstr "合同附件不可修改；请创建新版本。"
+
+#. module: wd_contract
+msgid "Contract file attachments cannot be deleted."
+msgstr "合同附件不能删除。"
+
+#. module: wd_contract
+msgid "A document version already exists."
+msgstr "该文件版本已存在。"

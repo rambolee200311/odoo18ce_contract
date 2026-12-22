@@ -2,13 +2,13 @@
 {
     "name": "BeeSmart Contract Management",
     "summary": "Manage contract records and foundational access rules",
-    "version": "18.0.3.0.0",
+    "version": "18.0.4.0.0",
     "category": "Operations/Contracts",
     "author": "beesmart group",
     "license": "LGPL-3",
     "website": "https://github.com/rambolee200311/odoo18ce_contract",
     "post_init_hook": "post_init_hook",
-    "depends": ["base", "mail", "web"],
+    "depends": ["base", "mail", "web", "onlyoffice_odoo"],
     "data": [
         "security/security_groups.xml",
         "security/ir.model.access.csv",
@@ -23,6 +23,7 @@
         "views/contract_lifecycle_wizard_views.xml",
         "views/configuration_views.xml",
         "views/contract_menus.xml",
+        "views/contract_document_views.xml",
     ],
     "installable": True,
     "application": True,

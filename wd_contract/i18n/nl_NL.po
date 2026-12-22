@@ -1258,3 +1258,137 @@ msgstr "Deze levenscyclusbewerking is niet beschikbaar."
 #. module: wd_contract
 msgid "Contract expiry must be invoked by the configured scheduled action."
 msgstr "Contractverval moet worden gestart door de geconfigureerde geplande actie."
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__name
+msgid "Document Name"
+msgstr "Documentnaam"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__document_type
+msgid "Document Type"
+msgstr "Documenttype"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__is_signed_original
+msgid "Signed Original"
+msgstr "Ondertekend origineel"
+
+#. module: wd_contract
+msgid "Amendment"
+msgstr "Addendum"
+
+#. module: wd_contract
+msgid "Notice"
+msgstr "Kennisgeving"
+
+#. module: wd_contract
+msgid "Supporting Document"
+msgstr "Ondersteunend document"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__previous_document_id
+msgid "Previous Version"
+msgstr "Vorige versie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_ids
+msgid "Next Versions"
+msgstr "Volgende versies"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_number
+msgid "Version"
+msgstr "Versie"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_name
+msgid "File Name"
+msgstr "Bestandsnaam"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_data
+msgid "File"
+msgstr "Bestand"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_by
+msgid "Uploaded By"
+msgstr "Geüpload door"
+
+#. module: wd_contract
+#: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_at
+msgid "Uploaded At"
+msgstr "Geüpload op"
+
+#. module: wd_contract
+msgid "New Document Version"
+msgstr "Nieuwe documentversie"
+
+#. module: wd_contract
+msgid "Contract Documents"
+msgstr "Contractdocumenten"
+
+#. module: wd_contract
+msgid "Preview PDF"
+msgstr "PDF bekijken"
+
+#. module: wd_contract
+msgid "Download"
+msgstr "Downloaden"
+
+#. module: wd_contract
+msgid "Add New Version"
+msgstr "Nieuwe versie toevoegen"
+
+#. module: wd_contract
+msgid "Version History"
+msgstr "Versiegeschiedenis"
+
+#. module: wd_contract
+msgid "Upload a file and provide its file name."
+msgstr "Upload een bestand en geef de bestandsnaam op."
+
+#. module: wd_contract
+msgid "A document must belong to an existing contract."
+msgstr "Een document moet bij een bestaand contract horen."
+
+#. module: wd_contract
+msgid "You cannot add a document outside your allowed companies."
+msgstr "U kunt geen document toevoegen buiten uw toegestane bedrijven."
+
+#. module: wd_contract
+msgid "A document version must belong to the same contract."
+msgstr "Een documentversie moet bij hetzelfde contract horen."
+
+#. module: wd_contract
+msgid "Create a new document version instead of changing its file or identity."
+msgstr "Maak een nieuwe documentversie aan in plaats van het bestand of de identiteit te wijzigen."
+
+#. module: wd_contract
+msgid "Signed original documents are read-only."
+msgstr "Ondertekende originelen zijn alleen-lezen."
+
+#. module: wd_contract
+msgid "Contract document history cannot be deleted."
+msgstr "De contractdocumentgeschiedenis kan niet worden verwijderd."
+
+#. module: wd_contract
+msgid "This contract document is not available."
+msgstr "Dit contractdocument is niet beschikbaar."
+
+#. module: wd_contract
+msgid "Only PDF files can be previewed online."
+msgstr "Alleen PDF-bestanden kunnen online worden bekeken."
+
+#. module: wd_contract
+msgid "Contract file attachments are immutable; create a new version."
+msgstr "Contractbijlagen zijn onveranderlijk; maak een nieuwe versie aan."
+
+#. module: wd_contract
+msgid "Contract file attachments cannot be deleted."
+msgstr "Contractbijlagen kunnen niet worden verwijderd."
+
+#. module: wd_contract
+msgid "A document version already exists."
+msgstr "Deze documentversie bestaat al."

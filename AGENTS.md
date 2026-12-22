@@ -2,14 +2,13 @@
 
 ## 项目状态
 
-- 本项目已形成 SRS v1.0、Business Decisions v1.0、TDD v1.1 和 Implementation Plan v1.1 正式基线；实施计划已启动。Implementation Plan v1.1 仅为 CC-09 增加真实后台 Cron 调度的必需验收，其他 v1.0 范围和授权边界不变。CC-00 已关闭；CC-01 v1.0 已正式关闭并 PASS；CC-02 v1.0 已由用户正式关闭并 PASS；CC-03 v1.0 已冻结并在一次性授权下实施。
+- 当前冻结基线为 SRS v1.2、Business Decisions v1.2、TDD v1.3、Implementation Plan v1.3 和 CC-04 v1.0。CC-00 至 CC-04 均已正式关闭且 PASS；CC-04 独立 ATR/IHR v1.0 记录自动化回归及 ONLYOFFICE PDF 真实浏览器预览证据。CC-05 v0.1 Draft 已提交评审，尚未冻结或实施。
 - CC-01 冻结工作包及执行记录见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-01_IHR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-01_ATR_v1.0.md`。
 - CC-02 冻结工作包、ATR 和 IHR 分别见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_v1.0.md`、`docs/technical/BeeSmart_3PL_Contract_Management_CC-02_ATR_v1.0.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_CC-02_IHR_v1.0.md`；CC-02 已正式关闭并 PASS。
-- CC-03 生命周期、续约及变更管理工作包为 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_v1.0.md`；用户已确认未确认续约候选不阻止自动到期。经并发验收补充后，用户已正式关闭 CC-03，状态 PASS；独立 ATR/IHR v1.1 记录结论和留存测试记录。CC-04 工作包 v0.1 Draft 已起草，未实施。真实后台 Cron 调度列为 CC-09 必需验收项。报告见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_ATR_v1.1.md` 与 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_IHR_v1.1.md`。
+- CC-03 生命周期、续约及变更管理工作包为 `docs/technical/BeeSmart_3PL_Contract_Management_CC-03_v1.0.md`；U-24 确认未确认续约候选不阻止自动到期、候选保留，确认候选不自动恢复有效状态。CC-03 已正式关闭并 PASS；独立 ATR/IHR v1.1 保留验收证据。CC-04 v1.0 已正式关闭并 PASS，范围限于一个文件模型、合同文件/附件权限和现有 ONLYOFFICE PDF 只读预览。模板/Word 编辑/合同生成移至第二期。真实后台 Cron 调度列为 CC-09 必需验收项。CC-04 当前报告见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-04_ATR_v1.0.md` 与 `docs/technical/BeeSmart_3PL_Contract_Management_CC-04_IHR_v1.0.md`。CC-05 工作包草稿见 `docs/technical/BeeSmart_3PL_Contract_Management_CC-05_v0.1.md`。
 - Odoo 模块技术名称为 `wd_contract`；作者公司为 `beesmart group`；作者为 `lijianqiang`。
-- 需求基线见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.0.md`；已确认业务原则与可在集成验证/UAT 调整的初始规则分别记录于 `docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.0.md`。
-- 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v1.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。
-- 后续实施按已批准的 Implementation Plan v1.0 一次性授权范围及各 CC 冻结工作包执行；授权边界外仍须取得用户明确授权。
+- 当前需求、决策、技术设计及实施计划分别见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.2.md`、`docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.2.md`、`docs/technical/BeeSmart_3PL_Contract_Management_TDD_v1.3.md` 和 `docs/technical/BeeSmart_3PL_Contract_Management_Implementation_Plan_v1.3.md`；旧版本留作历史记录。
+- 第一/二期范围冻结摘要见 `docs/technical/BeeSmart_3PL_Contract_Management_Phase1_Scope_Change_Summary_v0.2.md`。一次性实施授权在指定开发测试环境及既定数据边界内继续有效。ngrok 不得在业务代码中硬编码；创建新的公网隧道前须单独确认外部暴露边界。
 
 ## GitHub 仓库配置
 

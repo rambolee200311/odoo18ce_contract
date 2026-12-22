@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_wd_contract_document_list" model="ir.ui.view">
+        <field name="name">wd.contract.document.list</field>
+        <field name="model">wd.contract.document</field>
+        <field name="arch" type="xml">
+            <list string="Contract Documents" default_order="contract_id, version_number desc">
+                <field name="contract_id"/>
+                <field name="name"/>
+                <field name="document_type"/>
+                <field name="version_number"/>
+                <field name="previous_document_id" optional="hide"/>
+                <field name="is_signed_original"/>
+                <field name="uploaded_by"/>
+                <field name="uploaded_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_wd_contract_document_form" model="ir.ui.view">
+        <field name="name">wd.contract.document.form</field>
+        <field name="model">wd.contract.document</field>
+        <field name="arch" type="xml">
+            <form string="Contract Document">
+                <!-- 文件二进制在创建后只读；修订须创建新版本，服务端模型再次强制检查。 -->
+                <header>
+                    <button name="action_preview_pdf" type="object" string="Preview PDF"
+                            class="btn-primary" invisible="not id"/>
+                    <button name="action_download" type="object" string="Download"
+                            invisible="not id"/>
+                    <button name="action_add_version" type="object" string="Add New Version"
+                            invisible="not id" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="contract_id" readonly="id"/>
+                            <field name="name" readonly="is_signed_original"/>
+                            <field name="document_type" readonly="id"/>
+                            <field name="previous_document_id" readonly="id" domain="[('contract_id', '=', contract_id)]"/>
+                            <field name="version_number" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1"/>
+                            <field name="is_signed_original" readonly="1"/>
+                            <field name="uploaded_by" readonly="1"/>
+                            <field name="uploaded_at" readonly="1"/>
+                            <field name="notes" readonly="is_signed_original"/>
+                        </group>
+                    </group>
+                    <group string="File">
+                        <field name="file_name" readonly="id or is_signed_original"/>
+                        <field name="file_data" filename="file_name" widget="binary"
+                               readonly="id or is_signed_original"/>
+                    </group>
+                    <group string="Version History" invisible="not id">
+                        <field name="version_ids" readonly="1">
+                            <list create="0" edit="0" delete="0">
+                                <field name="version_number"/>
+                                <field name="name"/>
+                                <field name="document_type"/>
+                                <field name="uploaded_by"/>
+                                <field name="uploaded_at"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wd_contract_document" model="ir.actions.act_window">
+        <field name="name">Contract Documents</field>
+        <field name="res_model">wd.contract.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_wd_contract_form_documents" model="ir.ui.view">
+        <field name="name">wd.contract.form.documents</field>
+        <field name="model">wd.contract</field>
+        <field name="inherit_id" ref="view_wd_contract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_documents" type="object" string="Contract Documents"
+                        groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner,wd_contract.group_contract_reader"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_wd_contract_documents" name="Contract Documents"
+              parent="menu_wd_contract_root" action="action_wd_contract_document" sequence="20"
+              groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+</odoo>
