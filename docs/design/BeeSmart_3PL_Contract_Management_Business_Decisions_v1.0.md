@@ -4,9 +4,9 @@
 |---|---|
 | 版本 | v1.0 |
 | 日期 | 2026-12-22 |
-| 状态 | SRS v1.0 初始决策基线 |
+| 状态 | 已冻结业务决策基线；与 SRS v1.0、TDD v1.1 配套 |
 | 关联需求 | [SRS v1.0](BeeSmart_3PL_Contract_Management_SRS_v1.0.md) |
-| 关联技术设计 | [TDD v0.1](../technical/BeeSmart_3PL_Contract_Management_TDD_v0.1.md) |
+| 关联技术设计 | [TDD v1.1](../technical/BeeSmart_3PL_Contract_Management_TDD_v1.1.md) |
 | 评审依据 | [业务评审建议 v0.1](BeeSmart_3PL_Contract_Management_Business_Review_v0.1.md) |
 | 模块横向分析 | [Odoo 合同管理模块横向分析 v0.1](BeeSmart_Contract_Odoo_Module_Comparison_v0.1.md) |
 
@@ -44,6 +44,7 @@
 | U-19 | `wd_contract` 可提供合同专属 Business API，但必须复用现有 Agent 框架、Business API 管理/执行机制及文档处理能力，不重复建设。 | 后续业务评审确认 |
 | U-20 | AI 可分析并准备数据，但正式业务写入前须用户明确确认；确认不得绕过 Agent、Business API、Odoo ACL、Record Rules 或业务约束。 | SRS v0.2/v0.3 已确认原则 |
 | U-21 | 首期保持轻量，不增加未经确认的流程、审批环节及功能范围。 | 后续业务评审确认 |
+| U-22 | AI 合同分析是辅助功能；提取结果供用户阅读合同、填写档案和了解主要条款时参考，不作为法律解释或业务决策的最终依据。用户可修改、补充及确认，系统以用户最终确认的数据为准。 | 用户确认，2026-12-22 |
 
 ## 3. 本次自主选择的初始业务规则
 
@@ -78,7 +79,7 @@
 
 ## 5. 版本和 UAT 变更治理
 
-在集成验证和 UAT 中允许基于实际使用体验修订 I-01 至 I-11。每次变更至少记录：现状问题/证据、修改内容、权限与数据影响、迁移/兼容策略、批准日期及更新后的 SRS/TDD 版本。不得通过 UAT 变更移除 U-01 至 U-21 原则或降低安全要求。
+在集成验证和 UAT 中允许基于实际使用体验修订 I-01 至 I-11。每次变更至少记录：现状问题/证据、修改内容、权限与数据影响、迁移/兼容策略、批准日期及更新后的 SRS/TDD 版本。不得通过 UAT 变更移除 U-01 至 U-22 原则或降低安全要求。
 
 ---
 

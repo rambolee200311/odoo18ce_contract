@@ -2,10 +2,10 @@
 
 ## 项目状态
 
-- 本项目已形成 SRS v1.0 正式需求基线和 TDD v0.1 初始技术设计，尚未开始模块开发。
+- 本项目已形成 SRS v1.0 正式需求基线和 TDD v1.1 技术设计基线，尚未开始模块开发。
 - Odoo 模块技术名称为 `wd_contract`；作者公司为 `beesmart group`；作者为 `lijianqiang`。
 - 需求基线见 `docs/design/BeeSmart_3PL_Contract_Management_SRS_v1.0.md`；已确认业务原则与可在集成验证/UAT 调整的初始规则分别记录于 `docs/design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.0.md`。
-- 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v0.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。
+- 技术设计基线见 `docs/technical/BeeSmart_3PL_Contract_Management_TDD_v1.1.md`；实现前仍须核验 Agent、Business API、Business Skill、ONLYOFFICE 等既有集成接口，不得假定未验证能力。
 - 未经用户明确要求，不在本项目中开始实现、安装模块或升级数据库。
 
 ## GitHub 仓库配置
