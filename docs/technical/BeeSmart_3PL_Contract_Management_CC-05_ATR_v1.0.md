@@ -42,6 +42,20 @@ WD_CONTRACT_REPO_ROOT=/Users/lijianqiang/Documents/odoo18ce_contract docker comp
 
 独立并发检查脚本 `wd_contract/tests/concurrent_contract_warning_check.py` 在 `odoo18ce_contract` 使用两条独立 Odoo ORM 游标同时运行 warning Cron。Odoo ORM 遇到一次 serialization conflict 后由 `retrying` 重试；两路 worker 均完成，最终同一合同来源事项只有一条 warning 和一条 Activity。专用合同被归档，单条取消态 warning 历史保留，不删除记录。
 
+实际执行命令：
+
+```sh
+WD_CONTRACT_REPO_ROOT='/Users/lijianqiang/Documents/odoo18ce_contract' docker compose \
+  -f '/Users/lijianqiang/Documents/odoo18e_llm/BeeSmart Agent/dev-env/ipcc03-l2/compose.yaml' \
+  -f '/Users/lijianqiang/Documents/odoo18ce_contract/compose.ipcc03-l2.override.yaml' \
+  exec -T odoo python3.11 /workspace/odoo-bin shell \
+  -c /tmp/odoo-ipcc03-l2.conf -d odoo18ce_contract --no-http <<'PY'
+exec(open('/workspace/bee_addons/wd_contract/tests/concurrent_contract_warning_check.py', encoding='utf-8').read())
+PY
+```
+
+初次尝试用 `docker compose run` 传入 Shell 子命令被 Odoo 服务默认 entrypoint 拒绝，未进入 Shell、未改数据库；改用上述运行中容器的 `exec` 命令完成检查。脚本首次结果核验沿用了旧 Shell 快照，回滚只读快照后重跑得到成功证据。
+
 额外接收人覆盖已由既有 `test_one_business_item_reuses_one_activity_across_reminder_milestones` 提供，无须增加重复用例：测试为有合同读取权的额外用户授予共享并配置接收，验证提前/截止里程碑共用一条 Activity、站内通知类型为 inbox；撤销其共享后，后续截止提醒不再发送给该用户。该用户没有因接收预警而获得权限。
 
 并结合 CC-01 至 CC-04 全量回归验证现有档案、生命周期、文件版本、附件权限及 ONLYOFFICE 只读回调拒绝行为。日志中出现 `Contract file attachments are immutable; create a new version` 是 CC-04 负向测试预期拒绝，不是测试失败。
