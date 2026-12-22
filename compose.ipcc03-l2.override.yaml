@@ -1,0 +1,7 @@
+services:
+  odoo:
+    volumes:
+      - type: bind
+        source: ${WD_CONTRACT_REPO_ROOT:?Set WD_CONTRACT_REPO_ROOT to the project checkout root}/wd_contract
+        target: /workspace/bee_addons/wd_contract
+        read_only: true
