@@ -2668,3 +2668,139 @@ msgstr "已存在公司、对方、名称和签订日期均相同的合同。"
 #. module: wd_contract
 msgid "Source signature status is missing; provide the historical fact before importing."
 msgstr "缺少来源签署状态；请补充历史事实后再导入。"
+
+#. module: wd_contract
+msgid "Contract Management Workbench"
+msgstr "合同管理工作台"
+
+#. module: wd_contract
+msgid "Review contract status and the actions that need attention."
+msgstr "查看合同状态和需要处理的事项。"
+
+#. module: wd_contract
+msgid "Clear Filters"
+msgstr "清除筛选"
+
+#. module: wd_contract
+msgid "Refresh"
+msgstr "刷新"
+
+#. module: wd_contract
+msgid "Contract filters"
+msgstr "合同筛选"
+
+#. module: wd_contract
+msgid "All Companies"
+msgstr "全部公司"
+
+#. module: wd_contract
+msgid "All Categories"
+msgstr "全部分类"
+
+#. module: wd_contract
+msgid "All Owners"
+msgstr "全部负责人"
+
+#. module: wd_contract
+msgid "Main End Date From"
+msgstr "主终止日期（起）"
+
+#. module: wd_contract
+msgid "Main End Date To"
+msgstr "主终止日期（止）"
+
+#. module: wd_contract
+msgid "Contract groups"
+msgstr "合同分组"
+
+#. module: wd_contract
+msgid "Unable to load the workbench with your current access. Refresh the page or clear filters and try again."
+msgstr "当前权限下无法加载工作台。请刷新页面或清除筛选条件后重试。"
+
+#. module: wd_contract
+msgid "All Contracts"
+msgstr "全部合同"
+
+#. module: wd_contract
+msgid "Expiring Soon"
+msgstr "临近到期"
+
+#. module: wd_contract
+msgid "Renewal Confirmation Due"
+msgstr "待确认续约"
+
+#. module: wd_contract
+msgid "Overdue Items"
+msgstr "逾期未处理"
+
+#. module: wd_contract
+msgid "Recent Items"
+msgstr "近期事项"
+
+#. module: wd_contract
+msgid "Upcoming items for the next seven calendar days and all overdue items."
+msgstr "未来七个自然日内到期的事项及所有逾期事项。"
+
+#. module: wd_contract
+msgid "items"
+msgstr "项事项"
+
+#. module: wd_contract
+msgid "Action Item"
+msgstr "待办事项"
+
+#. module: wd_contract
+msgid "Due Date"
+msgstr "截止日期"
+
+#. module: wd_contract
+msgid "Warning"
+msgstr "预警事项"
+
+#. module: wd_contract
+msgid "day"
+msgstr "天"
+
+#. module: wd_contract
+msgid "days"
+msgstr "天"
+
+#. module: wd_contract
+msgid "Due today"
+msgstr "今天到期"
+
+#. module: wd_contract
+msgid "Loading workbench…"
+msgstr "正在加载工作台…"
+
+#. module: wd_contract
+msgid "No upcoming or overdue items require your action."
+msgstr "目前没有即将到期或逾期的待处理事项。"
+
+#. module: wd_contract
+msgid "The selected company is outside your allowed companies."
+msgstr "所选公司不在你的授权公司范围内。"
+
+#. module: wd_contract
+msgid "A workbench filter contains an invalid record identifier."
+msgstr "工作台筛选条件包含无效记录标识。"
+
+#. module: wd_contract
+msgid "Select an existing contract category."
+msgstr "请选择现有合同分类。"
+
+#. module: wd_contract
+msgid "Enter a valid contract end date range."
+msgstr "请输入有效的合同主终止日期范围。"
+
+#. module: wd_contract
+msgid "The start date must not be after the end date."
+msgstr "起始日期不能晚于结束日期。"
+
+#. module: wd_contract
+msgid "This workbench card is not available."
+msgstr "该工作台卡片不可用。"
+
+#. module: wd_contract
+msgid "Contract Workbench List"
+msgstr "合同工作台列表"

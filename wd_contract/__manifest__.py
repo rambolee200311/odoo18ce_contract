@@ -12,6 +12,12 @@
     "assets": {
         "web.assets_backend": [
             "wd_contract/static/src/contract_import_context.js",
+            "wd_contract/static/src/js/contract_workbench.js",
+            "wd_contract/static/src/xml/contract_workbench.xml",
+            "wd_contract/static/src/scss/contract_workbench.scss",
+        ],
+        "web.assets_unit_tests": [
+            "wd_contract/static/src/tests/contract_workbench.test.js",
         ],
     },
     "data": [
@@ -35,6 +41,7 @@
         "views/contract_risk_views.xml",
         "views/contract_ai_views.xml",
         "views/contract_import_batch_views.xml",
+        "views/contract_workbench_views.xml",
         "views/contract_menus.xml",
     ],
     "installable": True,

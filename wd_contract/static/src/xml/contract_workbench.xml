@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- 英文为基础语言；固定卡片及近期事项均由后端按当前用户权限提供。 -->
+    <t t-name="wd_contract.ContractWorkbench">
+        <main class="o_wd_contract_workbench">
+            <header class="o_wd_contract_workbench__header">
+                <div>
+                    <span class="o_wd_contract_workbench__eyebrow">BeeSmart 3PL</span>
+                    <h1>Contract Management Workbench</h1>
+                    <p class="text-muted mb-0">Review contract status and the actions that need attention.</p>
+                </div>
+                <div class="o_wd_contract_workbench__header_actions">
+                    <button class="btn btn-light" type="button" t-on-click="clearFilters" t-att-disabled="state.loading">
+                        <i class="fa fa-eraser me-1" aria-hidden="true"/> Clear Filters
+                    </button>
+                    <button class="btn btn-primary" type="button" t-on-click="refresh" t-att-disabled="state.loading">
+                        <i class="fa fa-refresh me-1" aria-hidden="true"/> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <section class="o_wd_contract_workbench__filters" aria-label="Contract filters">
+                <label>
+                    <span>Company</span>
+                    <select class="form-select" t-model="state.filters.company_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                        <option value="">All Companies</option>
+                        <t t-foreach="state.options.companies" t-as="company" t-key="company.id">
+                            <option t-att-value="company.id"><t t-esc="company.name"/></option>
+                        </t>
+                    </select>
+                </label>
+                <label>
+                    <span>Category</span>
+                    <select class="form-select" t-model="state.filters.category_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                        <option value="">All Categories</option>
+                        <t t-foreach="state.options.categories" t-as="category" t-key="category.id">
+                            <option t-att-value="category.id"><t t-esc="category.name"/></option>
+                        </t>
+                    </select>
+                </label>
+                <label>
+                    <span>Contract Owner</span>
+                    <select class="form-select" t-model="state.filters.owner_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                        <option value="">All Owners</option>
+                        <t t-foreach="state.options.owners" t-as="owner" t-key="owner.id">
+                            <option t-att-value="owner.id"><t t-esc="owner.name"/></option>
+                        </t>
+                    </select>
+                </label>
+                <label>
+                    <span>Main End Date From</span>
+                    <input class="form-control" type="date" t-model="state.filters.date_from" t-on-change="onFilterChange" t-att-disabled="state.loading"/>
+                </label>
+                <label>
+                    <span>Main End Date To</span>
+                    <input class="form-control" type="date" t-model="state.filters.date_to" t-on-change="onFilterChange" t-att-disabled="state.loading"/>
+                </label>
+            </section>
+
+            <div t-if="state.error" class="alert alert-warning" role="alert">
+                Unable to load the workbench with your current access. Refresh the page or clear filters and try again.
+            </div>
+
+            <section class="o_wd_contract_workbench__cards" aria-label="Contract groups">
+                <t t-foreach="state.cards" t-as="card" t-key="card.key">
+                    <button class="o_wd_contract_workbench__card" t-att-class="'tone-' + cardTone(card.key)"
+                            type="button" t-on-click="() => this.openCard(card.key)" t-att-disabled="state.loading or state.error">
+                        <span class="o_wd_contract_workbench__card_text">
+                            <span class="o_wd_contract_workbench__card_title"><t t-esc="cardLabel(card.key)"/></span>
+                            <span class="o_wd_contract_workbench__card_count" t-att-class="'text-' + (cardTone(card.key) === 'neutral' ? 'secondary' : cardTone(card.key))">
+                                <t t-esc="card.count"/>
+                            </span>
+                        </span>
+                        <i class="fa fa-angle-right o_wd_contract_workbench__card_arrow" aria-hidden="true"/>
+                    </button>
+                </t>
+            </section>
+
+            <section class="o_wd_contract_workbench__recent">
+                <div class="o_wd_contract_workbench__section_heading">
+                    <div>
+                        <h2>Recent Items</h2>
+                        <p class="text-muted mb-0">Upcoming items for the next seven calendar days and all overdue items.</p>
+                    </div>
+                    <span class="o_wd_contract_workbench__item_count"><t t-esc="state.recentItems.length"/> items</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table o_wd_contract_workbench__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Contract</th>
+                                <th scope="col">Action Item</th>
+                                <th scope="col">Due Date</th>
+                                <th scope="col" class="text-end"><span class="visually-hidden">Open Contract</span></th>
+                            </tr>
+                        </thead>
+                        <tbody t-if="!state.loading and state.recentItems.length">
+                            <tr t-foreach="state.recentItems" t-as="item" t-key="item.item_type + '-' + item.contract_id + '-' + item.due_date + '-' + item.title">
+                                <td>
+                                    <button class="o_wd_contract_workbench__contract_link" type="button" t-on-click="() => this.openContract(item.contract_id)">
+                                        <strong><t t-esc="item.contract_name"/></strong>
+                                        <small><t t-esc="item.contract_code"/></small>
+                                    </button>
+                                </td>
+                                <td>
+                                    <span class="o_wd_contract_workbench__item_type"><t t-esc="itemTypeLabel(item.item_type)"/></span>
+                                    <span><t t-esc="item.title"/></span>
+                                </td>
+                                <td>
+                                    <span t-att-class="item.is_overdue ? 'text-danger fw-semibold' : 'text-muted'">
+                                        <t t-esc="deadlineLabel(item)"/>
+                                    </span>
+                                    <small class="o_wd_contract_workbench__date"><t t-esc="item.due_date"/></small>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-link" type="button" t-on-click="() => this.openContract(item.contract_id)" aria-label="Open Contract">
+                                        <i class="fa fa-arrow-right" aria-hidden="true"/>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div t-if="state.loading" class="o_wd_contract_workbench__empty">Loading workbench…</div>
+                <div t-elif="!state.error and !state.recentItems.length" class="o_wd_contract_workbench__empty">
+                    <i class="fa fa-check-circle-o" aria-hidden="true"/>
+                    <span>No upcoming or overdue items require your action.</span>
+                </div>
+            </section>
+        </main>
+    </t>
+</templates>

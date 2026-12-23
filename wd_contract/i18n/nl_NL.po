@@ -2664,3 +2664,139 @@ msgstr "Er bestaat al een contract met hetzelfde bedrijf, dezelfde tegenpartij, 
 #. module: wd_contract
 msgid "Source signature status is missing; provide the historical fact before importing."
 msgstr "De bron mist de ondertekeningsstatus; vul het historische feit in voordat u importeert."
+
+#. module: wd_contract
+msgid "Contract Management Workbench"
+msgstr "Contractbeheerwerkplek"
+
+#. module: wd_contract
+msgid "Review contract status and the actions that need attention."
+msgstr "Bekijk contractstatussen en acties die aandacht nodig hebben."
+
+#. module: wd_contract
+msgid "Clear Filters"
+msgstr "Filters wissen"
+
+#. module: wd_contract
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#. module: wd_contract
+msgid "Contract filters"
+msgstr "Contractfilters"
+
+#. module: wd_contract
+msgid "All Companies"
+msgstr "Alle bedrijven"
+
+#. module: wd_contract
+msgid "All Categories"
+msgstr "Alle categorieën"
+
+#. module: wd_contract
+msgid "All Owners"
+msgstr "Alle contracteigenaren"
+
+#. module: wd_contract
+msgid "Main End Date From"
+msgstr "Hoofdeinddatum vanaf"
+
+#. module: wd_contract
+msgid "Main End Date To"
+msgstr "Hoofdeinddatum tot en met"
+
+#. module: wd_contract
+msgid "Contract groups"
+msgstr "Contractgroepen"
+
+#. module: wd_contract
+msgid "Unable to load the workbench with your current access. Refresh the page or clear filters and try again."
+msgstr "De werkplek kan niet worden geladen met uw huidige toegangsrechten. Vernieuw de pagina of wis de filters en probeer het opnieuw."
+
+#. module: wd_contract
+msgid "All Contracts"
+msgstr "Alle contracten"
+
+#. module: wd_contract
+msgid "Expiring Soon"
+msgstr "Binnenkort verlopend"
+
+#. module: wd_contract
+msgid "Renewal Confirmation Due"
+msgstr "Wacht op verlengingsbevestiging"
+
+#. module: wd_contract
+msgid "Overdue Items"
+msgstr "Achterstallige acties"
+
+#. module: wd_contract
+msgid "Recent Items"
+msgstr "Recente acties"
+
+#. module: wd_contract
+msgid "Upcoming items for the next seven calendar days and all overdue items."
+msgstr "Acties die binnen de komende zeven kalenderdagen vervallen en alle achterstallige acties."
+
+#. module: wd_contract
+msgid "items"
+msgstr "acties"
+
+#. module: wd_contract
+msgid "Action Item"
+msgstr "Actiepunt"
+
+#. module: wd_contract
+msgid "Due Date"
+msgstr "Vervaldatum"
+
+#. module: wd_contract
+msgid "Warning"
+msgstr "Waarschuwing"
+
+#. module: wd_contract
+msgid "day"
+msgstr "dag"
+
+#. module: wd_contract
+msgid "days"
+msgstr "dagen"
+
+#. module: wd_contract
+msgid "Due today"
+msgstr "Vandaag vervalt"
+
+#. module: wd_contract
+msgid "Loading workbench…"
+msgstr "Werkplek laden…"
+
+#. module: wd_contract
+msgid "No upcoming or overdue items require your action."
+msgstr "Er zijn geen aankomende of achterstallige acties die uw aandacht nodig hebben."
+
+#. module: wd_contract
+msgid "The selected company is outside your allowed companies."
+msgstr "Het geselecteerde bedrijf valt buiten uw toegestane bedrijven."
+
+#. module: wd_contract
+msgid "A workbench filter contains an invalid record identifier."
+msgstr "Een werkplekfilter bevat een ongeldige recordidentificatie."
+
+#. module: wd_contract
+msgid "Select an existing contract category."
+msgstr "Selecteer een bestaande contractcategorie."
+
+#. module: wd_contract
+msgid "Enter a valid contract end date range."
+msgstr "Voer een geldig bereik voor de hoofdeinddatum van het contract in."
+
+#. module: wd_contract
+msgid "The start date must not be after the end date."
+msgstr "De begindatum mag niet na de einddatum liggen."
+
+#. module: wd_contract
+msgid "This workbench card is not available."
+msgstr "Deze werkplekkaart is niet beschikbaar."
+
+#. module: wd_contract
+msgid "Contract Workbench List"
+msgstr "Contractenlijst werkplek"
