@@ -100,7 +100,7 @@ class TestContractSecurity(TransactionCase):
 
     def test_server_generated_contract_number_is_not_client_required(self):
         # 编号仍由 ORM 强制生成，但新建表单不得在服务端生成前阻止保存。
-        self.assertTrue(self.env["wd.contract"]._fields["code"].required)
+        self.assertFalse(self.env["wd.contract"]._fields["code"].required)
         self.assertTrue(self.contract_a.code)
         view = self.env["wd.contract"].get_view(
             view_id=self.env.ref("wd_contract.view_wd_contract_form").id,

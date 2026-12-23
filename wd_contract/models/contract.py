@@ -31,7 +31,8 @@ class WdContract(models.Model):
 
     # 档案字段只保存用户提供或确认的事实；日期与条款缺失时不自动推断。
     name = fields.Char(string="Contract Name", tracking=True)
-    code = fields.Char(string="Contract Number", required=True, readonly=True, copy=False, index=True)
+    # 编号由 create() 的全局序列生成；模型元数据不可标为必填，否则前端会在服务端赋值前阻止草稿保存。
+    code = fields.Char(string="Contract Number", required=False, readonly=True, copy=False, index=True)
     company_id = fields.Many2one(
         "res.company", string="Company", required=True, index=True, default=lambda self: self.env.company
     )
