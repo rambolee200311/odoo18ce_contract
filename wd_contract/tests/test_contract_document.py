@@ -66,6 +66,15 @@ class TestContractDocument(TransactionCase):
         values.update(overrides)
         return self.env["wd.contract.document"].with_user(self.owner).create(values)
 
+    def test_document_menu_is_attached_to_contract_root(self):
+        # 回归首次安装时菜单加载顺序，保证文件菜单始终挂在合同应用下。
+        root_menu = self.env.ref("wd_contract.menu_wd_contract_root")
+        document_menu = self.env.ref("wd_contract.menu_wd_contract_documents")
+        workbench_action = self.env.ref("wd_contract.action_wd_contract_workbench")
+
+        self.assertEqual(document_menu.parent_id, root_menu)
+        self.assertEqual(root_menu.action, workbench_action)
+
     def test_signed_original_is_immutable_through_model_and_attachment_orm(self):
         document = self._create_document()
         self.assertTrue(document.is_signed_original)
