@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- AI 运行记录先受公司边界限制，再按父合同角色/共享规则继承可见范围。 -->
+    <record id="rule_contract_ai_run_company" model="ir.rule">
+        <field name="name">Contract AI runs: allowed companies</field>
+        <field name="model_id" ref="model_wd_contract_ai_run"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="rule_contract_ai_run_admin" model="ir.rule">
+        <field name="name">Contract AI runs: administrator</field>
+        <field name="model_id" ref="model_wd_contract_ai_run"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_contract_admin'))]"/>
+    </record>
+    <record id="rule_contract_ai_run_owner" model="ir.rule">
+        <field name="name">Contract AI runs: owner or shared reader</field>
+        <field name="model_id" ref="model_wd_contract_ai_run"/>
+        <field name="domain_force">['|', ('contract_id.owner_id', '=', user.id), ('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_owner'))]"/>
+    </record>
+    <record id="rule_contract_ai_run_reader" model="ir.rule">
+        <field name="name">Contract AI runs: explicitly shared reader</field>
+        <field name="model_id" ref="model_wd_contract_ai_run"/>
+        <field name="domain_force">[('contract_id.share_ids', 'any', [('user_id', '=', user.id), ('revoked_at', '=', False)])]</field>
+        <field name="groups" eval="[(4, ref('group_contract_reader'))]"/>
+    </record>
+</odoo>

@@ -35,3 +35,8 @@ access_wd_contract_warning_service,wd.contract.warning lifecycle service,model_w
 access_wd_contract_risk_admin,wd.contract.risk admin,model_wd_contract_risk,group_contract_admin,1,1,1,0
 access_wd_contract_risk_owner,wd.contract.risk owner,model_wd_contract_risk,group_contract_owner,1,1,1,0
 access_wd_contract_risk_reader,wd.contract.risk reader,model_wd_contract_risk,group_contract_reader,1,0,0,0
+access_wd_contract_ai_run_admin,wd.contract ai run admin,model_wd_contract_ai_run,group_contract_admin,1,1,1,0
+access_wd_contract_ai_run_owner,wd.contract ai run owner,model_wd_contract_ai_run,group_contract_owner,1,1,1,0
+access_wd_contract_ai_run_reader,wd.contract ai run reader,model_wd_contract_ai_run,group_contract_reader,1,0,0,0
+access_wd_contract_import_batch_admin,wd.contract import batch admin,model_wd_contract_import_batch,group_contract_admin,1,1,1,0
+access_wd_contract_import_batch_owner,wd.contract import batch initiator,model_wd_contract_import_batch,group_contract_owner,1,1,1,0

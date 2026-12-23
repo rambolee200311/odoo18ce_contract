@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_contract_import_batch_list" model="ir.ui.view">
+        <field name="name">wd.contract.import.batch.list</field>
+        <field name="model">wd.contract.import.batch</field>
+        <field name="arch" type="xml">
+            <list string="Contract Import Batches" create="1" delete="0">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="initiator_id"/>
+                <field name="source_file_name" optional="hide"/>
+                <field name="success_count"/>
+                <field name="failed_count"/>
+                <field name="skipped_count"/>
+                <field name="state"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_contract_import_batch_form" model="ir.ui.view">
+        <field name="name">wd.contract.import.batch.form</field>
+        <field name="model">wd.contract.import.batch</field>
+        <field name="arch" type="xml">
+            <form string="Contract Import Batch" create="1" edit="1" delete="0">
+                <header>
+                    <button name="action_open_native_import" type="object" string="Open Odoo Import"
+                            class="oe_highlight" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"/>
+                    <button name="action_retry_failed" type="object" string="Retry Failed Rows"
+                            groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"
+                            invisible="failed_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,partial,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Historical contracts import"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="id"/>
+                            <field name="initiator_id" readonly="1"/>
+                            <field name="source_file_name" readonly="1"/>
+                            <field name="source_fingerprint" readonly="1"/>
+                            <field name="source_file" filename="source_file_name" readonly="1"/>
+                        </group>
+                        <group string="Results">
+                            <field name="success_count"/>
+                            <field name="failed_count"/>
+                            <field name="skipped_count"/>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Row Results">
+                            <field name="result_preview" widget="html" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                    <field name="row_results" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_contract_import_batch_search" model="ir.ui.view">
+        <field name="name">wd.contract.import.batch.search</field>
+        <field name="model">wd.contract.import.batch</field>
+        <field name="arch" type="xml">
+            <search string="Contract Import Batches">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="initiator_id"/>
+                <filter name="needs_review" string="Needs Review" domain="[('state', '=', 'partial')]"/>
+                <filter name="completed" string="Completed" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_initiator" string="Initiator" context="{'group_by': 'initiator_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_wd_contract_import_batch" model="ir.actions.act_window">
+        <field name="name">Contract Import Batches</field>
+        <field name="res_model">wd.contract.import.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_contract_import_batch_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start a controlled historical contract import</p>
+            <p>Create one batch, then use the native Odoo import screen to preview, map, test, and import a file.</p>
+        </field>
+    </record>
+</odoo>

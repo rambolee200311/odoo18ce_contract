@@ -1,3 +1,4 @@
+#. module: wd_contract
 msgid ""
 msgstr ""
 "Project-Id-Version: BeeSmart Contract Management 18.0.1.0.0\n"
@@ -11,165 +12,197 @@ msgstr ""
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__name
+#. module: wd_contract
 msgid "Contract Name"
 msgstr "Contractnaam"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__code
+#. module: wd_contract
 msgid "Contract Number"
 msgstr "Contractnummer"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__company_id
+#. module: wd_contract
 msgid "Company"
 msgstr "Bedrijf"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__owner_id
 #: model:res.groups,name:wd_contract.group_contract_owner
+#. module: wd_contract
 msgid "Contract Owner"
 msgstr "Contracteigenaar"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__category_id
+#. module: wd_contract
 msgid "Category"
 msgstr "Contractcategorie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__partner_name
+#. module: wd_contract
 msgid "Counterparty Name"
 msgstr "Naam wederpartij"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__partner_id
+#. module: wd_contract
 msgid "Counterparty Contact"
 msgstr "Contactpersoon wederpartij"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__commercial_partner_id
+#. module: wd_contract
 msgid "Commercial Entity"
 msgstr "Commerciële entiteit"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__currency_id
+#. module: wd_contract
 msgid "Currency"
 msgstr "Valuta"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__amount
+#. module: wd_contract
 msgid "Amount"
 msgstr "Bedrag"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__registration_state
+#. module: wd_contract
 msgid "Archive Status"
 msgstr "Archiefstatus"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__signature_status_id
+#. module: wd_contract
 msgid "Signature Status"
 msgstr "Ondertekeningsstatus"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__validity_status_id
+#. module: wd_contract
 msgid "Validity Status"
 msgstr "Geldigheidsstatus"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__fulfillment_status_id
+#. module: wd_contract
 msgid "Fulfillment Status"
 msgstr "Uitvoeringsstatus"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__active
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__active
+#. module: wd_contract
 msgid "Active"
 msgstr "Actief"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__name
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__name
+#. module: wd_contract
 msgid "Name"
 msgstr "Naam"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__parent_id
+#. module: wd_contract
 msgid "Parent Category"
 msgstr "Bovenliggende categorie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__sequence
+#. module: wd_contract
 msgid "Sequence"
 msgstr "Volgorde"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__default_warning_days
+#. module: wd_contract
 msgid "Default Warning Days"
 msgstr "Standaard aantal waarschuwingsdagen"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_category__business_skill_code
+#. module: wd_contract
 msgid "Business Skill Code"
 msgstr "Business Skill-code"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__dimension
+#. module: wd_contract
 msgid "Dimension"
 msgstr "Statusdimensie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__semantic_key
+#. module: wd_contract
 msgid "Semantic Key"
 msgstr "Semantische sleutel"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__workbench_group_key
+#. module: wd_contract
 msgid "Fixed Workbench Group"
 msgstr "Vaste werkbankgroep"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_status__is_default
+#. module: wd_contract
 msgid "Default for Dimension"
 msgstr "Standaard voor dimensie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__contract_id
+#. module: wd_contract
 msgid "Contract"
 msgstr "Contract"
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__user_id
+#. module: wd_contract
 msgid "Shared With"
 msgstr "Gedeeld met"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__granted_by
+#. module: wd_contract
 msgid "Granted By"
 msgstr "Toegekend door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__granted_at
+#. module: wd_contract
 msgid "Granted At"
 msgstr "Toegekend op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__revoked_by
+#. module: wd_contract
 msgid "Revoked By"
 msgstr "Ingetrokken door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_share__revoked_at
+#. module: wd_contract
 msgid "Revoked At"
 msgstr "Ingetrokken op"
 
 #. module: wd_contract
 #: model:res.groups,name:wd_contract.group_contract_admin
+#. module: wd_contract
 msgid "Contract Administrator"
 msgstr "Contractbeheerder"
 
 #. module: wd_contract
 #: model:res.groups,name:wd_contract.group_contract_reader
+#. module: wd_contract
 msgid "Authorized Contract Reader"
 msgstr "Bevoegde contractlezer"
 
@@ -177,22 +210,26 @@ msgstr "Bevoegde contractlezer"
 #: model:ir.ui.menu,name:wd_contract.menu_wd_contract_root
 #: model:ir.actions.act_window,name:wd_contract.action_wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_list
+#. module: wd_contract
 msgid "Contracts"
 msgstr "Contracten"
 
 #. module: wd_contract
 #: model:ir.ui.menu,name:wd_contract.menu_wd_contract_records
+#. module: wd_contract
 msgid "Contract Records"
 msgstr "Contractdossiers"
 
 #. module: wd_contract
 #: model:ir.ui.menu,name:wd_contract.menu_wd_contract_configuration
+#. module: wd_contract
 msgid "Configuration"
 msgstr "Configuratie"
 
 #. module: wd_contract
 #: model:ir.ui.menu,name:wd_contract.menu_wd_contract_categories
 #: model:ir.actions.act_window,name:wd_contract.action_wd_contract_category
+#. module: wd_contract
 msgid "Contract Categories"
 msgstr "Contractcategorieën"
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_category_list
@@ -200,276 +237,331 @@ msgstr "Contractcategorieën"
 #. module: wd_contract
 #: model:ir.ui.menu,name:wd_contract.menu_wd_contract_statuses
 #: model:ir.actions.act_window,name:wd_contract.action_wd_contract_status
+#. module: wd_contract
 msgid "Contract Statuses"
 msgstr "Contractstatussen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Parties"
 msgstr "Contractpartijen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Responsibility"
 msgstr "Verantwoordelijkheid"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Business Status"
 msgstr "Zakelijke status"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Financial Reference"
 msgstr "Financiële gegevens"
 
 #. module: wd_contract
 #: model:ir.model.fields,help:wd_contract.field_wd_contract_category__default_warning_days
+#. module: wd_contract
 msgid "Default calendar-day warning lead time for contracts in this category."
 msgstr "Standaard aantal kalenderdagen voor de waarschuwing bij contracten in deze categorie."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:84
+#. module: wd_contract
 msgid "A contract status must match its field dimension."
 msgstr "De contractstatus moet overeenkomen met de dimensie van het veld."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:96
+#. module: wd_contract
 msgid "Contract numbers are generated by the system."
 msgstr "Contractnummers worden door het systeem gegenereerd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:98
+#. module: wd_contract
 msgid "A contract must be created as a draft."
 msgstr "Een contract moet als concept worden aangemaakt."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:101
+#. module: wd_contract
 msgid "You cannot create a contract outside your allowed companies."
 msgstr "U kunt geen contract aanmaken buiten uw toegestane bedrijven."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:104
+#. module: wd_contract
 msgid "Only a contract administrator may assign another owner at creation."
 msgstr "Alleen een contractbeheerder kan bij het aanmaken een andere eigenaar toewijzen."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:107
+#. module: wd_contract
 msgid "The contract owner must have access to the selected company."
 msgstr "De contracteigenaar moet toegang hebben tot het geselecteerde bedrijf."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:113
+#. module: wd_contract
 msgid "The contract owner must have an administrator or owner role."
 msgstr "De contracteigenaar moet de rol Contractbeheerder of Contracteigenaar hebben."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:119
+#. module: wd_contract
 msgid "The contract number sequence is not configured."
 msgstr "De contractnummerreeks is niet geconfigureerd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:127
+#. module: wd_contract
 msgid "Contract number, company, and owner cannot be changed by direct write."
 msgstr "Contractnummer, bedrijf en eigenaar kunnen niet rechtstreeks worden gewijzigd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:131
+#. module: wd_contract
 msgid "Formal registration is implemented in a later work package."
 msgstr "Formele registratie wordt in een later werkpakket geïmplementeerd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:137
+#. module: wd_contract
 msgid "Contract records cannot be deleted."
 msgstr "Contractdossiers kunnen niet worden verwijderd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_category.py:33
+#. module: wd_contract
 msgid "Default warning days must be zero or greater."
 msgstr "Het standaard aantal waarschuwingsdagen moet nul of hoger zijn."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_category.py:39
+#. module: wd_contract
 msgid "A category used by a contract cannot be deleted; archive it instead."
 msgstr "Een categorie die door een contract wordt gebruikt, kan niet worden verwijderd; archiveer deze."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:33
+#. module: wd_contract
 msgid "Select an existing contract and active user."
 msgstr "Selecteer een bestaand contract en een actieve gebruiker."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:37
+#. module: wd_contract
 msgid "The recipient must have access to the contract company."
 msgstr "De ontvanger moet toegang hebben tot het bedrijf van het contract."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:42
+#. module: wd_contract
 msgid "The recipient must have a contract business role."
 msgstr "De ontvanger moet een contractrol hebben."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:44
+#. module: wd_contract
 msgid "You already have direct access to this contract."
 msgstr "U hebt al rechtstreeks toegang tot dit contract."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:63
+#. module: wd_contract
 msgid "The share record no longer exists."
 msgstr "De deelregistratie bestaat niet meer."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:75
+#. module: wd_contract
 msgid "You cannot share a contract outside your allowed companies."
 msgstr "U kunt geen contract delen buiten uw toegestane bedrijven."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:79
+#. module: wd_contract
 msgid "Only the contract administrator or owner may manage read-only shares."
 msgstr "Alleen de contractbeheerder of eigenaar kan alleen-lezen-deling beheren."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:86
+#. module: wd_contract
 msgid "Use the controlled grant_read service to create a share."
 msgstr "Gebruik de gecontroleerde grant_read-service om een deling aan te maken."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:88
+#. module: wd_contract
 msgid "Share audit fields are assigned by the server."
 msgstr "Auditvelden voor delen worden door de server toegewezen."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:95
+#. module: wd_contract
 msgid "Use the controlled revoke_read service to update a share."
 msgstr "Gebruik de gecontroleerde revoke_read-service om een deling bij te werken."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:97
+#. module: wd_contract
 msgid "Only server-authored revocation fields may be written."
 msgstr "Alleen door de server vastgelegde intrekkingsvelden mogen worden geschreven."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:103
+#. module: wd_contract
 msgid "Share audit records cannot be deleted."
 msgstr "Auditregistraties voor deling kunnen niet worden verwijderd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:67
+#. module: wd_contract
 msgid "Status dimension and semantic key are immutable."
 msgstr "De statusdimensie en semantische sleutel zijn onveranderlijk."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:80
+#. module: wd_contract
 msgid "Migrate contracts to another status before archiving this status."
 msgstr "Migreer contracten naar een andere status voordat u deze status archiveert."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:94
+#. module: wd_contract
 msgid "Choose another default status before clearing this default."
 msgstr "Kies een andere standaardstatus voordat u deze standaard wist."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:103
+#. module: wd_contract
 msgid "The default status must remain active."
 msgstr "De standaardstatus moet actief blijven."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:113
+#. module: wd_contract
 msgid "Only one default status is allowed per dimension."
 msgstr "Er is slechts één standaardstatus per dimensie toegestaan."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:125
+#. module: wd_contract
 msgid "This status cannot map to the selected workbench group."
 msgstr "Deze status kan niet aan de geselecteerde werkbankgroep worden gekoppeld."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:131
+#. module: wd_contract
 msgid "A default status cannot be deleted."
 msgstr "Een standaardstatus kan niet worden verwijderd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_status.py:142
+#. module: wd_contract
 msgid "A status used by a contract cannot be deleted; archive it instead."
 msgstr "Een status die door een contract wordt gebruikt, kan niet worden verwijderd; archiveer deze."
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Contract name"
 msgstr "Contractnaam"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__signature
+#. module: wd_contract
 msgid "Signature"
 msgstr "Ondertekening"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__validity
+#. module: wd_contract
 msgid "Validity"
 msgstr "Geldigheid"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__dimension__fulfillment
+#. module: wd_contract
 msgid "Fulfillment"
 msgstr "Uitvoering"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract__registration_state__draft
+#. module: wd_contract
 msgid "Draft"
 msgstr "Concept"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract__registration_state__registered
+#. module: wd_contract
 msgid "Registered"
 msgstr "Geregistreerd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__valid_contracts
+#. module: wd_contract
 msgid "Valid Contracts"
 msgstr "Geldige contracten"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__expired_contracts
+#. module: wd_contract
 msgid "Expired Contracts"
 msgstr "Verlopen contracten"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__pending_signature
+#. module: wd_contract
 msgid "Pending Signature"
 msgstr "Wacht op ondertekening"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_status__workbench_group_key__voided_contracts
+#. module: wd_contract
 msgid "Voided Contracts"
 msgstr "Nietig verklaarde contracten"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_customer_logistics
+#. module: wd_contract
 msgid "Customer Logistics Service"
 msgstr "Logistieke klantdiensten"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_supplier_services
+#. module: wd_contract
 msgid "Supplier Services"
 msgstr "Leveranciersdiensten"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_rental
+#. module: wd_contract
 msgid "Rental"
 msgstr "Huur"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_procurement
+#. module: wd_contract
 msgid "Procurement"
 msgstr "Inkoop"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_insurance
+#. module: wd_contract
 msgid "Insurance"
 msgstr "Verzekering"
 
 #. module: wd_contract
 #: model:wd.contract.category,name:wd_contract.category_nda
+#. module: wd_contract
 msgid "Non-Disclosure Agreement"
 msgstr "Geheimhoudingsovereenkomst"
 
@@ -477,178 +569,213 @@ msgstr "Geheimhoudingsovereenkomst"
 #: model:wd.contract.category,name:wd_contract.category_other
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__other
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__other
+#. module: wd_contract
 msgid "Other"
 msgstr "Overig"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_signature_unsigned
+#. module: wd_contract
 msgid "Unsigned"
 msgstr "Niet ondertekend"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_signature_signed
+#. module: wd_contract
 msgid "Signed"
 msgstr "Ondertekend"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_verification
+#. module: wd_contract
 msgid "Needs Verification"
 msgstr "Te verifiëren"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_validity_pending_effective
+#. module: wd_contract
 msgid "Pending Effectiveness"
 msgstr "Wacht op inwerkingtreding"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_validity_valid
+#. module: wd_contract
 msgid "Valid"
 msgstr "Geldig"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_validity_expired
+#. module: wd_contract
 msgid "Expired"
 msgstr "Verlopen"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_validity_terminated
+#. module: wd_contract
 msgid "Terminated"
 msgstr "Beëindigd"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_validity_voided
+#. module: wd_contract
 msgid "Voided"
 msgstr "Nietig"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_not_started
+#. module: wd_contract
 msgid "Not Started"
 msgstr "Niet gestart"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_in_progress
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__in_progress
+#. module: wd_contract
 msgid "In Progress"
 msgstr "In behandeling"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_completed
+#. module: wd_contract
 msgid "Completed"
 msgstr "Voltooid"
 
 #. module: wd_contract
 #: model:wd.contract.status,name:wd_contract.status_fulfillment_suspended
+#. module: wd_contract
 msgid "Suspended"
 msgstr "Opgeschort"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_contract_number
+#. module: wd_contract
 msgid "Original Contract Number"
 msgstr "Oorspronkelijk contractnummer"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__signature_date
+#. module: wd_contract
 msgid "Signing Date"
 msgstr "Ondertekeningsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__effective_date
+#. module: wd_contract
 msgid "Effective Date"
 msgstr "Ingangsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_start_date
+#. module: wd_contract
 msgid "Original Start Date"
 msgstr "Oorspronkelijke startdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__original_end_date
+#. module: wd_contract
 msgid "Original End Date"
 msgstr "Oorspronkelijke einddatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__current_start_date
+#. module: wd_contract
 msgid "Current Period Start Date"
 msgstr "Startdatum huidige periode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__main_end_date
+#. module: wd_contract
 msgid "Main End Date"
 msgstr "Hoofdeinddatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_method
+#. module: wd_contract
 msgid "Renewal Method"
 msgstr "Verlengingsmethode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_interval
+#. module: wd_contract
 msgid "Renewal Interval"
 msgstr "Verlengingsinterval"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_unit
+#. module: wd_contract
 msgid "Renewal Unit"
 msgstr "Eenheid verlengingsinterval"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__notice_clause_text
+#. module: wd_contract
 msgid "Renewal Notice Clause"
 msgstr "Verlengings- en kennisgevingsclausule"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__settlement_terms
+#. module: wd_contract
 msgid "Settlement and Payment Terms"
 msgstr "Afwikkelings- en betalingsvoorwaarden"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__summary
+#. module: wd_contract
 msgid "Contract Summary"
 msgstr "Contractoverzicht"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__notes
+#. module: wd_contract
 msgid "Internal Notes"
 msgstr "Interne notities"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_owner_transfer_wizard__new_owner_id
+#. module: wd_contract
 msgid "New Contract Owner"
 msgstr "Nieuwe contracteigenaar"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+#. module: wd_contract
 msgid "Transfer Contract Owner"
 msgstr "Contracteigenaar overdragen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Register"
 msgstr "Registreren"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+#. module: wd_contract
 msgid "Transfer Owner"
 msgstr "Eigenaar overdragen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Archive"
 msgstr "Archiveren"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Restore"
 msgstr "Herstellen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Commercial Terms"
 msgstr "Commerciële voorwaarden"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Contract Dates"
 msgstr "Contractdatums"
 
@@ -734,215 +861,257 @@ msgstr "Contractarchief geregistreerd."
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__share_ids
+#. module: wd_contract
 msgid "Read-only Shares"
 msgstr "Alleen-lezen delen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_owner_transfer_wizard
+#. module: wd_contract
 msgid "Cancel"
 msgstr "Annuleren"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__actual_termination_date
+#. module: wd_contract
 msgid "Actual Termination Date"
 msgstr "Werkelijke beëindigingsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_ids
+#. module: wd_contract
 msgid "Renewal History"
 msgstr "Verlengingsgeschiedenis"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__change_ids
+#. module: wd_contract
 msgid "Change History"
 msgstr "Wijzigingsgeschiedenis"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__state
+#. module: wd_contract
 msgid "State"
 msgstr "Status"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_start_date
+#. module: wd_contract
 msgid "Source Period Start"
 msgstr "Begindatum bronperiode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__source_end_date
+#. module: wd_contract
 msgid "Source Period End"
 msgstr "Einddatum bronperiode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_start_date
+#. module: wd_contract
 msgid "Candidate Start"
 msgstr "Begindatum kandidaatperiode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__candidate_end_date
+#. module: wd_contract
 msgid "Candidate End"
 msgstr "Einddatum kandidaatperiode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_start_date
+#. module: wd_contract
 msgid "Confirmed Period Start"
 msgstr "Begindatum bevestigde periode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_end_date
+#. module: wd_contract
 msgid "Confirmed Period End"
 msgstr "Einddatum bevestigde periode"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_by
+#. module: wd_contract
 msgid "Requested By"
 msgstr "Kandidaat aangemaakt door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__requested_at
+#. module: wd_contract
 msgid "Requested At"
 msgstr "Kandidaat aangemaakt op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_by
+#. module: wd_contract
 msgid "Confirmed By"
 msgstr "Bevestigd door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmed_at
+#. module: wd_contract
 msgid "Confirmed At"
 msgstr "Bevestigd op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__confirmation_note
+#. module: wd_contract
 msgid "Confirmation Note"
 msgstr "Toelichting bij bevestiging"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_renewal__is_stale
+#. module: wd_contract
 msgid "Is Stale"
 msgstr "Kandidaat is verouderd"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_type
+#. module: wd_contract
 msgid "Event Type"
 msgstr "Gebeurtenistype"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__event_date
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__event_date
+#. module: wd_contract
 msgid "Event Date"
 msgstr "Gebeurtenisdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__description
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__description
+#. module: wd_contract
 msgid "Description"
 msgstr "Omschrijving"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__reason
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__reason
+#. module: wd_contract
 msgid "Reason"
 msgstr "Reden"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_before_key
+#. module: wd_contract
 msgid "Status Before Key"
 msgstr "Semantische sleutel vorige status"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__status_after_key
+#. module: wd_contract
 msgid "Status After Key"
 msgstr "Semantische sleutel nieuwe status"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__actor_id
+#. module: wd_contract
 msgid "Actor"
 msgstr "Uitgevoerd door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__occurred_at
+#. module: wd_contract
 msgid "Occurred At"
 msgstr "Vastgelegd op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_change__attachment_ids
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__attachment_ids
+#. module: wd_contract
 msgid "Evidence Attachments"
 msgstr "Onderbouwing bijlagen"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__operation
+#. module: wd_contract
 msgid "Operation"
 msgstr "Bewerking"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_dimension
+#. module: wd_contract
 msgid "Status Dimension"
 msgstr "Statusdimensie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__status_id
+#. module: wd_contract
 msgid "Status"
 msgstr "Status"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_lifecycle_wizard__all_signatories_confirmed
+#. module: wd_contract
 msgid "All Required Signatories Have Signed"
 msgstr "Alle vereiste ondertekenaars hebben getekend"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Record Lifecycle Action"
 msgstr "Contractlevenscyclus vastleggen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_form
+#. module: wd_contract
 msgid "Calculate Renewal Candidate"
 msgstr "Verlengingskandidaat berekenen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Renewal Candidate"
 msgstr "Verlengingskandidaat"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Refresh Candidate"
 msgstr "Kandidaat vernieuwen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Confirm Renewal"
 msgstr "Verlenging bevestigen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Source Period"
 msgstr "Huidige bronperiode"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Candidate Period"
 msgstr "Kandidaatperiode"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_renewal_form
+#. module: wd_contract
 msgid "Confirmation History"
 msgstr "Bevestigingsgeschiedenis"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_change_list
+#. module: wd_contract
 msgid "Contract Change History"
 msgstr "Contractwijzigingsgeschiedenis"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+#. module: wd_contract
 msgid "Confirm"
 msgstr "Bevestigen"
 
 #. module: wd_contract
 #: model_terms:ir.ui.view,arch_db:wd_contract.view_wd_contract_lifecycle_wizard_form
+#. module: wd_contract
 msgid "Update a Business Status"
 msgstr "Bedrijfsstatus wijzigen"
 
@@ -1264,16 +1433,19 @@ msgstr "Contractverval moet worden gestart door de geconfigureerde geplande acti
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__name
+#. module: wd_contract
 msgid "Document Name"
 msgstr "Documentnaam"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__document_type
+#. module: wd_contract
 msgid "Document Type"
 msgstr "Documenttype"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__is_signed_original
+#. module: wd_contract
 msgid "Signed Original"
 msgstr "Ondertekend origineel"
 
@@ -1291,36 +1463,43 @@ msgstr "Ondersteunend document"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__previous_document_id
+#. module: wd_contract
 msgid "Previous Version"
 msgstr "Vorige versie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_ids
+#. module: wd_contract
 msgid "Next Versions"
 msgstr "Volgende versies"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__version_number
+#. module: wd_contract
 msgid "Version"
 msgstr "Versie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_name
+#. module: wd_contract
 msgid "File Name"
 msgstr "Bestandsnaam"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__file_data
+#. module: wd_contract
 msgid "File"
 msgstr "Bestand"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_by
+#. module: wd_contract
 msgid "Uploaded By"
 msgstr "Geüpload door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_document__uploaded_at
+#. module: wd_contract
 msgid "Uploaded At"
 msgstr "Geüpload op"
 
@@ -1399,17 +1578,20 @@ msgstr "Deze documentversie bestaat al."
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__renewal_notice_deadline
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_notice
+#. module: wd_contract
 msgid "Contractual Non-Renewal Notice Deadline"
 msgstr "Contractuele uiterste datum voor kennisgeving van niet-verlenging"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__warning_advance_days
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_days
+#. module: wd_contract
 msgid "Expiry Reminder Lead Days"
 msgstr "Voorlooptijd voor einddatumherinnering"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract__alert_recipient_ids
+#. module: wd_contract
 msgid "Additional Alert Recipients"
 msgstr "Aanvullende meldingsontvangers"
 
@@ -1471,391 +1653,1014 @@ msgstr "Verantwoordelijkheid en opvolging"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__title
+#. module: wd_contract
 msgid "Risk Title"
 msgstr "Risicotitel"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__description
+#. module: wd_contract
 msgid "Verified Facts"
 msgstr "Geverifieerde feiten"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_reference
+#. module: wd_contract
 msgid "Source Clause or Evidence"
 msgstr "Bronclausule of bewijs"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__source_document_id
+#. module: wd_contract
 msgid "Source Contract File"
 msgstr "Broncontractbestand"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__discovered_date
+#. module: wd_contract
 msgid "Discovered Date"
 msgstr "Ontdekkingsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__risk_level
+#. module: wd_contract
 msgid "Internal Priority"
 msgstr "Interne prioriteit"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__responsible_user_id
+#. module: wd_contract
 msgid "Risk Responsible"
 msgstr "Risicoverantwoordelijke"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__next_action
+#. module: wd_contract
 msgid "Next Action"
 msgstr "Volgende actie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__target_date
+#. module: wd_contract
 msgid "Target Date"
 msgstr "Streefdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__state
+#. module: wd_contract
 msgid "Handling Status"
 msgstr "Afhandelingsstatus"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__resolution_note
+#. module: wd_contract
 msgid "Resolution Note"
 msgstr "Oplossingsnotitie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__closure_note
+#. module: wd_contract
 msgid "Closure Reason"
 msgstr "Reden van sluiting"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_open
+#. module: wd_contract
 msgid "Open Risk"
 msgstr "Openstaand risico"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_risk__is_overdue
+#. module: wd_contract
 msgid "Handling Overdue"
 msgstr "Afhandeling te laat"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__source_key
+#. module: wd_contract
 msgid "Business Item Key"
 msgstr "Sleutel van het bedrijfsitem"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__warning_type
+#. module: wd_contract
 msgid "Item Type"
 msgstr "Itemtype"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__title
+#. module: wd_contract
 msgid "Title"
 msgstr "Titel"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__description
+#. module: wd_contract
 msgid "Details"
 msgstr "Details"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_date
+#. module: wd_contract
 msgid "Handling Deadline"
 msgstr "Uiterste afhandelingsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome
+#. module: wd_contract
 msgid "Handling Result"
 msgstr "Afhandelingsresultaat"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__outcome_note
+#. module: wd_contract
 msgid "Handling Note"
 msgstr "Afhandelingsnotitie"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancel_reason
+#. module: wd_contract
 msgid "Cancellation Reason"
 msgstr "Reden van annulering"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancel_reason
+#. module: wd_contract
 msgid "System Cancellation Cause"
 msgstr "Reden van systeemannulering"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__system_cancelled
+#. module: wd_contract
 msgid "Cancelled by System"
 msgstr "Door systeem geannuleerd"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__advance_notified_at
+#. module: wd_contract
 msgid "Advance Reminder Sent At"
 msgstr "Tijdstip van voorafgaande herinnering"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__due_notified_at
+#. module: wd_contract
 msgid "Deadline Reminder Sent At"
 msgstr "Tijdstip van herinnering op de uiterste datum"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__initial_notified_at
+#. module: wd_contract
 msgid "Initial Candidate Reminder Sent At"
 msgstr "Tijdstip van eerste herinnering voor kandidaatverlenging"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__followup_notified_at
+#. module: wd_contract
 msgid "Candidate Follow-up Sent At"
 msgstr "Tijdstip van opvolgherinnering voor kandidaatverlenging"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__last_notification_error
+#. module: wd_contract
 msgid "Last Notification Error"
 msgstr "Laatste meldingsfout"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_by
+#. module: wd_contract
 msgid "Handled By"
 msgstr "Afgehandeld door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__handled_at
+#. module: wd_contract
 msgid "Handled At"
 msgstr "Afgehandeld op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_by
+#. module: wd_contract
 msgid "Cancelled By"
 msgstr "Geannuleerd door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__cancelled_at
+#. module: wd_contract
 msgid "Cancelled At"
 msgstr "Geannuleerd op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_by
+#. module: wd_contract
 msgid "Reactivated By"
 msgstr "Opnieuw geactiveerd door"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__reactivated_at
+#. module: wd_contract
 msgid "Reactivated At"
 msgstr "Opnieuw geactiveerd op"
 
 #. module: wd_contract
 #: model:ir.model.fields,field_description:wd_contract.field_wd_contract_warning__is_overdue
+#. module: wd_contract
 msgid "Overdue"
 msgstr "Te laat"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__expiry
+#. module: wd_contract
 msgid "Contract End Date"
 msgstr "Contracteinddatum"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__known_termination
+#. module: wd_contract
 msgid "Known Termination Date"
 msgstr "Bekende beëindigingsdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__contract_date
+#. module: wd_contract
 msgid "Other Contract Date"
 msgstr "Overige contractdatum"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__warning_type__renewal_candidate
+#. module: wd_contract
 msgid "Renewal Candidate Confirmation"
 msgstr "Bevestiging van kandidaatverlenging"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__pending
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__pending
+#. module: wd_contract
 msgid "Pending"
 msgstr "In behandeling"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__done
+#. module: wd_contract
 msgid "Handled"
 msgstr "Afgehandeld"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__state__cancelled
+#. module: wd_contract
 msgid "Cancelled"
 msgstr "Geannuleerd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__action_taken
+#. module: wd_contract
 msgid "Action Taken"
 msgstr "Actie ondernomen"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__outcome__no_action
+#. module: wd_contract
 msgid "No Action Required"
 msgstr "Geen actie vereist"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__source_changed
+#. module: wd_contract
 msgid "Source Date or Cycle Changed"
 msgstr "Bronddatum of cyclus gewijzigd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__renewal_confirmed
+#. module: wd_contract
 msgid "Renewal Candidate Confirmed"
 msgstr "Kandidaatverlenging bevestigd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_terminated
+#. module: wd_contract
 msgid "Contract Terminated"
 msgstr "Contract beëindigd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_voided
+#. module: wd_contract
 msgid "Contract Voided"
 msgstr "Contract nietig verklaard"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_warning__system_cancel_reason__contract_archived
+#. module: wd_contract
 msgid "Contract Archived"
 msgstr "Contract gearchiveerd"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__performance_period
+#. module: wd_contract
 msgid "Performance Period"
 msgstr "Uitvoeringstermijn"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__service_sla
+#. module: wd_contract
 msgid "Service Standard / SLA"
 msgstr "Servicenorm / SLA"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__settlement_payment
+#. module: wd_contract
 msgid "Settlement or Payment Terms"
 msgstr "Afwikkelings- of betalingsvoorwaarden"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__goods_authority
+#. module: wd_contract
 msgid "Goods, Inventory or Operational Authority"
 msgstr "Goederen, voorraad of operationele bevoegdheid"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_category__liability_insurance
+#. module: wd_contract
 msgid "Liability, Insurance or Indemnity"
 msgstr "Aansprakelijkheid, verzekering of schadeloosstelling"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__low
+#. module: wd_contract
 msgid "Low"
 msgstr "Laag"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__medium
+#. module: wd_contract
 msgid "Medium"
 msgstr "Gemiddeld"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__risk_level__high
+#. module: wd_contract
 msgid "High"
 msgstr "Hoog"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__resolved
+#. module: wd_contract
 msgid "Resolved"
 msgstr "Opgelost"
 
 #. module: wd_contract
 #: model:ir.model.fields.selection,name:wd_contract.selection__wd_contract_risk__state__closed
+#. module: wd_contract
 msgid "Closed"
 msgstr "Gesloten"
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:247
+#. module: wd_contract
 msgid "No authorized internal recipient is currently available."
 msgstr "Er is momenteel geen bevoegde interne ontvanger beschikbaar."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:626
+#. module: wd_contract
 msgid "System warning dates follow verified contract facts and cannot be edited directly."
 msgstr "Systeemwaarschuwingsdatums volgen geverifieerde contractfeiten en kunnen niet rechtstreeks worden gewijzigd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:631
+#. module: wd_contract
 msgid "A notified warning date cannot be changed; cancel it and create a new verified date item."
 msgstr "De datum van een reeds gemeld item kan niet worden gewijzigd; annuleer het item en maak een nieuw geverifieerd datumitem aan."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:620
+#. module: wd_contract
 msgid "Warning business identity, state and notification history require controlled services."
 msgstr "De identiteit, status en meldingsgeschiedenis van een waarschuwing worden door gecontroleerde services beheerd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:648
+#. module: wd_contract
 msgid "Only pending warning items can be handled."
 msgstr "Alleen openstaande waarschuwingsitems kunnen worden afgehandeld."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:650
+#. module: wd_contract
 msgid "Choose a handling result."
 msgstr "Kies een afhandelingsresultaat."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:684
+#. module: wd_contract
 msgid "A cancellation reason is required."
 msgstr "Een reden voor annulering is verplicht."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_warning.py:641
+#. module: wd_contract
 msgid "Contract warning history cannot be deleted."
 msgstr "De contractwaarschuwingsgeschiedenis kan niet worden verwijderd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:123
+#. module: wd_contract
 msgid "Risk changes require existing write access to the contract."
 msgstr "Voor het wijzigen van risico's is bestaande schrijfrechten op het contract vereist."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:131
+#. module: wd_contract
 msgid "The risk responsible user must be active and allowed in the contract company."
 msgstr "De risicoverantwoordelijke moet actief zijn en toegang hebben tot het contractbedrijf."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:136
+#. module: wd_contract
 msgid "The risk responsible user must already have read access to the contract."
 msgstr "De risicoverantwoordelijke moet al leesrechten op het contract hebben."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:183
+#. module: wd_contract
 msgid "A resolved or closed risk cannot be reopened or edited."
 msgstr "Een opgelost of gesloten risico kan niet opnieuw worden geopend of gewijzigd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:209
+#. module: wd_contract
 msgid "A resolution note is required."
 msgstr "Een toelichting op de oplossing is verplicht."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:223
+#. module: wd_contract
 msgid "A closure reason is required."
 msgstr "Een reden voor sluiting is verplicht."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_risk.py:188
+#. module: wd_contract
 msgid "Performance risk history cannot be deleted."
 msgstr "De geschiedenis van uitvoeringsrisico's kan niet worden verwijderd."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract_share.py:89
+#. module: wd_contract
 msgid "This read grant is required by an assigned performance risk. Reassign the risk to an existing reader before revoking it."
 msgstr "Deze leestoegang is vereist door een toegewezen uitvoeringsrisico. Wijs het risico vóór intrekking toe aan een bestaande lezer."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:138
+#. module: wd_contract
 msgid "The expiry reminder lead days cannot be negative."
 msgstr "De voorlooptijd voor de einddatumherinnering mag niet negatief zijn."
 
 #. module: wd_contract
 #: code:addons/wd_contract/models/contract.py:153
+#. module: wd_contract
 msgid "Each alert recipient must already have read access to the contract."
 msgstr "Elke meldingsontvanger moet al leesrechten op het contract hebben."
+
+#. module: wd_contract
+msgid "AI Contract Review"
+msgstr "AI-contractbeoordeling"
+
+#. module: wd_contract
+msgid "Confirm and Apply"
+msgstr "Bevestigen en toepassen"
+
+#. module: wd_contract
+msgid "Open Contract"
+msgstr "Contract openen"
+
+#. module: wd_contract
+msgid "AI Extraction History"
+msgstr "AI-extractiegeschiedenis"
+
+#. module: wd_contract
+msgid "Request Status"
+msgstr "Aanvraagstatus"
+
+#. module: wd_contract
+msgid "Contract Summary and Attention"
+msgstr "Contractoverzicht en aandachtspunten"
+
+#. module: wd_contract
+msgid "Review Candidate Values"
+msgstr "Kandidaatwaarden beoordelen"
+
+#. module: wd_contract
+msgid "Current Contract Values"
+msgstr "Huidige contractwaarden"
+
+#. module: wd_contract
+msgid "AI Candidate Values"
+msgstr "AI-kandidaatwaarden"
+
+#. module: wd_contract
+msgid "Your Final Values"
+msgstr "Definitieve waarden"
+
+#. module: wd_contract
+msgid "I explicitly confirm replacing the existing contract values shown above"
+msgstr "Ik bevestig uitdrukkelijk dat de hierboven getoonde bestaande contractwaarden worden vervangen"
+
+#. module: wd_contract
+msgid "Confirmation Snapshot"
+msgstr "Bevestigingsmomentopname"
+
+#. module: wd_contract
+msgid "Technical References"
+msgstr "Technische verwijzingen"
+
+#. module: wd_contract
+msgid "Extract Contract Details with AI"
+msgstr "Contractgegevens met AI extraheren"
+
+#. module: wd_contract
+msgid "Processing"
+msgstr "Wordt verwerkt"
+
+#. module: wd_contract
+msgid "Review"
+msgstr "Te beoordelen"
+
+#. module: wd_contract
+msgid "Failed"
+msgstr "Mislukt"
+
+#. module: wd_contract
+msgid "AI Extraction Runs"
+msgstr "AI-extracties"
+
+#. module: wd_contract
+msgid "AI extraction runs must be created from a contract document."
+msgstr "AI-extracties moeten vanuit een contractdocument worden gestart."
+
+#. module: wd_contract
+msgid "The source document must belong to the selected contract."
+msgstr "Het brondocument moet bij het geselecteerde contract horen."
+
+#. module: wd_contract
+msgid "You cannot extract a contract outside your allowed companies."
+msgstr "U kunt geen contract extraheren buiten uw toegestane bedrijven."
+
+#. module: wd_contract
+msgid "AI extraction results and confirmation history are managed by the contract service."
+msgstr "AI-extractieresultaten en bevestigingsgeschiedenis worden door de contractservice beheerd."
+
+#. module: wd_contract
+msgid "Only an unconfirmed AI result can be reviewed."
+msgstr "Alleen een onbevestigd AI-resultaat kan worden beoordeeld."
+
+#. module: wd_contract
+msgid "Review values must be a JSON object."
+msgstr "Beoordelingswaarden moeten een JSON-object zijn."
+
+#. module: wd_contract
+msgid "AI extraction and confirmation history cannot be deleted."
+msgstr "AI-extractie- en bevestigingsgeschiedenis kan niet worden verwijderd."
+
+#. module: wd_contract
+msgid "The Agent response is not text."
+msgstr "Het antwoord van de Agent is geen tekst."
+
+#. module: wd_contract
+msgid "The Agent did not return a readable JSON object."
+msgstr "De Agent heeft geen leesbaar JSON-object geretourneerd."
+
+#. module: wd_contract
+msgid "The Agent response uses an unsupported schema version."
+msgstr "Het antwoord van de Agent gebruikt een niet-ondersteunde schemaversie."
+
+#. module: wd_contract
+msgid "The Agent response does not contain a candidate list."
+msgstr "Het antwoord van de Agent bevat geen kandidatenlijst."
+
+#. module: wd_contract
+msgid "The Agent response contains no supported contract fields."
+msgstr "Het antwoord van de Agent bevat geen ondersteunde contractvelden."
+
+#. module: wd_contract
+msgid "A malformed candidate was skipped for review."
+msgstr "Een ongeldig opgemaakte kandidaat is overgeslagen en moet worden gecontroleerd."
+
+#. module: wd_contract
+msgid "The candidate value for %s is missing and requires review."
+msgstr "De kandidaatwaarde voor %s ontbreekt en moet worden gecontroleerd."
+
+#. module: wd_contract
+msgid "The candidate status for %s requires manual review."
+msgstr "De kandidaatstatus voor %s vereist handmatige controle."
+
+#. module: wd_contract
+msgid "The candidate value for %s has an unsupported format and requires review."
+msgstr "De kandidaatwaarde voor %s heeft een niet-ondersteunde indeling en moet worden gecontroleerd."
+
+#. module: wd_contract
+msgid "The contract summary requires manual review."
+msgstr "Het contractoverzicht moet handmatig worden gecontroleerd."
+
+#. module: wd_contract
+msgid "BeeSmart Agent is not installed in this database."
+msgstr "BeeSmart Agent is niet in deze database geïnstalleerd."
+
+#. module: wd_contract
+msgid "Assign a Business Skill to this contract category before extraction."
+msgstr "Wijs vóór extractie een Business Skill toe aan deze contractcategorie."
+
+#. module: wd_contract
+msgid "The category Business Skill is missing, unpublished, or ambiguous."
+msgstr "De Business Skill van deze categorie ontbreekt, is niet gepubliceerd of is dubbelzinnig."
+
+#. module: wd_contract
+msgid "The source file changed; start a new extraction."
+msgstr "Het bronbestand is gewijzigd. Start een nieuwe extractie."
+
+#. module: wd_contract
+msgid "The Agent thread company is unavailable to this user."
+msgstr "De Agent-conversatie behoort tot een bedrijf waartoe deze gebruiker geen toegang heeft."
+
+#. module: wd_contract
+msgid "The Agent requested an Odoo or Business API function; it was stopped before execution."
+msgstr "De Agent vroeg een Odoo- of Business API-functie aan; deze is vóór uitvoering gestopt."
+
+#. module: wd_contract
+msgid "The Agent request could not be completed."
+msgstr "Het Agent-verzoek kon niet worden voltooid."
+
+#. module: wd_contract
+msgid "The Agent did not return extraction results."
+msgstr "De Agent heeft geen extractieresultaten geretourneerd."
+
+#. module: wd_contract
+msgid "The Agent response was incomplete; start a new extraction."
+msgstr "Het Agent-antwoord was onvolledig. Start een nieuwe extractie."
+
+#. module: wd_contract
+msgid "The value for %s must be text."
+msgstr "De waarde voor %s moet tekst zijn."
+
+#. module: wd_contract
+msgid "The value for %s must use YYYY-MM-DD format."
+msgstr "De waarde voor %s moet de notatie YYYY-MM-DD gebruiken."
+
+#. module: wd_contract
+msgid "The value for %s is not a valid date."
+msgstr "De waarde voor %s is geen geldige datum."
+
+#. module: wd_contract
+msgid "The value for %s must be a whole number."
+msgstr "De waarde voor %s moet een geheel getal zijn."
+
+#. module: wd_contract
+msgid "The value for %s must be greater than zero."
+msgstr "De waarde voor %s moet groter zijn dan nul."
+
+#. module: wd_contract
+msgid "The value for %s must be a number."
+msgstr "De waarde voor %s moet een getal zijn."
+
+#. module: wd_contract
+msgid "The value for %s is not a valid amount."
+msgstr "De waarde voor %s is geen geldig bedrag."
+
+#. module: wd_contract
+msgid "The value for %s must be a finite amount."
+msgstr "De waarde voor %s moet een eindig bedrag zijn."
+
+#. module: wd_contract
+msgid "The currency must be a three-letter ISO code."
+msgstr "De valuta moet een ISO-code van drie letters zijn."
+
+#. module: wd_contract
+msgid "Choose one active currency available in the system."
+msgstr "Kies een actieve valuta die in het systeem beschikbaar is."
+
+#. module: wd_contract
+msgid "The selected field type is not supported."
+msgstr "Het geselecteerde veldtype wordt niet ondersteund."
+
+#. module: wd_contract
+msgid "Only an unconfirmed AI result can be confirmed."
+msgstr "Alleen een onbevestigd AI-resultaat kan worden bevestigd."
+
+#. module: wd_contract
+msgid "The contract, company, or source document is no longer accessible."
+msgstr "Het contract, bedrijf of brondocument is niet langer toegankelijk."
+
+#. module: wd_contract
+msgid "The source file version changed; start a new extraction."
+msgstr "De bronbestandsversie is gewijzigd. Start een nieuwe extractie."
+
+#. module: wd_contract
+msgid "One or more fields are outside the approved contract archive whitelist."
+msgstr "Een of meer velden vallen buiten de goedgekeurde contractarchief-toegestane lijst."
+
+#. module: wd_contract
+msgid "A contract value changed after review began. Refresh the review before confirming."
+msgstr "Een contractwaarde is gewijzigd nadat de beoordeling begon. Vernieuw de beoordeling vóór bevestiging."
+
+#. module: wd_contract
+msgid "Select at least one contract field to write."
+msgstr "Selecteer ten minste één contractveld om op te slaan."
+
+#. module: wd_contract
+msgid "Explicitly confirm overwriting the existing values shown in the review."
+msgstr "Bevestig uitdrukkelijk dat de bestaande waarden in de beoordeling worden overschreven."
+
+#. module: wd_contract
+msgid "The Agent request failed (%s). Review access and configuration, then retry."
+msgstr "Het Agent-verzoek is mislukt (%s). Controleer toegang en configuratie en probeer opnieuw."
+
+#. module: wd_contract
+msgid "Contract extraction: %s"
+msgstr "Contractextractie: %s"
+
+#. module: wd_contract
+msgid "Final Contract Name"
+msgstr "Definitieve contractnaam"
+
+#. module: wd_contract
+msgid "Final Counterparty Name"
+msgstr "Definitieve naam wederpartij"
+
+#. module: wd_contract
+msgid "Final Original Contract Number"
+msgstr "Definitief oorspronkelijk contractnummer"
+
+#. module: wd_contract
+msgid "Final Signature Date (YYYY-MM-DD)"
+msgstr "Definitieve ondertekeningsdatum (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Effective Date (YYYY-MM-DD)"
+msgstr "Definitieve ingangsdatum (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Original Start Date (YYYY-MM-DD)"
+msgstr "Definitieve oorspronkelijke startdatum (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Original End Date (YYYY-MM-DD)"
+msgstr "Definitieve oorspronkelijke einddatum (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Current End Date (YYYY-MM-DD)"
+msgstr "Definitieve huidige einddatum (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Renewal Method"
+msgstr "Definitieve verlengingsmethode"
+
+#. module: wd_contract
+msgid "Final Renewal Interval"
+msgstr "Definitieve verlengingsperiode"
+
+#. module: wd_contract
+msgid "Final Renewal Unit"
+msgstr "Definitieve eenheid verlengingsperiode"
+
+#. module: wd_contract
+msgid "Final Renewal Notice Deadline (YYYY-MM-DD)"
+msgstr "Definitieve uiterste datum voor opzeggingsmelding (YYYY-MM-DD)"
+
+#. module: wd_contract
+msgid "Final Currency Code"
+msgstr "Definitieve valutacode"
+
+#. module: wd_contract
+msgid "Final Amount"
+msgstr "Definitief bedrag"
+
+#. module: wd_contract
+msgid "Final Notice Clause"
+msgstr "Definitieve kennisgevingsclausule"
+
+#. module: wd_contract
+msgid "Final Settlement Terms"
+msgstr "Definitieve afrekenvoorwaarden"
+
+#. module: wd_contract
+msgid "Final Contract Summary"
+msgstr "Definitieve contractsamenvatting"
+
+#. module: wd_contract
+msgid "Final Contract Notes"
+msgstr "Definitieve contractnotities"
+
+# CC-07: gebruikersinterface en beveiligingsmeldingen voor de importbatch.
+#. module: wd_contract
+msgid "Batch"
+msgstr "Importbatch"
+
+#. module: wd_contract
+msgid "Target Company"
+msgstr "Doelbedrijf"
+
+#. module: wd_contract
+msgid "Initiated By"
+msgstr "Gestart door"
+
+#. module: wd_contract
+msgid "Source File"
+msgstr "Bronbestand"
+
+#. module: wd_contract
+msgid "Source File Name"
+msgstr "Naam bronbestand"
+
+#. module: wd_contract
+msgid "Current File Fingerprint"
+msgstr "Huidige bestandsvingerafdruk"
+
+#. module: wd_contract
+msgid "File Fingerprint History"
+msgstr "Geschiedenis van bestandsvingerafdrukken"
+
+#. module: wd_contract
+msgid "Field Mapping"
+msgstr "Veldkoppeling"
+
+#. module: wd_contract
+msgid "Import Options"
+msgstr "Importopties"
+
+#. module: wd_contract
+msgid "Row Results"
+msgstr "Resultaten per rij"
+
+#. module: wd_contract
+msgid "Needs Review"
+msgstr "Controle nodig"
+
+#. module: wd_contract
+msgid "First Run"
+msgstr "Eerste uitvoering"
+
+#. module: wd_contract
+msgid "Last Run"
+msgstr "Laatste uitvoering"
+
+#. module: wd_contract
+msgid "Last Attempt"
+msgstr "Laatste poging"
+
+#. module: wd_contract
+msgid "Imported"
+msgstr "Geïmporteerd"
+
+#. module: wd_contract
+msgid "Skipped"
+msgstr "Overgeslagen"
+
+#. module: wd_contract
+msgid "Possible Duplicate"
+msgstr "Mogelijk duplicaat"
+
+#. module: wd_contract
+msgid "Created"
+msgstr "Aangemaakt"
+
+#. module: wd_contract
+msgid "Record"
+msgstr "Record"
+
+#. module: wd_contract
+msgid "Import Batch"
+msgstr "Importbatch"
+
+#. module: wd_contract
+msgid "Import Row Key"
+msgstr "Importregel-ID"
+
+#. module: wd_contract
+msgid "Import Identity Key"
+msgstr "Importidentificatiesleutel"
+
+#. module: wd_contract
+msgid "New Import Batch"
+msgstr "Nieuwe importbatch"
+
+#. module: wd_contract
+msgid "Contract Import Batches"
+msgstr "Contractimportbatches"
+
+#. module: wd_contract
+msgid "Contract Import Batch"
+msgstr "Contractimportbatch"
+
+#. module: wd_contract
+msgid "Open Odoo Import"
+msgstr "Odoo-import openen"
+
+#. module: wd_contract
+msgid "Retry Failed Rows"
+msgstr "Mislukte rijen opnieuw proberen"
+
+#. module: wd_contract
+msgid "e.g. Historical contracts import"
+msgstr "bijv. import van historische contracten"
+
+#. module: wd_contract
+msgid "Results"
+msgstr "Resultaten"
+
+#. module: wd_contract
+msgid "Group By"
+msgstr "Groeperen op"
+
+#. module: wd_contract
+msgid "Initiator"
+msgstr "Initiatiefnemer"
+
+#. module: wd_contract
+msgid "No import rows have been processed."
+msgstr "Er zijn nog geen importrijen verwerkt."
+
+#. module: wd_contract
+msgid "Source Row"
+msgstr "Bronrij"
+
+#. module: wd_contract
+msgid "Attempts"
+msgstr "Pogingen"
+
+#. module: wd_contract
+msgid "Start a controlled historical contract import"
+msgstr "Start een gecontroleerde import van historische contracten"
+
+#. module: wd_contract
+msgid "Create one batch, then use the native Odoo import screen to preview, map, test, and import a file."
+msgstr "Maak een batch en gebruik daarna het standaard Odoo-importscherm om een bestand te bekijken, te koppelen, te testen en te importeren."
+
+#. module: wd_contract
+msgid "Only the batch initiator or a company contract administrator may access this batch."
+msgstr "Alleen de initiatiefnemer of een contractbeheerder van het bedrijf heeft toegang tot deze batch."
+
+#. module: wd_contract
+msgid "You do not have a contract import role."
+msgstr "Je hebt geen rol voor contractimport."
+
+#. module: wd_contract
+msgid "Import source and audit fields can only be changed by the controlled importer."
+msgstr "Importbron- en auditvelden kunnen alleen door de gecontroleerde importservice worden gewijzigd."
+
+#. module: wd_contract
+msgid "Import audit batches cannot be deleted."
+msgstr "Importauditbatches kunnen niet worden verwijderd."
+
+#. module: wd_contract
+msgid "This batch has no failed rows to retry."
+msgstr "Deze batch bevat geen mislukte rijen om opnieuw te proberen."
+
+#. module: wd_contract
+msgid "You cannot import contracts outside your allowed companies."
+msgstr "Je kunt geen contracten importeren buiten je toegestane bedrijven."
+
+#. module: wd_contract
+msgid "Every imported row must belong to the batch target company."
+msgstr "Elke geïmporteerde rij moet bij het doelbedrijf van de batch horen."
+
+#. module: wd_contract
+msgid "Currency is not mapped; the draft will require currency verification."
+msgstr "De valuta is niet gekoppeld; de conceptovereenkomst moet nog worden gecontroleerd."
+
+#. module: wd_contract
+msgid "Unknown or blank source currency '%s' was preserved for review; the contract currency remains empty."
+msgstr "De onbekende of lege bronvaluta '%s' is bewaard voor controle; de contractvaluta blijft leeg."
+
+#. module: wd_contract
+msgid "A contract batch can only use the native importer for contracts."
+msgstr "Een contractbatch kan alleen de standaardimport voor contracten gebruiken."
+
+#. module: wd_contract
+msgid "The requested contract import batch is not available."
+msgstr "De gevraagde contractimportbatch is niet beschikbaar."
+
+#. module: wd_contract
+msgid "A contract batch must be bound by its controlled action."
+msgstr "Een contractbatch moet via de gecontroleerde actie worden gekoppeld."
+
+#. module: wd_contract
+msgid "The native import target and batch binding cannot be changed."
+msgstr "Het doel en de batchkoppeling van de standaardimport kunnen niet worden gewijzigd."
+
+#. module: wd_contract
+msgid "Contract import source identifiers are assigned by the import service."
+msgstr "Bronidentificaties van contractimport worden door de importservice toegekend."
+
+#. module: wd_contract
+msgid "An imported contract must retain its batch and source row."
+msgstr "Een geïmporteerd contract moet de batch- en bronrijgegevens behouden."
+
+#. module: wd_contract
+msgid "A contract with this original number already exists in the company; review the row before importing."
+msgstr "Er bestaat al een contract met dit oorspronkelijke nummer in het bedrijf; controleer de rij vóór import."
+
+#. module: wd_contract
+msgid "A contract with the same company, counterparty, name, and signing date already exists."
+msgstr "Er bestaat al een contract met hetzelfde bedrijf, dezelfde tegenpartij, naam en ondertekeningsdatum."
+
+#. module: wd_contract
+msgid "Source signature status is missing; provide the historical fact before importing."
+msgstr "De bron mist de ondertekeningsstatus; vul het historische feit in voordat u importeert."

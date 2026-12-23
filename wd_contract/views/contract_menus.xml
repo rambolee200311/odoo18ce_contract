@@ -8,6 +8,10 @@
     <menuitem id="menu_wd_contract_records" name="Contract Records" parent="menu_wd_contract_root"
               action="action_wd_contract" sequence="10"
               groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
+    <!-- CC-07 使用原生 Import 页面并由批次保存来源和逐行审计。 -->
+    <menuitem id="menu_wd_contract_import_batches" name="Import Batches" parent="menu_wd_contract_root"
+              action="action_wd_contract_import_batch" sequence="15"
+              groups="group_contract_admin,group_contract_owner"/>
     <menuitem id="menu_wd_contract_warnings" name="Warning Items" parent="menu_wd_contract_root"
               action="action_wd_contract_warning" sequence="20"
               groups="group_contract_admin,group_contract_owner,group_contract_reader"/>
