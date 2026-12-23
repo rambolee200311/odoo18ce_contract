@@ -90,4 +90,4 @@ ACL 与 Record Rule 复用合同角色和多公司边界。目标公司全局域
 
 - 独立 [ATR v1.0](BeeSmart_3PL_Contract_Management_CC-07_ATR_v1.0.md) 与 [IHR v1.0](BeeSmart_3PL_Contract_Management_CC-07_IHR_v1.0.md) 已完成。
 - CC-01 至 CC-07 自动化及组件回归 65 项通过，0 failed、0 errors。Odoo Shell 同字节并发导入验证通过：相同源文件指纹下只创建一条合同，另一行由重复身份约束拒绝；同批修正文件重试、批次附件权限、未知币种及缺失签署事实不默认测试通过。
-- CC-07 自动化/组件结果 **PASS**；CC-08 **READY**。CC-07 正式关闭仍待用户评审确认；未实施 CC-08，未执行完整 HVR。
+- 用户已评审 ATR/IHR v1.0 并正式关闭 CC-07，状态 **PASS**。CC-08 v0.1 Draft 已起草待评审；未实施 CC-08，未执行完整 HVR。

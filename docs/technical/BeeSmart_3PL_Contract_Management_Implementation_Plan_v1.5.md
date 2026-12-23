@@ -12,7 +12,7 @@
 | 测试主数据基线 | [Test Master Data Baseline v0.1](../design/BeeSmart_Contract_Test_Master_Data_Baseline_v0.1.md) |
 | Agent 技术验证记录 | [TV-01 PDF Clause Extraction Report v0.1](BeeSmart_Contract_TV01_PDF_Clause_Extraction_Report_v0.1.md) |
 
-本计划 v1.5 承接 v1.4 冻结划分及一次性授权，并同步 SRS v1.4、Business Decisions v1.4、TDD v1.6。CC-00 至 CC-09 划分和授权机制不变；CC-00 至 CC-06 均已正式关闭 PASS；CC-07 v1.0 已实施，65 项全量自动化/组件回归通过，正式关闭待用户评审，CC-08 为 READY。本期不包含 Dashboard Builder。AI 只实施合同条款辅助提取，不设置专项提取准确率指标。U-24 的自动到期/续约候选规则属于 CC-03 已交付基线，只在后续回归/UAT 核对，不新增或重开 CC-03。
+本计划 v1.5 承接 v1.4 冻结划分及一次性授权，并同步 SRS v1.4、Business Decisions v1.4、TDD v1.6。CC-00 至 CC-07 均已正式关闭 PASS；CC-07 v1.0 全量 65 项回归通过并经用户正式关闭。CC-08 v0.1 Draft 已起草待评审，尚未实施。本期不包含 Dashboard Builder。AI 只实施合同条款辅助提取，不设置专项提取准确率指标。U-24 的自动到期/续约候选规则属于 CC-03 已交付基线，只在后续回归/UAT 核对，不新增或重开 CC-03。
 
 Implementation Plan v1.0/v1.1 已冻结，且一次性实施授权已按此前指示生效。此前 v1.3 已同步冻结 U-24 及第一/二期范围边界；本 v1.4 承接该决定并更新 CC-06 Agent 接入与审核界面设计。已关闭 CC-00 至 CC-03 保持不变。
 
@@ -359,7 +359,7 @@ CC-09 结束后报告实际 DB、模块版本、服务状态、用例结果、�
 ## 8. 版本治理
 
 - SRS v1.0、Business Decisions v1.0、TDD v1.1 和 Implementation Plan v1.1 保留为已冻结历史版本。
-- 当前冻结基线为本计划 v1.5、SRS v1.4、Business Decisions v1.4、TDD v1.6、CC-04/05/06/07 v1.0；CC-04 至 CC-06 ATR/IHR 已批准，CC-07 ATR/IHR v1.0 已提交并等待用户评审。v1.0–v1.4 计划及其对应基线仍作为历史版本保留。CC-00 至 CC-06 已正式关闭 PASS。
+- 当前冻结基线为本计划 v1.5、SRS v1.4、Business Decisions v1.4、TDD v1.6、CC-04/05/06/07 v1.0；CC-04 至 CC-07 ATR/IHR 均已批准，CC-00 至 CC-07 正式关闭 PASS。CC-08 v0.1 Draft 等待评审。v1.0–v1.4 计划及其对应基线仍作为历史版本保留。
 - Dashboard Builder 保持独立后续项目；如未来启动，单独立项与排期，不阻塞当前合同管理交付。
 
 ## 9. v1.3 冻结修订摘要
@@ -394,7 +394,15 @@ CC-09 结束后报告实际 DB、模块版本、服务状态、用例结果、�
 ## 12. CC-07 执行状态（2026-12-23）
 
 - 独立 [CC-07 ATR v1.0](BeeSmart_3PL_Contract_Management_CC-07_ATR_v1.0.md) 与 [CC-07 IHR v1.0](BeeSmart_3PL_Contract_Management_CC-07_IHR_v1.0.md) 记录 65 项通过、Odoo Shell 同字节并发重复导入只创建一条合同、数据库目标、批次和合同测试记录及服务恢复状态。
-- CC-07 自动化/组件验收为 **PASS**，正式关闭待用户评审；CC-08 **READY**，不开始实施。完整 HVR 与独立纯 CE 验证依 CC-09 完成。
+- CC-07 自动化/组件验收为 **PASS**，用户已正式关闭；CC-08 v0.1 Draft 等待评审，尚未实施。完整 HVR 与独立纯 CE 验证依 CC-09 完成。
+
+## 13. CC-07 关闭与 CC-09 测试准备记录（2026-12-23）
+
+- 用户已批准 CC-07 ATR/IHR v1.0，CC-07 正式关闭，状态 PASS。
+- CC-07 并发验收批次审计继续保留。CC-09 HVR 准备阶段应通过 Odoo 标准归档操作归档其合成并发导入草稿合同：1197、1198、1307、1363；不得删除合同、源批次或行审计。
+- CC-09 对工作台“全部合同”和其他八类卡片、点击后的默认列表及近期待办执行归档统计隔离核对：归档合同不进入默认统计/列表或近期待办；并发批次审计仍可追溯，批次本身不计入合同卡片。验证不得通过改写合同状态或删除数据完成。
+- 最终浏览器 HVR 使用已准备的 10 份合同测试实例；上述四份草稿在 HVR 之前归档，避免其污染统计样本，但保留并发审计证据。
+- CC-08 v0.1 Draft 已起草并等待评审；本记录不授权 CC-08 实施或本次归档操作。
 
 ---
 

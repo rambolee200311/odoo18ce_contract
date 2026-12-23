@@ -6,7 +6,7 @@
 | 需求/设计基线 | SRS v1.4、Business Decisions v1.4（U-25）、TDD v1.6、Implementation Plan v1.5、CC-07 v1.0 |
 | 日期 | 2026-12-23（Asia/Shanghai） |
 | 环境 | Docker Odoo 18 开发容器；数据库 `odoo18ce_contract`；模块 `wd_contract` |
-| 结果 | **PASS — 自动化与组件验收通过；CC-07 正式关闭待用户评审** |
+| 结果 | **PASS — 自动化与组件验收通过；用户于 2026-12-23 正式关闭 CC-07** |
 | HVR | 未执行完整浏览器 HVR，按冻结工作包安排留待 CC-09 |
 
 ## 1. 验收范围
@@ -75,7 +75,7 @@ WD_CONTRACT_REPO_ROOT=/Users/lijianqiang/Documents/odoo18ce_contract docker comp
 
 ## 4. 结论
 
-**CC-07 自动化与组件验收 PASS；CC-08 READY。** CC-01 至 CC-07 的全量自动化/组件测试通过，必需并发、修正重试、附件权限和未知币种验证均通过。没有必需项处于 `BLOCKED` 或 `INCOMPLETE`。本报告不替代用户对 CC-07 的正式关闭评审，也不授权实施 CC-08。
+**CC-07 PASS，用户已正式关闭。** CC-01 至 CC-07 的全量自动化/组件测试通过，必需并发、修正重试、附件权限、未知币种及缺失签署事实验证均通过。没有必需项处于 `BLOCKED` 或 `INCOMPLETE`。本报告不授权实施 CC-08。
 
 ---
 
