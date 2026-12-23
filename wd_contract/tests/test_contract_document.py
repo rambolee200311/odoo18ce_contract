@@ -219,8 +219,11 @@ class TestOnlyOfficeContractAttachmentCallback(HttpCase):
         internal_token = jwt_utils.encode_payload(
             self.env, {"id": user.id}, internal_secret
         )
+        # 使用本测试专属密钥验证回调令牌，避免依赖目标库的真实 ONLYOFFICE 密钥配置。
         save_token = jwt_utils.encode_payload(
-            self.env, {"status": 2, "url": "https://onlyoffice.invalid/changed.pdf"}
+            self.env,
+            {"status": 2, "url": "https://onlyoffice.invalid/changed.pdf"},
+            internal_secret,
         )
         from odoo.addons.onlyoffice_odoo.controllers import controllers as onlyoffice_controllers
 
@@ -229,6 +232,7 @@ class TestOnlyOfficeContractAttachmentCallback(HttpCase):
         # Only the external file fetch is stubbed; Odoo routes, ACL and attachment ORM guard execute normally.
         with (
             patch.object(config_utils, "get_internal_jwt_secret", return_value=internal_secret),
+            patch.object(config_utils, "get_jwt_secret", return_value=internal_secret),
             patch.object(onlyoffice_controllers, "onlyoffice_urlopen", return_value=BytesIO(b"tampered bytes")),
         ):
             self.authenticate(user.login, "CC04-test-password")
