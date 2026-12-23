@@ -143,6 +143,11 @@ export class ContractWorkbench extends Component {
         return CARD_TONES[key] || "neutral";
     }
 
+    optionSelected(value, selectedValue) {
+        // 服务端选项在会话恢复后到达；比较字符串 ID，确保原生下拉控件也恢复显示值。
+        return Boolean(selectedValue) && String(value) === String(selectedValue);
+    }
+
     itemTypeLabel(key) {
         return key === "risk" ? _t("Performance Risk") : _t("Warning");
     }

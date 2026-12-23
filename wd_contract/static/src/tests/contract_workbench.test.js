@@ -92,6 +92,8 @@ test("workbench renders nine cards, preserves session filters, refreshes on retu
     expect(dataCalls[2].category_id).toBe("11");
     expect(sessionStorage.getItem("wd_contract.workbench.filters")).toContain('"company_id":"5"');
     expect(sessionStorage.getItem("wd_contract.workbench.filters")).toContain('"category_id":"11"');
+    expect(document.querySelectorAll(".o_wd_contract_workbench__filters select")[0].value).toBe("5");
+    expect(document.querySelectorAll(".o_wd_contract_workbench__filters select")[1].value).toBe("11");
 
     await contains(".o_wd_contract_workbench__card:nth-child(8)").click();
     await animationFrame();
@@ -106,6 +108,8 @@ test("workbench renders nine cards, preserves session filters, refreshes on retu
     expect(dataCalls.length).toBe(4);
     expect(dataCalls[3].company_id).toBe("5");
     expect(dataCalls[3].category_id).toBe("11");
+    expect(document.querySelectorAll(".o_wd_contract_workbench__filters select")[0].value).toBe("5");
+    expect(document.querySelectorAll(".o_wd_contract_workbench__filters select")[1].value).toBe("11");
 
     await contains("button:contains(Clear Filters)").click();
     await animationFrame();

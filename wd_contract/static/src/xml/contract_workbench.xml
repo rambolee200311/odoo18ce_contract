@@ -23,27 +23,27 @@
                 <label>
                     <span>Company</span>
                     <select class="form-select" t-model="state.filters.company_id" t-on-change="(ev) => this.onFilterChange('company_id', ev)" t-att-disabled="state.loading">
-                        <option value="">All Companies</option>
+                        <option value="" t-att-selected="!state.filters.company_id">All Companies</option>
                         <t t-foreach="state.options.companies" t-as="company" t-key="company.id">
-                            <option t-att-value="company.id"><t t-esc="company.name"/></option>
+                            <option t-att-value="company.id" t-att-selected="optionSelected(company.id, state.filters.company_id)"><t t-esc="company.name"/></option>
                         </t>
                     </select>
                 </label>
                 <label>
                     <span>Category</span>
                     <select class="form-select" t-model="state.filters.category_id" t-on-change="(ev) => this.onFilterChange('category_id', ev)" t-att-disabled="state.loading">
-                        <option value="">All Categories</option>
+                        <option value="" t-att-selected="!state.filters.category_id">All Categories</option>
                         <t t-foreach="state.options.categories" t-as="category" t-key="category.id">
-                            <option t-att-value="category.id"><t t-esc="category.name"/></option>
+                            <option t-att-value="category.id" t-att-selected="optionSelected(category.id, state.filters.category_id)"><t t-esc="category.name"/></option>
                         </t>
                     </select>
                 </label>
                 <label>
                     <span>Contract Owner</span>
                     <select class="form-select" t-model="state.filters.owner_id" t-on-change="(ev) => this.onFilterChange('owner_id', ev)" t-att-disabled="state.loading">
-                        <option value="">All Owners</option>
+                        <option value="" t-att-selected="!state.filters.owner_id">All Owners</option>
                         <t t-foreach="state.options.owners" t-as="owner" t-key="owner.id">
-                            <option t-att-value="owner.id"><t t-esc="owner.name"/></option>
+                            <option t-att-value="owner.id" t-att-selected="optionSelected(owner.id, state.filters.owner_id)"><t t-esc="owner.name"/></option>
                         </t>
                     </select>
                 </label>
