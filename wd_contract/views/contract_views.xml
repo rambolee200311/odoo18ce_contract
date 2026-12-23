@@ -50,7 +50,8 @@
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="Contract name"/></h1>
-                        <div><field name="code" readonly="1"/></div>
+                        <!-- 编号由服务端创建时生成；客户端新建表单不能在提交前强制要求只读值。 -->
+                        <div><field name="code" readonly="1" required="0"/></div>
                         <field name="original_contract_number"/>
                     </div>
                     <group>

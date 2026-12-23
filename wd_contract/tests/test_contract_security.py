@@ -1,6 +1,7 @@
 import re
 import uuid
 
+from lxml import etree
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
@@ -97,6 +98,18 @@ class TestContractSecurity(TransactionCase):
         }
         values.update(overrides)
         return self._contract_model(self.env, user).create(values)
+
+    def test_server_generated_contract_number_is_not_client_required(self):
+        # 编号仍由 ORM 强制生成，但新建表单不得在服务端生成前阻止保存。
+        self.assertTrue(self.env["wd.contract"]._fields["code"].required)
+        self.assertTrue(self.contract_a.code)
+        view = self.env["wd.contract"].get_view(
+            view_id=self.env.ref("wd_contract.view_wd_contract_form").id,
+            view_type="form",
+        )
+        root = etree.fromstring(view["arch"].encode())
+        code_field = root.xpath("//field[@name='code']")[0]
+        self.assertEqual(code_field.get("required"), "0")
 
     def test_initial_reference_data_and_english_chinese_dutch_labels(self):
         statuses = self.env["wd.contract.status"].search([])
