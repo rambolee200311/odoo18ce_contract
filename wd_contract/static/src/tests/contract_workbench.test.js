@@ -84,21 +84,33 @@ test("workbench renders nine cards, preserves session filters, refreshes on retu
     expect(dataCalls[1].company_id).toBe("5");
     expect(sessionStorage.getItem("wd_contract.workbench.filters").includes('"company_id":"5"')).toBe(true);
 
+    // 多个筛选连续变更时，必须将完整组合保存到会话，供进入列表后返回工作台恢复。
+    await contains(".o_wd_contract_workbench__filters select").nth(1).select("11");
+    await animationFrame();
+    expect(dataCalls.length).toBe(3);
+    expect(dataCalls[2].company_id).toBe("5");
+    expect(dataCalls[2].category_id).toBe("11");
+    expect(sessionStorage.getItem("wd_contract.workbench.filters")).toContain('"company_id":"5"');
+    expect(sessionStorage.getItem("wd_contract.workbench.filters")).toContain('"category_id":"11"');
+
     await contains(".o_wd_contract_workbench__card:nth-child(8)").click();
     await animationFrame();
     expect(openCardCalls.length).toBe(1);
     expect(openCardCalls[0][0]).toBe("overdue_warnings");
     expect(openCardCalls[0][1].company_id).toBe("5");
+    expect(openCardCalls[0][1].category_id).toBe("11");
     expect(actionCalls.length).toBe(1);
 
     await actionCalls[0].options.onClose();
     await animationFrame();
-    expect(dataCalls.length).toBe(3);
-    expect(dataCalls[2].company_id).toBe("5");
+    expect(dataCalls.length).toBe(4);
+    expect(dataCalls[3].company_id).toBe("5");
+    expect(dataCalls[3].category_id).toBe("11");
 
     await contains("button:contains(Clear Filters)").click();
     await animationFrame();
-    expect(dataCalls.length).toBe(4);
-    expect(dataCalls[3].company_id).toBe("");
+    expect(dataCalls.length).toBe(5);
+    expect(dataCalls[4].company_id).toBe("");
+    expect(dataCalls[4].category_id).toBe("");
     expect(sessionStorage.getItem("wd_contract.workbench.filters")).toBe(null);
 });

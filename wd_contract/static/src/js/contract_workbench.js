@@ -87,7 +87,11 @@ export class ContractWorkbench extends Component {
         }
     }
 
-    onFilterChange() {
+    onFilterChange(field, event) {
+        // 先从原生控件同步字段值，再保存会话筛选，确保返回工作台时恢复完整筛选组合。
+        if (field && event?.target) {
+            this.state.filters[field] = event.target.value;
+        }
         this._saveFilters();
         return this.loadData();
     }

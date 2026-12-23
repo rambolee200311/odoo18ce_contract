@@ -22,7 +22,7 @@
             <section class="o_wd_contract_workbench__filters" aria-label="Contract filters">
                 <label>
                     <span>Company</span>
-                    <select class="form-select" t-model="state.filters.company_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                    <select class="form-select" t-model="state.filters.company_id" t-on-change="(ev) => this.onFilterChange('company_id', ev)" t-att-disabled="state.loading">
                         <option value="">All Companies</option>
                         <t t-foreach="state.options.companies" t-as="company" t-key="company.id">
                             <option t-att-value="company.id"><t t-esc="company.name"/></option>
@@ -31,7 +31,7 @@
                 </label>
                 <label>
                     <span>Category</span>
-                    <select class="form-select" t-model="state.filters.category_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                    <select class="form-select" t-model="state.filters.category_id" t-on-change="(ev) => this.onFilterChange('category_id', ev)" t-att-disabled="state.loading">
                         <option value="">All Categories</option>
                         <t t-foreach="state.options.categories" t-as="category" t-key="category.id">
                             <option t-att-value="category.id"><t t-esc="category.name"/></option>
@@ -40,7 +40,7 @@
                 </label>
                 <label>
                     <span>Contract Owner</span>
-                    <select class="form-select" t-model="state.filters.owner_id" t-on-change="onFilterChange" t-att-disabled="state.loading">
+                    <select class="form-select" t-model="state.filters.owner_id" t-on-change="(ev) => this.onFilterChange('owner_id', ev)" t-att-disabled="state.loading">
                         <option value="">All Owners</option>
                         <t t-foreach="state.options.owners" t-as="owner" t-key="owner.id">
                             <option t-att-value="owner.id"><t t-esc="owner.name"/></option>
@@ -49,11 +49,11 @@
                 </label>
                 <label>
                     <span>Main End Date From</span>
-                    <input class="form-control" type="date" t-model="state.filters.date_from" t-on-change="onFilterChange" t-att-disabled="state.loading"/>
+                    <input class="form-control" type="date" t-model="state.filters.date_from" t-on-change="(ev) => this.onFilterChange('date_from', ev)" t-att-disabled="state.loading"/>
                 </label>
                 <label>
                     <span>Main End Date To</span>
-                    <input class="form-control" type="date" t-model="state.filters.date_to" t-on-change="onFilterChange" t-att-disabled="state.loading"/>
+                    <input class="form-control" type="date" t-model="state.filters.date_to" t-on-change="(ev) => this.onFilterChange('date_to', ev)" t-att-disabled="state.loading"/>
                 </label>
             </section>
 
