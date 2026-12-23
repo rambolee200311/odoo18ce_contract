@@ -4,6 +4,7 @@ import uuid
 from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -14,9 +15,8 @@ class TestContractWorkbench(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 仅复用正式确认的 CO01、EUR、合同分类及状态主数据。
-        cls.company = cls.env["res.company"].browse(5).exists()
-        if not cls.company:
-            raise AssertionError("The confirmed CO01 company must exist.")
+        cls.company = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
+        cls.company_b = get_fixed_test_company(cls.env, "World Depot B.V.")
         cls.owner_group = cls.env.ref("wd_contract.group_contract_owner")
         cls.owner = cls._make_user("owner")
         cls.other_owner = cls._make_user("other_owner")
@@ -180,7 +180,7 @@ class TestContractWorkbench(TransactionCase):
     def test_company_filter_cannot_expand_the_current_users_allowed_company_scope(self):
         model = self._model()
         with self.assertRaises(AccessError):
-            model.workbench_get_data({"company_id": "6"})
+            model.workbench_get_data({"company_id": str(self.company_b.id)})
 
     def test_archived_contract_is_excluded_from_all_cards(self):
         contract = self._create_contract("archived", self._today() + timedelta(days=9))

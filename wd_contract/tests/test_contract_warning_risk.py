@@ -5,6 +5,7 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -15,9 +16,7 @@ class TestContractWarningAndRisk(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 测试只复用批准的 CO01、EUR、分类与状态；用户和业务记录由事务测试临时创建。
-        cls.company = cls.env["res.company"].browse(5).exists()
-        if not cls.company:
-            raise AssertionError("The confirmed CO01 company must exist.")
+        cls.company = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
         cls.group_admin = cls.env.ref("wd_contract.group_contract_admin")
         cls.group_owner = cls.env.ref("wd_contract.group_contract_owner")
         cls.group_reader = cls.env.ref("wd_contract.group_contract_reader")

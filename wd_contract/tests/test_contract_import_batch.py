@@ -4,6 +4,7 @@ import uuid
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -14,9 +15,7 @@ class TestContractImportBatch(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 仅引用已确认 CO01 公司与业务角色；测试用户均为事务内临时记录。
-        cls.company = cls.env["res.company"].browse(5).exists()
-        if not cls.company:
-            raise AssertionError("The confirmed CO01 test company must exist.")
+        cls.company = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
         cls.group_admin = cls.env.ref("wd_contract.group_contract_admin")
         cls.group_owner = cls.env.ref("wd_contract.group_contract_owner")
         cls.group_internal = cls.env.ref("base.group_user")

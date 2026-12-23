@@ -7,6 +7,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.wd_contract.models.contract_ai_run import WdContractAiRun
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -17,9 +18,7 @@ class TestContractAiRun(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 测试只引用固定测试公司、EUR、分类和业务组；临时合同、用户及附件由事务回滚。
-        cls.company = cls.env["res.company"].browse(5).exists()
-        if not cls.company:
-            raise AssertionError("The confirmed CO01 test company must exist.")
+        cls.company = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
         cls.owner_group = cls.env.ref("wd_contract.group_contract_owner")
         cls.reader_group = cls.env.ref("wd_contract.group_contract_reader")
         cls.owner = cls._make_user("owner", [cls.owner_group])

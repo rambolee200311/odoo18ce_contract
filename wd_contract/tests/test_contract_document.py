@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -17,9 +18,7 @@ class TestContractDocument(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 测试仅引用固定测试公司、EUR、分类及合同业务组，不改动主数据。
-        cls.company = cls.env["res.company"].browse(5).exists()
-        if not cls.company:
-            raise AssertionError("The confirmed CO01 test company must exist.")
+        cls.company = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
         cls.group_owner = cls.env.ref("wd_contract.group_contract_owner")
         cls.group_reader = cls.env.ref("wd_contract.group_contract_reader")
         cls.owner = cls._make_user("owner", [cls.group_owner])
@@ -140,8 +139,7 @@ class TestContractDocument(TransactionCase):
         with self.assertRaises(AccessError):
             reader_document.check_access("read")
 
-        other_company = self.env["res.company"].browse(6).exists()
-        self.assertTrue(other_company, "A second confirmed test company must exist for isolation checks.")
+        other_company = get_fixed_test_company(self.env, "World Depot B.V.")
         login = "wd_contract_cc04_foreign_%s" % uuid.uuid4().hex[:8]
         foreign_user = self.env["res.users"].with_context(no_reset_password=True).create(
             {
@@ -185,7 +183,7 @@ class TestOnlyOfficeContractAttachmentCallback(HttpCase):
         if "onlyoffice.odoo" not in self.env.registry.models:
             self.skipTest("The existing ONLYOFFICE callback route is unavailable.")
 
-        company = self.env["res.company"].browse(5).exists()
+        company = get_fixed_test_company(self.env, "BeeSmart Logistics B.V.")
         owner_group = self.env.ref("wd_contract.group_contract_owner")
         login = "wd_contract_cc04_http_%s" % uuid.uuid4().hex[:8]
         user = self.env["res.users"].with_context(no_reset_password=True).create(

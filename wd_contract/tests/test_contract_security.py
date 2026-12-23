@@ -4,6 +4,7 @@ import uuid
 from lxml import etree
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -13,11 +14,9 @@ class TestContractSecurity(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # 仅引用已确认的 CO01/CO02 公司，不修改任何固定主数据。
-        cls.company_a = cls.env["res.company"].browse(5).exists()
-        cls.company_b = cls.env["res.company"].browse(6).exists()
-        if not cls.company_a or not cls.company_b:
-            raise AssertionError("The confirmed CO01 and CO02 test companies must exist.")
+        # 按固定基线业务名称查找，远程清洁库不依赖本地记录 ID。
+        cls.company_a = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
+        cls.company_b = get_fixed_test_company(cls.env, "World Depot B.V.")
 
         cls.group_admin = cls.env.ref("wd_contract.group_contract_admin")
         cls.group_owner = cls.env.ref("wd_contract.group_contract_owner")
@@ -49,10 +48,10 @@ class TestContractSecurity(TransactionCase):
         )
 
         cls.contract_a = cls._contract_model(cls.env, cls.owner_a).create(
-            {"name": "Security fixture A", "company_id": cls.company_a.id, "partner_id": 13}
+            {"name": "Security fixture A", "company_id": cls.company_a.id}
         )
         cls.contract_b = cls._contract_model(cls.env, cls.owner_b).create(
-            {"name": "Security fixture B", "company_id": cls.company_b.id, "partner_id": 14}
+            {"name": "Security fixture B", "company_id": cls.company_b.id}
         )
 
     @classmethod

@@ -5,6 +5,7 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
+from .common import get_fixed_test_company
 
 
 @tagged("post_install", "-at_install")
@@ -15,10 +16,8 @@ class TestContractLifecycle(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         # 复用基线 CO01/CO02 与现有 EUR/分类/状态，不写入或调整主数据。
-        cls.company_a = cls.env["res.company"].browse(5).exists()
-        cls.company_b = cls.env["res.company"].browse(6).exists()
-        if not cls.company_a or not cls.company_b:
-            raise AssertionError("The confirmed CO01 and CO02 companies must exist.")
+        cls.company_a = get_fixed_test_company(cls.env, "BeeSmart Logistics B.V.")
+        cls.company_b = get_fixed_test_company(cls.env, "World Depot B.V.")
         cls.group_admin = cls.env.ref("wd_contract.group_contract_admin")
         cls.group_owner = cls.env.ref("wd_contract.group_contract_owner")
         cls.group_reader = cls.env.ref("wd_contract.group_contract_reader")
