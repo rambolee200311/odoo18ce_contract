@@ -250,6 +250,8 @@ class WdContractWorkbench(models.Model):
             "type": "ir.actions.act_window",
             "name": self.env._("Contract Workbench List"),
             "res_model": "wd.contract",
+            # 客户端直接执行返回动作时必须给出标准视图序列，避免 OWL 无法解析卡片跳转。
+            "views": [[False, "list"], [False, "form"]],
             "view_mode": "list,form",
             "domain": domain,
             "context": {"active_test": True},

@@ -153,6 +153,8 @@ class TestContractWorkbench(TransactionCase):
         list_action = model.workbench_open_card("overdue_warnings", {})
         self.assertEqual(list_action["domain"], domains["overdue_warnings"])
         self.assertEqual(list_action["res_model"], "wd.contract")
+        # OWL Action Service 需要显式视图序列才能执行工作台卡片跳转。
+        self.assertEqual(list_action["views"], [[False, "list"], [False, "form"]])
 
     def test_company_and_main_end_filters_are_applied_to_every_card_domain(self):
         today = self._today()
