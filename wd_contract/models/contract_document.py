@@ -149,9 +149,12 @@ class WdContractDocumentContract(models.Model):
             "type": "ir.actions.act_window",
             "name": self.env._("Contract Documents"),
             "res_model": "wd.contract.document",
+            # 直接返回给 OWL action service 的动作必须带显式视图序列。
+            "views": [[False, "list"], [False, "form"]],
             "view_mode": "list,form",
             "domain": [("contract_id", "=", self.id)],
             "context": {"default_contract_id": self.id},
+            "target": "current",
         }
 
     def get_document_gallery(self):

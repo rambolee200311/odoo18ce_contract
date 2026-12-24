@@ -74,6 +74,15 @@ class TestContractDocument(TransactionCase):
         self.assertEqual(document_menu.parent_id, root_menu)
         self.assertEqual(root_menu.action, workbench_action)
 
+    def test_contract_archive_action_returns_explicit_view_sequence(self):
+        # 回归合同主页直接打开档案时 OWL 对动作 views 执行 map 报错的问题。
+        action = self._contract_model(self.env, self.owner).browse(self.contract.id).action_open_documents()
+
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertEqual(action["res_model"], "wd.contract.document")
+        self.assertEqual(action["views"], [[False, "list"], [False, "form"]])
+        self.assertEqual(action["domain"], [("contract_id", "=", self.contract.id)])
+
     def test_signed_original_is_immutable_through_model_and_attachment_orm(self):
         document = self._create_document()
         self.assertTrue(document.is_signed_original)
