@@ -129,6 +129,50 @@ class TestContractDocument(TransactionCase):
         with self.assertRaises(ValidationError):
             self._create_document(contract_id=other.id, previous_document_id=original.id)
 
+    def test_owner_changes_document_type_with_chatter_audit_without_new_version(self):
+        document = self._create_document(document_type="draft", is_signed_original=False)
+        attachment_id = document._get_file_attachment().id
+        initial_version = document.version_number
+
+        with self.assertRaises(AccessError):
+            document.with_user(self.owner).write({"document_type": "amendment"})
+
+        self.assertTrue(document.with_user(self.owner).action_change_document_type("amendment"))
+        self.assertEqual(document.document_type, "amendment")
+        self.assertEqual(document.version_number, initial_version)
+        self.assertEqual(document._get_file_attachment().id, attachment_id)
+        audit_message = self.contract.message_ids.filtered(
+            lambda message: "Document type changed" in (message.body or "")
+        )[:1]
+        self.assertTrue(audit_message)
+        self.assertEqual(audit_message.author_id, self.owner.partner_id)
+        self.assertIn("Draft", audit_message.body)
+        self.assertIn("Amendment", audit_message.body)
+        self.assertIn("agreement.pdf", audit_message.body)
+
+    def test_shared_reader_cannot_change_type_and_signed_original_is_protected(self):
+        document = self._create_document(document_type="draft", is_signed_original=False)
+        original = self._create_document(
+            name="Signed agreement original",
+            document_type="signed_original",
+            file_name="signed-original.pdf",
+        )
+        share = self.env["wd.contract.share"].with_user(self.owner).grant_read(self.contract.id, self.reader.id)
+        reader_gallery = self._contract_model(self.env, self.reader).browse(self.contract.id).get_document_gallery()
+        self.assertFalse(reader_gallery["can_upload"])
+        self.assertFalse(reader_gallery["can_change_document_type"])
+        reader_cards = [card for folder in reader_gallery["folders"] for card in folder["attachments"]]
+        self.assertFalse(next(card for card in reader_cards if card["documentId"] == document.id)["canChangeDocumentType"])
+        with self.assertRaises(AccessError):
+            document.with_user(self.reader).action_change_document_type("amendment")
+        with self.assertRaises(AccessError):
+            original.with_user(self.owner).action_change_document_type("other")
+        with self.assertRaises(AccessError):
+            document.with_user(self.owner).action_change_document_type("signed_original")
+        self.assertEqual(original.document_type, "signed_original")
+        self.assertTrue(original.is_signed_original)
+        self.env["wd.contract.share"].with_user(self.owner).revoke_read(share.id)
+
     def test_shared_reader_can_read_gallery_attachment_but_cannot_create(self):
         document = self._create_document(document_type="draft", is_signed_original=False)
         share = self.env["wd.contract.share"].with_user(self.owner).grant_read(self.contract.id, self.reader.id)
@@ -140,6 +184,8 @@ class TestContractDocument(TransactionCase):
         cards = [card for folder in gallery["folders"] for card in folder["attachments"]]
         self.assertIn(attachment.id, {card["id"] for card in cards})
         self.assertFalse(gallery["can_upload"])
+        self.assertFalse(gallery["can_change_document_type"])
+        self.assertFalse(cards[0]["canChangeDocumentType"])
         self.assertTrue(gallery["can_manage"])
         with self.assertRaises(AccessError):
             self.env["wd.contract.document"].with_user(self.reader).create(

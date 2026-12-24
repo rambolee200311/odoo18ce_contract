@@ -1,10 +1,13 @@
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 
+_DOCUMENT_TYPE_CHANGE_CAPABILITY = object()
+
 _DOCUMENT_IMMUTABLE_FIELDS = {
     "contract_id",
-    "document_type",
     "previous_document_id",
     "version_number",
     "is_signed_original",
@@ -90,13 +93,56 @@ class WdContractDocument(models.Model):
     def write(self, vals):
         # 版本、父合同、签署原件标记和文件字节均不可通过普通 write/RPC 改写。
         self.check_access("write")
+        type_change_capability = (
+            self.env.context.get("_wd_contract_document_type_change_capability")
+            is _DOCUMENT_TYPE_CHANGE_CAPABILITY
+        )
+        if "document_type" in vals and (
+            not type_change_capability or set(vals) != {"document_type"}
+        ):
+            raise AccessError(self.env._("Use the controlled action to change a document type."))
         if _DOCUMENT_IMMUTABLE_FIELDS.intersection(vals):
             raise AccessError(self.env._("Create a new document version instead of changing its file or identity."))
         for document in self:
             document.contract_id.check_access("write")
-            if document.is_signed_original:
+            if document.is_signed_original or vals.get("document_type") == "signed_original":
                 raise AccessError(self.env._("Signed original documents are read-only."))
         return super().write(vals)
+
+    def action_change_document_type(self, document_type):
+        """受控调整文件分类并在合同 Chatter 留存操作者、时间和分类变化。"""
+        self.ensure_one()
+        self.check_access("write")
+        contract = self.contract_id
+        contract.check_access("write")
+        allowed_actor = self.env.user.has_group("wd_contract.group_contract_admin") or (
+            self.env.user.has_group("wd_contract.group_contract_owner") and contract.owner_id == self.env.user
+        )
+        if not allowed_actor:
+            raise AccessError(self.env._("Only the assigned contract owner or a contract administrator may change document types."))
+        selection = dict(self.fields_get(["document_type"])["document_type"]["selection"])
+        if document_type not in selection:
+            raise ValidationError(self.env._("Choose an allowed document type."))
+        if document_type == "signed_original":
+            raise AccessError(self.env._("A document cannot be moved into the signed original category."))
+        if self.is_signed_original:
+            raise AccessError(self.env._("Signed original documents are read-only."))
+        if self.document_type == document_type:
+            return True
+
+        old_label = selection[self.document_type]
+        new_label = selection[document_type]
+        self.with_context(
+            _wd_contract_document_type_change_capability=_DOCUMENT_TYPE_CHANGE_CAPABILITY
+        ).write({"document_type": document_type})
+        # 复用合同 Chatter 保存审计事件，不新增文件审计模型或版本副本。
+        message = self.env._("Document type changed for %s: %s → %s.") % (
+            self.file_name,
+            old_label,
+            new_label,
+        )
+        contract.message_post(body=Markup("<p>%s</p>") % message, subtype_xmlid="mail.mt_note")
+        return True
 
     def unlink(self):
         # 合同文件及其版本是档案证据；只允许新增版本，不物理删除。
@@ -163,6 +209,14 @@ class WdContractDocumentContract(models.Model):
         self.check_access("read")
         document_model = self.env["wd.contract.document"]
         selection = dict(document_model.fields_get(["document_type"])["document_type"]["selection"])
+        can_change_type = self.env.user.has_group("wd_contract.group_contract_admin") or (
+            self.env.user.has_group("wd_contract.group_contract_owner") and self.owner_id == self.env.user
+        )
+        try:
+            if can_change_type:
+                self.check_access("write")
+        except AccessError:
+            can_change_type = False
         documents = document_model.search(
             [("contract_id", "=", self.id)], order="document_type, name, version_number desc, id desc"
         )
@@ -185,6 +239,9 @@ class WdContractDocumentContract(models.Model):
                     "isImage": bool(attachment.mimetype and attachment.mimetype.startswith("image/")),
                     "isViewable": True,
                     "isDeletable": False,
+                    "documentId": document.id,
+                    "canChangeDocumentType": can_change_type and not document.is_signed_original,
+                    "document_type": document.document_type,
                     "uploading": False,
                     "type": "binary",
                     "downloadUrl": f"/web/content/{attachment.id}?download=true",
@@ -193,14 +250,10 @@ class WdContractDocumentContract(models.Model):
                     "accessToken": False,
                 }
             )
-        can_upload = True
-        try:
-            self.check_access("write")
-        except AccessError:
-            can_upload = False
         return {
             "folders": list(folders.values()),
-            "can_upload": can_upload,
+            "can_upload": can_change_type,
+            "can_change_document_type": can_change_type,
             # 只读共享用户仍可浏览归档列表；是否可新增文件单独由写权限控制。
             "can_manage": True,
         }

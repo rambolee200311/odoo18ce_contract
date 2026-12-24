@@ -2,13 +2,14 @@
 
 import { expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
-import { mountWithCleanup } from "@web/../tests/web_test_helpers";
+import { contains, mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { patchTranslations } from "@web/../tests/_framework/translation_test_helpers";
 import { ContractDocumentGallery } from "../js/contract_documents";
 
 test("contract document gallery displays every populated type and hides empty types", async () => {
     // 使用模拟的档案响应确认首页会一次展示全部非空分类，而非要求逐个点击文件夹。
     patchTranslations();
+    const dialogCalls = [];
     const env = {
         services: {
             orm: {
@@ -27,9 +28,9 @@ test("contract document gallery displays every populated type and hides empty ty
                 },
             },
             action: { async doAction() {} },
+            dialog: { add(component, props) { dialogCalls.push({ component, props }); } },
             notification: { add() {} },
             ui: { isSmall: false },
-            dialog: { add() {} },
             fileViewer: { open() {} },
         },
     };
@@ -52,6 +53,9 @@ test("contract document gallery displays every populated type and hides empty ty
     expect(groups[0].textContent).toContain("Signed Original");
     expect(groups[1].textContent).toContain("Amendment");
     expect(document.querySelector(".o_wd_contract_documents__groups").textContent).not.toContain("Draft");
-    expect(document.querySelectorAll(".o_wd_contract_documents__upload_type").length).toBe(1);
     expect(document.querySelectorAll(".o_wd_contract_documents__actions .btn-primary").length).toBe(1);
+    await contains(".o_wd_contract_documents__actions .btn-primary").click();
+    expect(dialogCalls.length).toBe(1);
+    expect(dialogCalls[0].props.mode).toBe("upload");
+    expect(dialogCalls[0].props.defaultType).toBe("other");
 });

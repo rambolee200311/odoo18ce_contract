@@ -2,7 +2,7 @@
 {
     "name": "BeeSmart Contract Management",
     "summary": "Manage contract records and foundational access rules",
-    "version": "18.0.7.0.9",
+    "version": "18.0.7.0.10",
     "category": "Operations/Contracts",
     "author": "beesmart group",
     "license": "LGPL-3",

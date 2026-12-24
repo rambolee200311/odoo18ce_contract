@@ -9,20 +9,10 @@
                     <p class="text-muted mb-0">Files are organized by document type.</p>
                 </div>
                 <div class="o_wd_contract_documents__actions">
-                    <select t-if="state.canUpload" class="form-select o_wd_contract_documents__upload_type"
-                            aria-label="Document type for upload" t-model="state.selectedDocumentType"
-                            t-att-disabled="state.loading">
-                        <option value="">Choose a document type…</option>
-                        <option t-foreach="state.folders" t-as="folder" t-key="folder.key"
-                                t-att-value="folder.key"><t t-esc="folder.name"/></option>
-                    </select>
                     <button t-if="state.canUpload" type="button" class="btn btn-primary"
-                            t-on-click="triggerFilePicker"
-                            t-att-disabled="state.loading or !state.selectedDocumentType">
+                            t-on-click="openUploadDialog" t-att-disabled="state.loading">
                         <i class="fa fa-upload me-1" aria-hidden="true"/> Upload
                     </button>
-                    <input t-ref="fileInput" type="file" class="visually-hidden" multiple="multiple"
-                           t-on-change="onFilesSelected" t-att-disabled="state.loading or !state.selectedDocumentType"/>
                     <button t-if="state.canManage" type="button" class="btn btn-secondary"
                             t-on-click="manageArchive" t-att-disabled="state.loading">
                         <i class="fa fa-folder-open-o me-1" aria-hidden="true"/> Open Archive
@@ -48,6 +38,7 @@
                         <div class="o_wd_contract_documents__cards">
                             <ContractAttachmentList attachments="folder.attachments"
                                                     unlinkAttachment="(attachment) => this.keepAttachment(attachment)"
+                                                    onChangeType="(attachment) => this.openChangeTypeDialog(attachment)"
                                                     imagesHeight="96"/>
                         </div>
                     </section>
@@ -58,5 +49,60 @@
                 </div>
             </t>
         </section>
+    </t>
+
+    <t t-name="wd_contract.ContractDocumentDialog">
+        <Dialog title="props.title" size="'md'">
+            <div class="o_wd_contract_document_dialog">
+                <div class="mb-3">
+                    <label class="form-label" for="wd_contract_document_type">Document Type</label>
+                    <select id="wd_contract_document_type" class="form-select" t-model="state.documentType">
+                        <option t-foreach="props.documentTypes" t-as="documentType" t-key="documentType.key"
+                                t-att-value="documentType.key"><t t-esc="documentType.name"/></option>
+                    </select>
+                </div>
+                <div t-if="props.mode === 'upload'" class="mb-2">
+                    <input t-ref="fileInput" type="file" class="form-control" multiple="multiple"
+                           t-on-change="onFilesSelected"/>
+                    <ul t-if="state.fileNames.length" class="mt-2 mb-0">
+                        <li t-foreach="state.fileNames" t-as="fileName" t-key="fileName_index">
+                            <t t-esc="fileName"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="submit"
+                        t-att-disabled="state.submitting or (props.mode === 'upload' and !state.fileNames.length)">
+                    <t t-if="props.mode === 'upload'">Upload</t>
+                    <t t-else="">Save</t>
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close"
+                        t-att-disabled="state.submitting">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- 使用 extension 保留 ONLYOFFICE 插件对原生 AttachmentList 的既有扩展。 -->
+    <t t-inherit="mail.AttachmentList" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o-mail-AttachmentCard-aside')]" position="inside">
+            <ContractDocumentActionMenu t-if="attachment.documentId and attachment.canChangeDocumentType"
+                                        attachment="attachment" onChangeType="props.onChangeType"/>
+        </xpath>
+    </t>
+
+    <t t-name="wd_contract.ContractDocumentActionMenu">
+        <Dropdown state="dropdownState" position="'bottom-end'">
+            <button type="button" class="btn d-flex align-items-center justify-content-center rounded-0"
+                    aria-label="Document actions" title="Document actions">
+                <i class="fa fa-ellipsis-v" aria-hidden="true"/>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="() => props.onChangeType(props.attachment)">
+                    <i class="fa fa-folder-open-o me-2" aria-hidden="true"/>
+                    <span>Change Document Type</span>
+                </DropdownItem>
+            </t>
+        </Dropdown>
     </t>
 </templates>

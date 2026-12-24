@@ -1528,6 +1528,34 @@ msgid "Upload"
 msgstr "上传"
 
 #. module: wd_contract
+msgid "Upload Contract Documents"
+msgstr "上传合同文件"
+
+#. module: wd_contract
+msgid "Files uploaded successfully."
+msgstr "文件上传成功。"
+
+#. module: wd_contract
+msgid "Change Document Type"
+msgstr "更改文件类型"
+
+#. module: wd_contract
+msgid "Document actions"
+msgstr "文件操作"
+
+#. module: wd_contract
+msgid "Document type updated."
+msgstr "文件类型已更新。"
+
+#. module: wd_contract
+msgid "The document type could not be changed."
+msgstr "无法更改文件类型。"
+
+#. module: wd_contract
+msgid "Save"
+msgstr "保存"
+
+#. module: wd_contract
 msgid "Open Archive"
 msgstr "打开档案"
 
@@ -1562,6 +1590,26 @@ msgstr "文件已上传到所选文件类型。"
 #. module: wd_contract
 msgid "The files could not be uploaded. Check your contract access and try again."
 msgstr "文件上传失败。请检查合同访问权限后重试。"
+
+#. module: wd_contract
+msgid "Use the controlled action to change a document type."
+msgstr "请使用受控操作更改文件类型。"
+
+#. module: wd_contract
+msgid "Only the assigned contract owner or a contract administrator may change document types."
+msgstr "仅指定合同负责人或合同管理员可以更改文件类型。"
+
+#. module: wd_contract
+msgid "Choose an allowed document type."
+msgstr "请选择允许的文件类型。"
+
+#. module: wd_contract
+msgid "A document cannot be moved into the signed original category."
+msgstr "不能将文件移入签署原件分类。"
+
+#. module: wd_contract
+msgid "Document type changed for %s: %s → %s."
+msgstr "文件 %s 的类型已从 %s 更改为 %s。"
 
 #. module: wd_contract
 msgid "Add New Version"
