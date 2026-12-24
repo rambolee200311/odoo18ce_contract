@@ -24,10 +24,7 @@
             <form string="Contract Document">
                 <!-- 文件二进制在创建后只读；修订须创建新版本，服务端模型再次强制检查。 -->
                 <header>
-                    <button name="action_preview_pdf" type="object" string="Preview PDF"
-                            class="btn-primary" invisible="not id"/>
-                    <button name="action_download" type="object" string="Download"
-                            invisible="not id"/>
+                    <!-- 主页面提供上传及档案入口；维护表单保留版本操作，不重复显示下载/预览控件。 -->
                     <button name="action_add_version" type="object" string="Add New Version"
                             invisible="not id" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"/>
                 </header>

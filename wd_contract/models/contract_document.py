@@ -1,5 +1,3 @@
-from urllib.parse import quote
-
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -139,25 +137,6 @@ class WdContractDocument(models.Model):
             raise AccessError(self.env._("This contract document is not available."))
         return attachment
 
-    def action_download(self):
-        attachment = self._get_file_attachment()
-        return {"type": "ir.actions.act_url", "url": f"/web/content/{attachment.id}?download=true", "target": "self"}
-
-    def action_preview_pdf(self):
-        self.ensure_one()
-        attachment = self._get_file_attachment()
-        if (self.file_name or "").rsplit(".", 1)[-1].lower() != "pdf":
-            raise UserError(self.env._("Only PDF files can be previewed online."))
-        # 现有 ONLYOFFICE preview 路由固定为只读；文件内容路由仍以当前用户重新校验合同权限。
-        url = f"/onlyoffice/file/content/{attachment.id}"
-        title = quote(self.file_name or self.name)
-        return {
-            "type": "ir.actions.act_url",
-            "url": f"/onlyoffice/preview?url={quote(url, safe='/')}&title={title}",
-            "target": "new",
-        }
-
-
 class WdContractDocumentContract(models.Model):
     _inherit = "wd.contract"
 
@@ -173,6 +152,54 @@ class WdContractDocumentContract(models.Model):
             "view_mode": "list,form",
             "domain": [("contract_id", "=", self.id)],
             "context": {"default_contract_id": self.id},
+        }
+
+    def get_document_gallery(self):
+        """为合同主页文件夹提供当前用户可读的附件卡片数据。"""
+        self.ensure_one()
+        self.check_access("read")
+        document_model = self.env["wd.contract.document"]
+        selection = dict(document_model.fields_get(["document_type"])["document_type"]["selection"])
+        documents = document_model.search(
+            [("contract_id", "=", self.id)], order="document_type, name, version_number desc, id desc"
+        )
+        folders = {
+            key: {"key": key, "name": label, "count": 0, "attachments": []}
+            for key, label in selection.items()
+        }
+        for document in documents:
+            document.check_access("read")
+            attachment = document._get_file_attachment()
+            extension = (document.file_name.rsplit(".", 1)[-1] if "." in document.file_name else "").lower()
+            folders[document.document_type]["count"] += 1
+            folders[document.document_type]["attachments"].append(
+                {
+                    "id": attachment.id,
+                    "name": document.file_name,
+                    "filename": document.file_name,
+                    "extension": extension,
+                    "mimetype": attachment.mimetype or "application/octet-stream",
+                    "isImage": bool(attachment.mimetype and attachment.mimetype.startswith("image/")),
+                    "isViewable": True,
+                    "isDeletable": False,
+                    "uploading": False,
+                    "type": "binary",
+                    "downloadUrl": f"/web/content/{attachment.id}?download=true",
+                    "urlRoute": f"/web/content/{attachment.id}",
+                    "urlQueryParams": {},
+                    "accessToken": False,
+                }
+            )
+        can_upload = True
+        try:
+            self.check_access("write")
+        except AccessError:
+            can_upload = False
+        return {
+            "folders": list(folders.values()),
+            "can_upload": can_upload,
+            # 只读共享用户仍可浏览归档列表；是否可新增文件单独由写权限控制。
+            "can_manage": True,
         }
 
 

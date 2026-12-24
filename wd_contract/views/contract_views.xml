@@ -54,6 +54,22 @@
                         <div><field name="code" readonly="1" required="0"/></div>
                         <field name="original_contract_number"/>
                     </div>
+                    <div class="o_wd_contract_owner_banner">
+                        <label for="owner_id" class="fw-bold"/>
+                        <field name="owner_id" widget="many2one_avatar_user" readonly="id" class="oe_inline"/>
+                    </div>
+                    <!-- 预警接收人、风险责任人和相关人直接展示；相关人只读且由既有职责并集计算。 -->
+                    <group string="Responsibility">
+                        <group>
+                            <field name="warning_recipient_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="alert_recipient_ids" string="Additional Warning Recipients"
+                                   widget="many2many_tags" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner"/>
+                        </group>
+                        <group>
+                            <field name="risk_responsible_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="related_person_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                    </group>
                     <group>
                         <group string="Parties">
                             <field name="company_id" readonly="id"/>
@@ -61,8 +77,7 @@
                             <field name="partner_id"/>
                             <field name="commercial_partner_id" readonly="1"/>
                         </group>
-                        <group string="Responsibility">
-                            <field name="owner_id" readonly="id"/>
+                        <group string="Classification">
                             <field name="category_id"/>
                             <field name="active"/>
                         </group>
@@ -106,10 +121,12 @@
                             <field name="notes"/>
                         </group>
                     </group>
+                    <group string="Contract Documents">
+                        <field name="document_ids" widget="wd_contract_documents" nolabel="1" readonly="1"/>
+                    </group>
                     <group string="Reminder Settings" groups="wd_contract.group_contract_admin,wd_contract.group_contract_owner">
                         <field name="warning_advance_days" placeholder="Use category value or 30 days"/>
                         <field name="renewal_notice_deadline"/>
-                        <field name="alert_recipient_ids" widget="many2many_tags"/>
                     </group>
                     <notebook>
                         <page string="Warning Items">

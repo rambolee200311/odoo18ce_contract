@@ -11,6 +11,7 @@
                 <field name="risk_category"/>
                 <field name="risk_level"/>
                 <field name="responsible_user_id"/>
+                <field name="additional_responsible_user_ids" widget="many2many_tags"/>
                 <field name="target_date"/>
                 <field name="state"/>
                 <field name="is_overdue"/>
@@ -25,6 +26,7 @@
                 <field name="contract_id"/>
                 <field name="title"/>
                 <field name="responsible_user_id"/>
+                <field name="additional_responsible_user_ids"/>
                 <filter name="open" string="Open" domain="[('state', 'in', ('pending', 'in_progress'))]"/>
                 <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
                 <group expand="0" string="Group By">
@@ -66,8 +68,11 @@
                             <field name="source_document_id" readonly="state in ('resolved', 'closed')"/>
                             <field name="source_reference" readonly="state in ('resolved', 'closed')"/>
                         </group>
+                        <!-- 主责任人沿用单人字段，新增责任人仅增加只读访问关系，不赋予风险或合同写权。 -->
                         <group string="Responsibility and Follow-up">
                             <field name="responsible_user_id" readonly="state in ('resolved', 'closed')"/>
+                            <field name="additional_responsible_user_ids" widget="many2many_tags"
+                                   readonly="state in ('resolved', 'closed')"/>
                             <field name="next_action" readonly="state in ('resolved', 'closed')"/>
                             <field name="target_date" readonly="state in ('resolved', 'closed')"/>
                             <field name="is_open" readonly="1"/>

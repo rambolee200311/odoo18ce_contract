@@ -2,7 +2,7 @@
 {
     "name": "BeeSmart Contract Management",
     "summary": "Manage contract records and foundational access rules",
-    "version": "18.0.7.0.3",
+    "version": "18.0.7.0.5",
     "category": "Operations/Contracts",
     "author": "beesmart group",
     "license": "LGPL-3",
@@ -13,8 +13,11 @@
         "web.assets_backend": [
             "wd_contract/static/src/contract_import_context.js",
             "wd_contract/static/src/js/contract_workbench.js",
+            "wd_contract/static/src/js/contract_documents.js",
             "wd_contract/static/src/xml/contract_workbench.xml",
+            "wd_contract/static/src/xml/contract_documents.xml",
             "wd_contract/static/src/scss/contract_workbench.scss",
+            "wd_contract/static/src/scss/contract_documents.scss",
         ],
         "web.assets_unit_tests": [
             "wd_contract/static/src/tests/contract_workbench.test.js",

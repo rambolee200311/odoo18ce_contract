@@ -7,6 +7,8 @@ _SHARE_CAPABILITY_KEY = "_wd_contract_share_capability"
 _SHARE_WRITE_CAPABILITY = object()
 _SHARE_CREATE_FIELDS = {"contract_id", "user_id", "granted_by", "granted_at"}
 _SHARE_REVOKE_FIELDS = {"revoked_by", "revoked_at"}
+_RELATION_SYNC_KEY = "_wd_contract_relationship_sync"
+_RELATION_SYNC_CAPABILITY = object()
 
 
 class WdContractShare(models.Model):
@@ -23,6 +25,7 @@ class WdContractShare(models.Model):
     granted_at = fields.Datetime(string="Granted At", required=True, readonly=True, default=fields.Datetime.now)
     revoked_by = fields.Many2one("res.users", string="Revoked By", readonly=True, ondelete="restrict")
     revoked_at = fields.Datetime(string="Revoked At", readonly=True)
+    relationship_managed = fields.Boolean(string="Managed by Contract Personnel", readonly=True, default=False, copy=False)
 
     @api.model
     def grant_read(self, contract_id, user_id):
@@ -47,6 +50,16 @@ class WdContractShare(models.Model):
             limit=1,
         )
         if existing:
+            if existing.relationship_managed:
+                # 显式授权把关系授权提升为独立授权，人员关系移除时仍保留访问。
+                existing.with_context(
+                    **{
+                        _SHARE_CAPABILITY_KEY: _SHARE_WRITE_CAPABILITY,
+                        _RELATION_SYNC_KEY: _RELATION_SYNC_CAPABILITY,
+                    }
+                ).write(
+                    {"relationship_managed": False}
+                )
             return existing
         values = {
             "contract_id": contract.id,
@@ -65,30 +78,46 @@ class WdContractShare(models.Model):
         self._check_grant_authority(share.contract_id)
         if share.revoked_at:
             return False
-        # 风险责任字段不授予权限；若该共享是责任人的唯一合同读取来源，先完成人工改派。
-        dependent_risks = self.env["wd.contract.risk"].search_count(
-            [
-                ("contract_id", "=", share.contract_id.id),
-                ("responsible_user_id", "=", share.user_id.id),
-            ]
-        )
-        independent_share = self.search_count(
-            [
-                ("id", "!=", share.id), ("contract_id", "=", share.contract_id.id),
-                ("user_id", "=", share.user_id.id), ("revoked_at", "=", False),
-            ]
-        )
-        is_owner = share.contract_id.owner_id == share.user_id
-        is_admin = bool(
-            share.user_id.groups_id & self.env.ref("wd_contract.group_contract_admin")
-            and share.contract_id.company_id in share.user_id.company_ids
-        )
-        if dependent_risks and not (independent_share or is_owner or is_admin):
+        # 当前仍承担预警或风险职责的人员必须继续只读；先移出关系再由自动同步撤销。
+        if share.user_id in share.contract_id._get_related_users():
             raise ValidationError(
                 self.env._(
-                    "This read grant is required by an assigned performance risk. Reassign the risk to an existing reader before revoking it."
+                    "This user is still related to the contract. Remove the personnel relationship before revoking its read access."
                 )
             )
+        return share.with_context(**{_SHARE_CAPABILITY_KEY: _SHARE_WRITE_CAPABILITY}).write(
+            {"revoked_by": self.env.uid, "revoked_at": fields.Datetime.now()}
+        )
+
+    @api.model
+    def _grant_relationship_read(self, contract, recipient):
+        """为当前合同职责创建去重的只读授权，审计信息始终由服务端生成。"""
+        contract.check_access("read")
+        self._check_grant_authority(contract)
+        self._check_relationship_recipient(contract, recipient)
+        existing = self.search(
+            [("contract_id", "=", contract.id), ("user_id", "=", recipient.id), ("revoked_at", "=", False)],
+            limit=1,
+        )
+        if existing:
+            return existing
+        values = {
+            "contract_id": contract.id,
+            "user_id": recipient.id,
+            "granted_by": self.env.uid,
+            "granted_at": fields.Datetime.now(),
+            "relationship_managed": True,
+        }
+        return self.with_context(**{_SHARE_CAPABILITY_KEY: _SHARE_WRITE_CAPABILITY,
+                                   _RELATION_SYNC_KEY: _RELATION_SYNC_CAPABILITY}).create(values)
+
+    @api.model
+    def _revoke_relationship_read(self, share):
+        """撤销不再由合同人员关系需要的自动授权，保留授权/撤销审计。"""
+        if not share.relationship_managed or share.revoked_at:
+            return False
+        share.check_access("read")
+        self._check_grant_authority(share.contract_id)
         return share.with_context(**{_SHARE_CAPABILITY_KEY: _SHARE_WRITE_CAPABILITY}).write(
             {"revoked_by": self.env.uid, "revoked_at": fields.Datetime.now()}
         )
@@ -108,8 +137,12 @@ class WdContractShare(models.Model):
         self.check_access("create")
         if self.env.context.get(_SHARE_CAPABILITY_KEY) is not _SHARE_WRITE_CAPABILITY:
             raise AccessError(self.env._("Use the controlled grant_read service to create a share."))
-        if any(set(vals) - _SHARE_CREATE_FIELDS for vals in vals_list):
+        relation_sync = self.env.context.get(_RELATION_SYNC_KEY) is _RELATION_SYNC_CAPABILITY
+        allowed_fields = _SHARE_CREATE_FIELDS | ({"relationship_managed"} if relation_sync else set())
+        if any(set(vals) - allowed_fields for vals in vals_list):
             raise AccessError(self.env._("Share audit fields are assigned by the server."))
+        if not relation_sync and any(vals.get("relationship_managed") for vals in vals_list):
+            raise AccessError(self.env._("Relationship-managed access is assigned only by the contract service."))
         return super().create(vals_list)
 
     def write(self, vals):
@@ -117,9 +150,31 @@ class WdContractShare(models.Model):
         self.check_access("write")
         if self.env.context.get(_SHARE_CAPABILITY_KEY) is not _SHARE_WRITE_CAPABILITY:
             raise AccessError(self.env._("Use the controlled revoke_read service to update a share."))
-        if not vals or set(vals) - _SHARE_REVOKE_FIELDS or not vals.get("revoked_by") or not vals.get("revoked_at"):
+        relation_sync = self.env.context.get(_RELATION_SYNC_KEY) is _RELATION_SYNC_CAPABILITY
+        allowed_fields = _SHARE_REVOKE_FIELDS | ({"relationship_managed"} if relation_sync else set())
+        if not vals or set(vals) - allowed_fields:
+            raise AccessError(self.env._("Only server-authored share access fields may be written."))
+        if set(vals) == {"relationship_managed"}:
+            if not relation_sync or vals["relationship_managed"]:
+                raise AccessError(self.env._("Share authorization source is controlled by the contract service."))
+            return super().write(vals)
+        if not vals.get("revoked_by") or not vals.get("revoked_at"):
             raise AccessError(self.env._("Only server-authored revocation fields may be written."))
         return super().write(vals)
+
+    @api.model
+    def _check_relationship_recipient(self, contract, recipient):
+        eligible_roles = self.env.ref("wd_contract.group_contract_admin") | self.env.ref(
+            "wd_contract.group_contract_owner"
+        ) | self.env.ref("wd_contract.group_contract_reader")
+        if (
+            not recipient.active
+            or contract.company_id not in recipient.company_ids
+            or not (recipient.groups_id & eligible_roles)
+        ):
+            raise AccessError(
+                self.env._("Related users must be active, have a contract role, and access the contract company.")
+            )
 
     def unlink(self):
         # 撤销通过保留审计记录完成，物理删除永远不作为授权管理操作。

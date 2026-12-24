@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- 文件按现有档案类型归入文件夹，卡片直接复用 Odoo Chatter 附件列表组件。 -->
+    <t t-name="wd_contract.ContractDocumentGallery">
+        <section class="o_wd_contract_documents" aria-label="Contract Documents">
+            <header class="o_wd_contract_documents__header">
+                <div>
+                    <h2>Contract Documents</h2>
+                    <p class="text-muted mb-0">Files are organized by document type.</p>
+                </div>
+                <div class="o_wd_contract_documents__actions">
+                    <label t-if="state.canUpload" class="btn btn-primary mb-0"
+                           t-att-class="{'disabled': state.loading or !activeFolder}">
+                        <i class="fa fa-upload me-1" aria-hidden="true"/> Upload to Folder
+                        <input type="file" class="visually-hidden" multiple="multiple"
+                               t-on-change="onFilesSelected" t-att-disabled="state.loading or !activeFolder"/>
+                    </label>
+                    <button t-if="state.canManage" type="button" class="btn btn-secondary"
+                            t-on-click="manageArchive" t-att-disabled="state.loading">
+                        <i class="fa fa-folder-open-o me-1" aria-hidden="true"/> Open Archive
+                    </button>
+                </div>
+            </header>
+
+            <div t-if="state.failed" class="alert alert-warning" role="alert">
+                Unable to load contract files with your current access.
+                <button type="button" class="btn btn-link p-0 ms-1" t-on-click="retry">Retry</button>
+            </div>
+            <div t-elif="state.loading" class="o_wd_contract_documents__loading" role="status">
+                Loading contract files…
+            </div>
+            <t t-else="">
+                <div class="o_wd_contract_documents__folders" role="tablist" aria-label="Document folders">
+                    <button t-foreach="state.folders" t-as="folder" t-key="folder.key" type="button"
+                            role="tab" class="o_wd_contract_documents__folder"
+                            t-att-class="{'is-active': state.activeFolder === folder.key}"
+                            t-att-aria-selected="state.activeFolder === folder.key"
+                            t-on-click="() => this.selectFolder(folder.key)">
+                        <i class="fa fa-folder" aria-hidden="true"/>
+                        <span class="o_wd_contract_documents__folder_name"><t t-esc="folder.name"/></span>
+                        <span class="o_wd_contract_documents__folder_count"><t t-esc="fileCount(folder)"/></span>
+                    </button>
+                </div>
+
+                <div t-if="activeFolder" class="o_wd_contract_documents__content" role="tabpanel">
+                    <div class="o_wd_contract_documents__content_heading">
+                        <h3><t t-esc="activeFolder.name"/></h3>
+                        <span class="text-muted"><t t-esc="fileCount(activeFolder)"/></span>
+                    </div>
+                    <div t-if="activeFolder.attachments.length" class="o_wd_contract_documents__cards">
+                        <ContractAttachmentList attachments="activeFolder.attachments"
+                                                unlinkAttachment="(attachment) => this.keepAttachment(attachment)"
+                                                imagesHeight="96"/>
+                    </div>
+                    <div t-else="" class="o_wd_contract_documents__empty">
+                        <i class="fa fa-folder-open-o" aria-hidden="true"/>
+                        <span>No files in this folder.</span>
+                    </div>
+                </div>
+            </t>
+        </section>
+    </t>
+</templates>

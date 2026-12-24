@@ -1512,12 +1512,48 @@ msgid "Contract Documents"
 msgstr "Contractdocumenten"
 
 #. module: wd_contract
-msgid "Preview PDF"
-msgstr "PDF bekijken"
+msgid "Files are organized by document type."
+msgstr "Bestanden zijn geordend op documenttype."
 
 #. module: wd_contract
-msgid "Download"
-msgstr "Downloaden"
+msgid "Upload to Folder"
+msgstr "Uploaden naar map"
+
+#. module: wd_contract
+msgid "Open Archive"
+msgstr "Archief openen"
+
+#. module: wd_contract
+msgid "1 file"
+msgstr "1 bestand"
+
+#. module: wd_contract
+msgid "files"
+msgstr "bestanden"
+
+#. module: wd_contract
+msgid "Loading contract files…"
+msgstr "Contractbestanden laden…"
+
+#. module: wd_contract
+msgid "Unable to load contract files with your current access."
+msgstr "Contractbestanden kunnen niet worden geladen met uw huidige toegangsrechten."
+
+#. module: wd_contract
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+#. module: wd_contract
+msgid "No files in this folder."
+msgstr "Geen bestanden in deze map."
+
+#. module: wd_contract
+msgid "Files uploaded to the selected folder."
+msgstr "Bestanden geüpload naar de geselecteerde map."
+
+#. module: wd_contract
+msgid "The files could not be uploaded. Check your contract access and try again."
+msgstr "De bestanden konden niet worden geüpload. Controleer uw contracttoegang en probeer het opnieuw."
 
 #. module: wd_contract
 msgid "Add New Version"
@@ -2800,3 +2836,39 @@ msgstr "Deze werkplekkaart is niet beschikbaar."
 #. module: wd_contract
 msgid "Contract Workbench List"
 msgstr "Contractenlijst werkplek"
+
+#. module: wd_contract
+msgid "Primary Risk Responsible"
+msgstr "Primaire risicoverantwoordelijke"
+
+#. module: wd_contract
+msgid "Additional Risk Responsible Persons"
+msgstr "Aanvullende risicoverantwoordelijken"
+
+#. module: wd_contract
+msgid "Warning Recipients"
+msgstr "Waarschuwingsontvangers"
+
+#. module: wd_contract
+msgid "Risk Responsible Persons"
+msgstr "Risicoverantwoordelijken"
+
+#. module: wd_contract
+msgid "Contract Related People"
+msgstr "Contractgerelateerde personen"
+
+#. module: wd_contract
+msgid "Additional Warning Recipients"
+msgstr "Aanvullende waarschuwingsontvangers"
+
+#. module: wd_contract
+msgid "Managed by Contract Personnel"
+msgstr "Beheerd via contractpersoneel"
+
+#. module: wd_contract
+msgid "Related users must be active, have a contract role, and access the contract company."
+msgstr "Gerelateerde gebruikers moeten actief zijn, een contractrol hebben en toegang hebben tot het contractbedrijf."
+
+#. module: wd_contract
+msgid "This user is still related to the contract. Remove the personnel relationship before revoking its read access."
+msgstr "Deze gebruiker is nog aan het contract gekoppeld. Verwijder eerst de personeelsrelatie voordat de leestoegang wordt ingetrokken."

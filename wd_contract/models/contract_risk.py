@@ -54,7 +54,13 @@ class WdContractRisk(models.Model):
         help="Internal work priority only; it is not a legal conclusion.",
     )
     responsible_user_id = fields.Many2one(
-        "res.users", string="Risk Responsible", required=True, tracking=True, ondelete="restrict"
+        "res.users", string="Primary Risk Responsible", required=True, tracking=True, ondelete="restrict",
+        default=lambda self: self._default_responsible_user_id(),
+    )
+    # 风险可以有多名协作责任人；保留原主责任人字段，避免迁移和丢失既有历史值。
+    additional_responsible_user_ids = fields.Many2many(
+        "res.users", "wd_contract_risk_responsible_rel", "risk_id", "user_id",
+        string="Additional Risk Responsible Persons",
     )
     next_action = fields.Text(string="Next Action", tracking=True)
     target_date = fields.Date(string="Target Date", tracking=True, index=True)
@@ -80,6 +86,12 @@ class WdContractRisk(models.Model):
     closed_at = fields.Datetime(string="Closed At", readonly=True, copy=False)
     is_open = fields.Boolean(string="Open Risk", compute="_compute_overdue")
     is_overdue = fields.Boolean(string="Handling Overdue", compute="_compute_overdue", search="_search_is_overdue")
+
+    @api.model
+    def _default_responsible_user_id(self):
+        contract_id = self.env.context.get("default_contract_id")
+        contract = self.env["wd.contract"].browse(contract_id).exists() if contract_id else self.env["wd.contract"]
+        return contract.owner_id.id if contract else self.env.uid
 
     @api.depends("state", "target_date", "company_id")
     def _compute_overdue(self):
@@ -125,16 +137,9 @@ class WdContractRisk(models.Model):
             raise AccessError(self.env._("You cannot manage risks outside your allowed companies."))
 
     @api.model
-    def _check_responsible_can_read(self, contract, user):
-        """确认指定人已能读父合同；绝不创建共享或授予任何组权限。"""
-        if not user or not user.active or contract.company_id not in user.company_ids:
-            raise ValidationError(self.env._("The risk responsible user must be active and allowed in the contract company."))
-        try:
-            contract.with_user(user).with_context(allowed_company_ids=user.company_ids.ids).check_access("read")
-        except AccessError as error:
-            raise ValidationError(
-                self.env._("The risk responsible user must already have read access to the contract.")
-            ) from error
+    def _check_responsible_eligible(self, contract, user):
+        """风险责任配置只接受本公司的合同业务用户；只读访问由合同共享同步器处理。"""
+        self.env["wd.contract.share"]._check_relationship_recipient(contract, user)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -152,14 +157,21 @@ class WdContractRisk(models.Model):
             self._check_actor_can_manage(contract)
             responsible = self.env["res.users"].browse(vals.get("responsible_user_id") or contract.owner_id.id).exists()
             vals["responsible_user_id"] = responsible.id
-            self._check_responsible_can_read(contract, responsible)
+            self._check_responsible_eligible(contract, responsible)
+            # 多对多命令在 ORM 写入后解析，再统一校验和同步。
             source_document = self.env["wd.contract.document"].browse(vals.get("source_document_id")).exists()
             if source_document:
                 source_document.check_access("read")
                 if source_document.contract_id != contract:
                     raise ValidationError(self.env._("A source file must belong to the same contract as the risk."))
             prepared.append(vals)
-        return super().create(prepared)
+        risks = super().create(prepared)
+        for risk in risks:
+            responsible_users = risk.responsible_user_id | risk.additional_responsible_user_ids
+            for responsible in responsible_users:
+                self._check_responsible_eligible(risk.contract_id, responsible)
+        risks.mapped("contract_id")._sync_related_person_access()
+        return risks
 
     def write(self, vals):
         self.check_access("write")
@@ -173,7 +185,7 @@ class WdContractRisk(models.Model):
             contract = self.env["wd.contract"].browse(vals.get("contract_id", record.contract_id.id)).exists()
             responsible_id = vals.get("responsible_user_id", record.responsible_user_id.id)
             responsible = self.env["res.users"].browse(responsible_id).exists()
-            self._check_responsible_can_read(contract, responsible)
+            self._check_responsible_eligible(contract, responsible)
             if "source_document_id" in vals and vals["source_document_id"]:
                 source_document = self.env["wd.contract.document"].browse(vals["source_document_id"]).exists()
                 source_document.check_access("read")
@@ -181,7 +193,13 @@ class WdContractRisk(models.Model):
                     raise ValidationError(self.env._("A source file must belong to the same contract as the risk."))
             if record.state in ("resolved", "closed") and not transition_capability:
                 raise UserError(self.env._("A resolved or closed risk cannot be reopened or edited."))
-        return super().write(vals)
+        result = super().write(vals)
+        for record in self:
+            responsible_users = record.responsible_user_id | record.additional_responsible_user_ids
+            for responsible in responsible_users:
+                self._check_responsible_eligible(record.contract_id, responsible)
+        self.mapped("contract_id")._sync_related_person_access()
+        return result
 
     def unlink(self):
         self.check_access("unlink")
@@ -231,7 +249,14 @@ class WdContractRisk(models.Model):
     @api.model
     def _check_owner_transfer_preserves_risk_read(self, contract, outgoing_owner):
         """负责人转移不能靠责任人字段隐式保留旧负责人的合同访问权。"""
-        risks = self.search([("contract_id", "=", contract.id), ("responsible_user_id", "=", outgoing_owner.id)])
+        risks = self.search(
+            [
+                ("contract_id", "=", contract.id),
+                "|",
+                ("responsible_user_id", "=", outgoing_owner.id),
+                ("additional_responsible_user_ids", "in", outgoing_owner.ids),
+            ]
+        )
         if not risks:
             return
         active_share = self.env["wd.contract.share"].search_count(

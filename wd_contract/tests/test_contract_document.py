@@ -108,18 +108,30 @@ class TestContractDocument(TransactionCase):
         self.assertEqual(newer.previous_document_id, original)
         self.assertNotEqual(newer._get_file_attachment().id, original._get_file_attachment().id)
         self.assertEqual(original._get_file_attachment().raw, b"%PDF-1.7\nfixture bytes")
+        gallery = self._contract_model(self.env, self.owner).browse(self.contract.id).get_document_gallery()
+        original_folder = next(item for item in gallery["folders"] if item["key"] == "signed_original")
+        amendment_folder = next(item for item in gallery["folders"] if item["key"] == "amendment")
+        self.assertEqual(original_folder["count"], 1)
+        self.assertEqual(amendment_folder["count"], 1)
+        self.assertEqual(original_folder["attachments"][0]["id"], original._get_file_attachment().id)
+        self.assertEqual(amendment_folder["attachments"][0]["id"], newer._get_file_attachment().id)
 
         other = self._contract_model(self.env, self.owner).create({"name": "Other contract"})
         with self.assertRaises(ValidationError):
             self._create_document(contract_id=other.id, previous_document_id=original.id)
 
-    def test_shared_reader_can_read_download_and_preview_but_cannot_create(self):
+    def test_shared_reader_can_read_gallery_attachment_but_cannot_create(self):
         document = self._create_document(document_type="draft", is_signed_original=False)
         share = self.env["wd.contract.share"].with_user(self.owner).grant_read(self.contract.id, self.reader.id)
         reader_document = self.env["wd.contract.document"].with_user(self.reader).browse(document.id)
         reader_document.check_access("read")
-        self.assertIn("/web/content/", reader_document.action_download()["url"])
-        self.assertIn("/onlyoffice/preview", reader_document.action_preview_pdf()["url"])
+        attachment = reader_document._get_file_attachment()
+        attachment.check_access("read")
+        gallery = self._contract_model(self.env, self.reader).browse(self.contract.id).get_document_gallery()
+        cards = [card for folder in gallery["folders"] for card in folder["attachments"]]
+        self.assertIn(attachment.id, {card["id"] for card in cards})
+        self.assertFalse(gallery["can_upload"])
+        self.assertTrue(gallery["can_manage"])
         with self.assertRaises(AccessError):
             self.env["wd.contract.document"].with_user(self.reader).create(
                 {

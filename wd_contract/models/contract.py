@@ -73,6 +73,16 @@ class WdContract(models.Model):
         "res.users", "wd_contract_alert_recipient_rel", "contract_id", "user_id",
         string="Additional Alert Recipients",
     )
+    # 三类只读人员展示均由已有负责人、预警接收人和风险记录汇总，不持久化重复关系。
+    warning_recipient_ids = fields.Many2many(
+        "res.users", compute="_compute_personnel_relations", string="Warning Recipients", readonly=True
+    )
+    risk_responsible_ids = fields.Many2many(
+        "res.users", compute="_compute_personnel_relations", string="Risk Responsible Persons", readonly=True
+    )
+    related_person_ids = fields.Many2many(
+        "res.users", compute="_compute_personnel_relations", string="Contract Related People", readonly=True
+    )
     settlement_terms = fields.Text(string="Settlement and Payment Terms", tracking=True)
     summary = fields.Text(string="Contract Summary", tracking=True)
     notes = fields.Text(string="Internal Notes", tracking=True)
@@ -145,21 +155,85 @@ class WdContract(models.Model):
             if record.warning_advance_days is not False and record.warning_advance_days < 0:
                 raise ValidationError(self.env._("The expiry reminder lead days cannot be negative."))
 
+    @api.depends(
+        "owner_id", "alert_recipient_ids", "risk_ids.responsible_user_id", "risk_ids.additional_responsible_user_ids"
+    )
+    def _compute_personnel_relations(self):
+        # 人员展示从预警接收配置和风险责任字段汇总，不再维护重复的相关人关系表。
+        for record in self:
+            warning_people = record.owner_id | record.alert_recipient_ids
+            risk_people = self.env["res.users"]
+            for risk in record.risk_ids:
+                risk_people |= risk.responsible_user_id | risk.additional_responsible_user_ids
+            record.warning_recipient_ids = warning_people
+            record.risk_responsible_ids = risk_people
+            record.related_person_ids = warning_people | risk_people
+
+    def _get_related_users(self):
+        """返回合同负责人、有效预警接收人及全部风险责任人的去重并集。"""
+        self.ensure_one()
+        users = self.owner_id | self.alert_recipient_ids
+        risks = self.env["wd.contract.risk"].search([("contract_id", "=", self.id)])
+        users |= risks.mapped("responsible_user_id") | risks.mapped("additional_responsible_user_ids")
+        return users
+
+    def _sync_related_person_access(self, prospective_owner_id=False):
+        """同步合同相关人的只读授权；不改变业务角色组或合同写权限。"""
+        for contract in self:
+            contract.check_access("read")
+            # 仅当前负责人或公司合同管理员可维护合同共享授权。
+            self.env["wd.contract.share"]._check_grant_authority(contract)
+            owner = (
+                self.env["res.users"].browse(prospective_owner_id).exists()
+                if prospective_owner_id
+                else contract.owner_id
+            )
+            desired = contract.alert_recipient_ids
+            risks = self.env["wd.contract.risk"].search([("contract_id", "=", contract.id)])
+            desired |= risks.mapped("responsible_user_id") | risks.mapped("additional_responsible_user_ids")
+            desired |= owner
+            desired -= owner
+
+            share_model = self.env["wd.contract.share"]
+            relation_shares = share_model.search(
+                [
+                    ("contract_id", "=", contract.id),
+                    ("revoked_at", "=", False),
+                    ("relationship_managed", "=", True),
+                ]
+            )
+            for share in relation_shares:
+                if share.user_id not in desired:
+                    share_model._revoke_relationship_read(share)
+            for recipient in desired:
+                active = share_model.search(
+                    [
+                        ("contract_id", "=", contract.id),
+                        ("user_id", "=", recipient.id),
+                        ("revoked_at", "=", False),
+                    ],
+                    limit=1,
+                )
+                if not active:
+                    share_model._grant_relationship_read(contract, recipient)
+        return True
+
     @api.constrains("alert_recipient_ids", "company_id")
     def _check_alert_recipient_access(self):
-        # 仅允许配置已经拥有合同读取权的内部用户；接收配置绝不创建共享授权。
+        # 接收人必须是获准公司内的合同业务用户；读取权由受控共享同步器提供。
+        eligible_roles = self.env.ref("wd_contract.group_contract_admin") | self.env.ref(
+            "wd_contract.group_contract_owner"
+        ) | self.env.ref("wd_contract.group_contract_reader")
         for record in self:
             for recipient in record.alert_recipient_ids:
-                if not recipient.active or record.company_id not in recipient.company_ids:
-                    raise ValidationError(self.env._("Each alert recipient must be active and allowed in the contract company."))
-                try:
-                    record.with_user(recipient).with_context(
-                        allowed_company_ids=recipient.company_ids.ids
-                    ).check_access("read")
-                except AccessError as error:
+                if (
+                    not recipient.active
+                    or record.company_id not in recipient.company_ids
+                    or not (recipient.groups_id & eligible_roles)
+                ):
                     raise ValidationError(
-                        self.env._("Each alert recipient must already have read access to the contract.")
-                    ) from error
+                        self.env._("Each alert recipient must be active, have a contract role, and access the contract company.")
+                    )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -236,7 +310,10 @@ class WdContract(models.Model):
                     if not status or status.semantic_key not in allowed_keys:
                         raise AccessError(self.env._("Set non-initial business statuses through the controlled lifecycle action."))
             prepared.append(vals)
-        return super().create(prepared)
+        contracts = super().create(prepared)
+        if any(record.alert_recipient_ids for record in contracts):
+            contracts._sync_related_person_access()
+        return contracts
 
     @api.model
     def _normalize_import_identity_text(self, value):
@@ -460,7 +537,9 @@ class WdContract(models.Model):
             return True
         # 与预警 Cron 共享合同级 ORM 串行点，避免交接与提醒派发同时改写待办。
         self._acquire_lifecycle_lock()
-        # 风险责任人不是访问授权；若负责人离任会失去合同读取权，先要求独立授权或人工改派。
+        # 在负责人仍有授权能力时预先同步新旧负责人及其他职责人员的只读访问。
+        self._sync_related_person_access(prospective_owner_id=target.id)
+        # 该校验继续覆盖历史主责任字段；上面的受控关系共享使仍承担责任的旧负责人不会失去读取权。
         self.env["wd.contract.risk"]._check_owner_transfer_preserves_risk_read(self, old_owner)
         # 在旧负责人仍有合同写权时转交同一 warning Activity；不新建重复待办。
         self.env["wd.contract.warning"]._transfer_open_activities(self, target)
@@ -553,6 +632,9 @@ class WdContract(models.Model):
             result = super(MailActivityMixin, self).write({"active": False})
         else:
             result = super().write(vals)
+        if "alert_recipient_ids" in vals and not owner_transfer_capability:
+            # 预警接收人是合同相关人；其查看授权与配置在同一事务中增删并留审计。
+            self._sync_related_person_access()
         if watched_warning_fields & set(vals) and not owner_transfer_capability:
             # 日期、权限接收人及生命周期事实变化后，基于同一事项行同步未完成提醒与待办。
             self.env["wd.contract.warning"]._sync_warning_dates(self)

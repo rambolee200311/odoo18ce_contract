@@ -105,21 +105,24 @@ class TestContractWarningAndRisk(TransactionCase):
         )
         self.assertEqual(len(warning), 1)
         self.assertEqual(self._todo_count(warning), 1)
-        share = self.env["wd.contract.share"].with_user(self.admin).grant_read(contract.id, self.reader.id)
         contract.write({"alert_recipient_ids": [(6, 0, [self.reader.id])]})
+        share = self.env["wd.contract.share"].search(
+            [("contract_id", "=", contract.id), ("user_id", "=", self.reader.id), ("revoked_at", "=", False)],
+            limit=1,
+        )
+        self.assertTrue(share.relationship_managed)
         warning_model = self._warning_model(self.env, self.owner)
         warning._process_notifications(today=contract.main_end_date - timedelta(days=2))
         warning.invalidate_recordset()
         self.assertTrue(warning.advance_notified_at)
         self.assertFalse(warning.due_notified_at)
         self.assertEqual(self._todo_count(warning), 1)
-        self.env["wd.contract.share"].with_user(self.admin).revoke_read(share.id)
         warning._process_notifications(today=contract.main_end_date)
         warning.invalidate_recordset()
         self.assertTrue(warning.due_notified_at)
         self.assertEqual(self._todo_count(warning), 1)
         notifications = self._inbox_notifications(warning)
-        self.assertEqual(len(notifications), 3)
+        self.assertEqual(len(notifications), 4)
         self.assertEqual(set(notifications.mapped("notification_type")), {"inbox"})
         self.assertEqual(
             set(notifications.mapped("res_partner_id").ids),
@@ -129,6 +132,13 @@ class TestContractWarningAndRisk(TransactionCase):
             warning_model.search_count([("contract_id", "=", contract.id), ("source_key", "=", warning.source_key)]),
             1,
         )
+        contract.write({"alert_recipient_ids": [(5, 0, 0)]})
+        share.invalidate_recordset()
+        self.assertTrue(share.revoked_at)
+        with self.assertRaises(AccessError):
+            contract.with_user(self.reader).with_context(
+                allowed_company_ids=self.reader.company_ids.ids
+            ).check_access("read")
 
     def test_nonrenewal_deadline_is_independent_from_expiry_lead_and_manual_item_survives_sync(self):
         today = fields.Date.context_today(self.env["wd.contract"])
@@ -282,7 +292,7 @@ class TestContractWarningAndRisk(TransactionCase):
         self.assertEqual(len(self._inbox_notifications(warning)), 1)
         self.assertEqual(self._todo_count(warning), 1)
 
-    def test_risk_assignment_requires_existing_read_access_and_does_not_grant_write(self):
+    def test_risk_assignment_grants_read_only_and_reassignment_revokes_managed_access(self):
         contract = self._create_registered_contract()
         risk_model = self.env["wd.contract.risk"].with_user(self.owner).with_context(
             allowed_company_ids=self.owner.company_ids.ids
@@ -294,19 +304,100 @@ class TestContractWarningAndRisk(TransactionCase):
             "risk_category": "service_sla",
             "responsible_user_id": self.reader.id,
         }
-        with self.assertRaises(ValidationError):
-            risk_model.create(values)
-        self.env["wd.contract.share"].with_user(self.admin).grant_read(contract.id, self.reader.id)
         risk = risk_model.create(values)
+        contract.with_user(self.reader).with_context(
+            allowed_company_ids=self.reader.company_ids.ids
+        ).check_access("read")
         with self.assertRaises(AccessError):
             risk.with_user(self.reader).write({"next_action": "Unauthorized change"})
+        share = self.env["wd.contract.share"].search(
+            [("contract_id", "=", contract.id), ("user_id", "=", self.reader.id), ("revoked_at", "=", False)],
+            limit=1,
+        )
+        self.assertTrue(share.relationship_managed)
         with self.assertRaises(ValidationError):
-            self.env["wd.contract.share"].with_user(self.admin).revoke_read(
-                self.env["wd.contract.share"].search(
-                    [("contract_id", "=", contract.id), ("user_id", "=", self.reader.id)], limit=1
-                ).id
-            )
-        self.assertEqual(risk.responsible_user_id, self.reader)
+            self.env["wd.contract.share"].with_user(self.admin).revoke_read(share.id)
+        risk.write({"responsible_user_id": self.owner.id})
+        share.invalidate_recordset()
+        self.assertTrue(share.revoked_at)
+        with self.assertRaises(AccessError):
+            contract.with_user(self.reader).with_context(
+                allowed_company_ids=self.reader.company_ids.ids
+            ).check_access("read")
+        self.assertEqual(risk.responsible_user_id, self.owner)
+
+    def test_warning_and_risk_people_union_keeps_read_access_until_last_relation_is_removed(self):
+        contract = self._create_registered_contract()
+        contract.write({"alert_recipient_ids": [(6, 0, [self.reader.id])]})
+        risk = self.env["wd.contract.risk"].with_user(self.owner).create(
+            {
+                "contract_id": contract.id,
+                "title": "Shared service risk",
+                "description": "The owner assigned a second reader to help track this verified issue.",
+                "risk_category": "service_sla",
+                "responsible_user_id": self.owner.id,
+                "additional_responsible_user_ids": [(4, self.reader.id)],
+            }
+        )
+        contract.invalidate_recordset(["warning_recipient_ids", "risk_responsible_ids", "related_person_ids"])
+        self.assertEqual(set(contract.warning_recipient_ids.ids), {self.owner.id, self.reader.id})
+        self.assertEqual(set(contract.risk_responsible_ids.ids), {self.owner.id, self.reader.id})
+        self.assertEqual(set(contract.related_person_ids.ids), {self.owner.id, self.reader.id})
+        self.assertEqual(
+            self.env["wd.contract.share"].search_count(
+                [("contract_id", "=", contract.id), ("user_id", "=", self.reader.id), ("revoked_at", "=", False)]
+            ),
+            1,
+        )
+
+        contract.write({"alert_recipient_ids": [(5, 0, 0)]})
+        share = self.env["wd.contract.share"].search(
+            [("contract_id", "=", contract.id), ("user_id", "=", self.reader.id), ("revoked_at", "=", False)],
+            limit=1,
+        )
+        self.assertTrue(share)
+        risk.write({"additional_responsible_user_ids": [(5, 0, 0)]})
+        share.invalidate_recordset()
+        self.assertTrue(share.revoked_at)
+
+    def test_independent_manual_share_survives_removal_from_personnel_relationships(self):
+        contract = self._create_registered_contract()
+        contract.write({"alert_recipient_ids": [(6, 0, [self.reader.id])]})
+        share_model = self.env["wd.contract.share"].with_user(self.admin)
+        share = share_model.grant_read(contract.id, self.reader.id)
+        self.assertFalse(share.relationship_managed)
+        contract.write({"alert_recipient_ids": [(5, 0, 0)]})
+        share.invalidate_recordset()
+        self.assertFalse(share.revoked_at)
+        contract.with_user(self.reader).with_context(
+            allowed_company_ids=self.reader.company_ids.ids
+        ).check_access("read")
+
+    def test_owner_transfer_preserves_read_only_for_outgoing_owner_with_risk_role(self):
+        contract = self._create_registered_contract()
+        self.env["wd.contract.risk"].with_user(self.owner).create(
+            {
+                "contract_id": contract.id,
+                "title": "Owner transfer relation",
+                "description": "The outgoing owner remains assigned to a historical risk.",
+                "risk_category": "other",
+                "responsible_user_id": self.owner.id,
+            }
+        )
+        contract.with_user(self.owner).change_owner(self.new_owner.id)
+        self.assertEqual(contract.owner_id, self.new_owner)
+        share = self.env["wd.contract.share"].search(
+            [("contract_id", "=", contract.id), ("user_id", "=", self.owner.id), ("revoked_at", "=", False)],
+            limit=1,
+        )
+        self.assertTrue(share.relationship_managed)
+        contract.with_user(self.owner).with_context(
+            allowed_company_ids=self.owner.company_ids.ids
+        ).check_access("read")
+        with self.assertRaises(AccessError):
+            contract.with_user(self.owner).with_context(
+                allowed_company_ids=self.owner.company_ids.ids
+            ).write({"notes": "Related people remain read-only."})
 
     def test_risk_history_stays_open_through_termination_void_and_archive(self):
         today = fields.Date.context_today(self.env["wd.contract"])
