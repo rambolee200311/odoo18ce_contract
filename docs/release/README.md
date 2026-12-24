@@ -7,6 +7,8 @@
 1. [第一期正式发布报告 v1.0](BeeSmart_3PL_Contract_Management_Phase1_Release_Report_v1.0.md) — 交付范围、实施/验收结果、限制、UAT 环境与版本信息。
 2. [部署指南 v1.0](BeeSmart_3PL_Contract_Management_Deployment_Guide_v1.0.md) — Odoo 18 CE 依赖、安装/升级、备份回滚、配置和运维检查。
 3. [中文用户手册 v1.0](BeeSmart_3PL_Contract_Management_User_Manual_v1.0.md) — 按合同业务流程编写，含最终 HVR 浏览器截图。
+4. [合同导入模板 v1.0](BeeSmart_Contract_Import_Template_v1.0.xlsx) — Contracts 空白导入页及合成示例、字段定义和引用数据规则。
+5. [中文历史合同导入指南 v1.0](BeeSmart_Contract_Import_Guide_v1.0.md) — 原生 Import 预检、正式导入、失败行重试、重复防护及登记流程。
 
 ## 发布基线
 
@@ -14,8 +16,10 @@
 - [Business Decisions v1.7](../design/BeeSmart_3PL_Contract_Management_Business_Decisions_v1.7.md)
 - [TDD v1.9](../technical/BeeSmart_3PL_Contract_Management_TDD_v1.9.md)
 - 源码模块版本：`wd_contract` 18.0.7.0.12
-- 最终技术验收代码：Git `main` commit `0db0320`
-- Release tag：`wd_contract-18.0.7.0.12`
+- 最终技术验收代码：Git commit `0db0320`
+- Release snapshot：`wd_contract-18.0.7.0.12` 指向 commit `d311e64`，其模块代码与验收源码一致
+- 本轮仅修改交付文档；不移动 Release tag 或改变模块版本
+- 本次只补充交付文档及导入模板；不改变代码发布版本或移动代码 Release Tag。
 
 ## 验收证据与用户验收
 

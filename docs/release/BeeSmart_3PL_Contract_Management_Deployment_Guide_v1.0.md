@@ -19,11 +19,12 @@
 export ODOO_BIN="/your/odoo/source/odoo-bin"
 export ODOO_CONF="/your/odoo/config/odoo.conf"
 export ADDONS_PATH="/your/odoo/addons,/your/approved/third-party/addons,/your/release/addons"
+export MODULE_PATH="/your/release/addons/wd_contract"
 export DB_NAME="your_contract_database"
 export BACKUP_FILE="/your/secure/backup/location/${DB_NAME}-before-wd-contract.zip"
 ```
 
-`ADDONS_PATH` 必须同时包含 Odoo 核心 addons、组织批准的 `onlyoffice_odoo` 插件及 `wd_contract` 所在 addons 根目录。配置文件中的 PostgreSQL 密码、主密码、Provider Key 和 OnlyOffice JWT 密钥使用权限受控的 Secret 管理，不写入源码、命令历史或交付文档。
+`ADDONS_PATH` 必须同时包含 Odoo 核心 addons、组织批准的 `onlyoffice_odoo` 插件及 `wd_contract` 所在 addons 根目录。`MODULE_PATH` 指向 release 中的模块源码目录。配置文件中的 PostgreSQL 密码、主密码、Provider Key 和 OnlyOffice JWT 密钥使用权限受控的 Secret 管理，不写入源码、命令历史或交付文档。
 
 部署前确认：
 
@@ -80,7 +81,7 @@ sudo systemctl --no-pager --full status "$ODOO_SERVICE"
   -u wd_contract --stop-after-init --log-level=info
 ```
 
-成功后重启服务并执行第 10 节的部署后检查。升级失败时保存日志，按第 3 节从同一时点 DB/filestore 和源码版本恢复。
+成功后重启服务并执行第 9 节的部署后检查。升级失败时保存日志，按第 3 节从同一时点 DB/filestore 和源码版本恢复。
 
 ## 6. 自动初始化与管理员手工配置
 
@@ -95,18 +96,31 @@ sudo systemctl --no-pager --full status "$ODOO_SERVICE"
 
 1. **公司和基础数据：** 启用本组织需要的币种、公司、联系人、合同分类。默认币种为 EUR；多币种可在 Odoo 启用，创建合同前确认合同公司和所选币种正确。不要将 `My Company` 或测试主数据自动作为正式业务主体。
 2. **用户与角色：** 在用户设置中按职责最小授权合同管理员、合同负责人或授权查阅角色，并设置允许公司。系统管理员身份不会自动授予合同业务访问权。普通合同用户应使用业务账号，不使用共享管理员账号。
-3. **人员关系：** 指定每份合同的单一负责人；负责人默认是预警接收人和风险责任人。可增加其他接收人与风险责任人。系统计算去重后的合同相关人并自动同步只读访问；用户仍须符合公司范围和合同业务角色条件。移除最后一个关系后系统撤销该关系来源的读取权，其他独立共享不受影响。
+3. **人员关系：** 指定每份合同的单一负责人；负责人默认包含在预警接收人和风险责任人中。合同 Form 可直接维护额外预警接收人；风险责任人由各条风险记录上的主/额外责任人汇总，不能在合同层面单独添加。添加预警接收人或风险记录责任人时，系统自动同步公司范围内的合同及附件只读授权；用户仍须为有效业务用户且获准访问合同公司。人员从两类来源均移除时撤销关系来源读取权，其他独立共享不受影响。关闭/解决的风险记录不可普通编辑，因此只由此类历史风险责任关系引入的读取权不能从合同 Form 单独移除；该限制应结合组织的责任历史处理流程管理，不能直接修改共享技术记录。
 4. **状态和分类：** 核对业务需要的分类、状态显示名称和预警提前天数。可按受控治理维护，但不能将签署、有效、履约三个状态维度混成一项，也不能将状态语义映射到错误维度。工作台固定九卡片不支持用户自定义。
-5. **Cron：** 配置已创建的 `Contract Lifecycle Service` 用户，仅赋予需要处理的公司范围及模块所需 Lifecycle Service 组；将两个计划任务的执行用户设为该普通服务用户，检查公司访问范围/审计身份后分别启用。不得设置为 Administrator/超级用户，不要用 `sudo` 绕过 ACL。默认周期为每日。先在非生产库观察至少一次真实调度、到期处理和内部提醒，再按业务日历管理生产启用。
+5. **Cron：** 模块初装时建立普通 `Contract Lifecycle Service` 用户（登录名 `wd_contract_lifecycle_service`），初始仅可访问主公司，并属于 `base.group_user` 与 `wd_contract.group_contract_lifecycle_service`。两个 Cron 初始停用，安装钩子会把其执行用户设为该账号。管理员须按实际负责公司在 Odoo 用户表单中增补最小公司范围，确认两个 Scheduled Actions 的 User 都是该服务账号，然后分别启用。不得设置为 Administrator/超级用户，不要用 `sudo` 绕过 ACL。默认周期为每日。先在隔离非生产库观察真实调度和审计，再按业务日历管理生产启用。
+
+| Scheduled Action 名称 | XML ID | 模型 / 执行方法 | 周期 | 执行账号 |
+|---|---|---|---|---|
+| `Contracts: Mark verified expired agreements` | `wd_contract.ir_cron_contract_expiry` | `wd.contract` / `_cron_mark_expired_contracts()` | 每 1 天 | `wd_contract_lifecycle_service`（Lifecycle Service 普通用户） |
+| `Contracts: Process internal warning items` | `wd_contract.ir_cron_contract_warnings` | `wd.contract.warning` / `_cron_process_warnings()` | 每 1 天 | `wd_contract_lifecycle_service`（Lifecycle Service 普通用户） |
 6. **站内提醒：** 首期是 Odoo 内部提醒/Activity，不需启用外部邮件、短信或 webhook。若组织配置 Odoo 邮件，只按组织邮件策略处理，不把它当作本期必需通道。
-7. **Agent Skill（使用 AI 时）：** 先安装并验证组织现有 BeeSmart Agent、Provider Runtime 和 Business Skill 模块。模块预置六类标准 Skill code（`contract.ai.customer_logistics`、`contract.ai.supplier_services`、`contract.ai.rental`、`contract.ai.procurement`、`contract.ai.insurance`、`contract.ai.confidentiality_other`）；管理员应确认同名 Skill 已在 Agent 中发布且权限/Provider 可用。自定义类别需单独映射。验证当前用户对合同/附件的读取权限、Agent 授权、费用限制及工具执行边界。不得在本模块复制 Provider Key，也不得让 Agent 直接写正式合同。AI 结果需用户审核、修订及确认；合同字段最终由模块 ORM 复核。
+7. **Agent Business Skill（使用 AI 时）：** 先安装并验证组织现有 BeeSmart Agent 的知识/Skill 模型、Provider Runtime 和权限；这些不是 `wd_contract` manifest 的硬依赖。模块目录带有幂等初始化脚本：它只补建缺少的六类合同 Skill，并初始化仍为空的预置分类映射；已发布的 Skill、已有分类映射和用户编辑内容不会被覆盖。脚本要求 `wd.agent.knowledge.document`、`wd.agent.knowledge.version` 模型已安装，且执行账号具备 `base.group_system` 与现有 `action_publish` 所需能力。确认前先备份并审核要初始化的数据库，然后在该目标数据库执行：
+
+```sh
+"$ODOO_BIN" shell -c "$ODOO_CONF" -d "$DB_NAME" \
+  --addons-path="$ADDONS_PATH" --no-http --shell-interface=python \
+  < "$MODULE_PATH/scripts/initialize_cc06_skills.py"
+```
+
+检查命令输出中的 `CC06_SKILL_CONFIG_CREATED`、`CC06_SKILL_CONFIG_ALREADY_EXISTS`、`CC06_SKILL_CONFIG_PUBLISHED` 与 `CC06_CATEGORY_SKILL_MAPPINGS_INITIALIZED`。未输出创建项可能表示 Skill 已存在，不能据此重复创建。脚本按现有 Agent 权限发布公开 Business Skill，不配置 Provider、不复制密钥，也不发起 Provider 调用。六个 Skill code 为 `contract.ai.customer_logistics`、`contract.ai.supplier_services`、`contract.ai.rental`、`contract.ai.procurement`、`contract.ai.insurance`、`contract.ai.confidentiality_other`；NDA 和 Other 分类共享最后一个 Skill。之后由 Agent 管理员检查版本、发布和用户授权；业务用户只能通过合同模块审核并确认结果，Agent 不写入合同档案。分类需有用户自定义映射时，仅在合同分类配置中填入已存在且有权使用的 Skill code。
 8. **OnlyOffice：** `onlyoffice_odoo` 插件需已安装。将组织的 Document Server URL、JWT 配置和允许访问的 Odoo 附件地址设置在已有插件/系统设置中；密钥由 Secret 管理保存，不写业务代码。验证合同附件权限、原生 OnlyOffice Widget、下载；生产在线预览依组织的 TLS/代理/回调方案单独验证。禁止将测试 ngrok 地址硬编码到模块。
 9. **语言：** 确保 Odoo 中 English、Simplified Chinese (`zh_CN`) 和 Dutch (`nl_NL`) 已安装/启用；用户在个人设置选择界面语言。英文为原始基准，模块翻译位于 `wd_contract/i18n/`。
 
 ## 7. 数据访问和权限边界
 
 - 遵循 Odoo ACL、Record Rules、当前用户公司范围和合同业务角色；附件列表、下载、预览、AI 和导入批次也须执行相同边界。
-- 负责人可维护合同；公司合同管理员按授权范围管理；共享/相关人依各自来源只读。风险责任人的职责不会授予合同写权限或风险记录写权限。
+- 负责人可维护合同；公司合同管理员按授权范围管理；共享/相关人依各自来源只读。合同 Form 的额外预警接收人和风险记录的责任人都会触发自动读取授权；风险责任人身份不会授予合同写权限或风险记录写权限。当前实现按风险记录维护风险责任人，不提供合同级独立风险责任人输入字段。
 - 正式档案、文档版本、生命周期和确认历史不得通过数据库工具直接修改或删除。运维检查通过 Odoo UI 或 `odoo-bin shell` 使用 ORM；禁止 `psql`、Python 直接数据库连接及 `env.cr.execute()`。
 - 分类变更须从合同主页受控动作完成并留下 Chatter 审计。不能使用直接 `write`、RPC、管理员或共享用户绕过已签署原件保护。
 - 生产部署不导入 HVR 测试合同、HVR 账号、测试附件或测试数据库快照。
@@ -149,3 +163,7 @@ sudo systemctl --no-pager --full status "$ODOO_SERVICE"
 ## 11. 与交付证据的关系
 
 本指南描述产品安装和维护，不代替 CC 验收报告。最终业务决策、部署版本和 UAT 环境见[发布报告](BeeSmart_3PL_Contract_Management_Phase1_Release_Report_v1.0.md)；使用说明见[用户手册](BeeSmart_3PL_Contract_Management_User_Manual_v1.0.md)。
+
+## 12. Odoo 18 CLI 命令核对
+
+本指南的安装/升级参数使用 Odoo 18 `-i`、`-u`、`-d`、`--addons-path` 和 `--stop-after-init`；数据库备份/恢复使用 `odoo-bin db dump` 与 `odoo-bin db load`。在当前 Odoo 18 运行环境核对的语法为 `db dump <database> [dump_path]` 和 `db load [database] <dump_file>`；dump 输出 ZIP 且包含 filestore。恢复目标库应为空且名称专用，除非明确要覆盖，否则不加 `db load -f`。数据库和 filestore 作为一个备份配对管理。参见[官方 Odoo 18 CLI 文档](https://www.odoo.com/documentation/18.0/developer/reference/cli.html)。

@@ -15,7 +15,9 @@
 | 预警接收人 / 风险责任人 | 收到相关内部事项，并只读查看被授权合同与附件；责任身份本身不赋予合同编辑或风险写权。 |
 | 合同相关人 / 授权查阅人员 | 依有效共享和人员关系只读查看、预览和下载。不能编辑合同、确认续约、终止、上传文件或变更附件分类。 |
 
-合同负责人是单人。预警接收人与风险责任人可以多人，默认包含负责人；同一用户因两种关系获得的只读访问取并集。移除其中一种关系但另一种仍在时仍可读；两种都移除后撤销由这些关系产生的只读授权。公司访问范围始终生效，独立共享另行计算。
+合同负责人是单人。预警接收人与风险责任人可以多人，默认包含负责人；同一用户因两种关系获得的只读访问取并集。预警接收人可在合同 Form 直接维护；风险责任人从合同下每条风险记录的主/额外责任人汇总显示。新增人员时，系统自动授予该合同及附件只读访问，但仍要求用户有效、具备合同业务角色且允许访问该公司。两种人员关系都移除后，系统会撤销由关系产生的共享读取权；独立共享另行计算。
+
+风险责任人不能在合同层面单独添加或移除，必须在对应风险记录中维护。已解决或关闭的风险记录不可普通编辑，因此仅由此类历史风险关系产生的读取权可能继续存在；合同主页没有独立的历史风险责任关系撤销入口。管理员不得直接改共享技术记录绕过风险历史约束。该边界与用户对“移除后自动撤权”的预期如有冲突，应在 UAT 明确后按实际缺陷或业务规则变更处理。
 
 独立只读共享须由合同负责人或合同管理员按组织的授权流程办理，系统会记录授权和撤销审计；普通共享用户不能自行转授权。合同相关人因预警/风险职责获得的读取权由系统自动维护。若当前部署未提供独立共享的用户操作入口，请联系合同管理员处理，不要直接编辑技术记录。
 
@@ -47,7 +49,7 @@
 
 1. **填写主体与责任：** Contract Name、我方 Company、Counterparty Name/Contact、Contract Owner。先确认当前公司切换器和允许公司。
 2. **填写分类与货币：** 选择 Category。币种默认 EUR；合同使用其他币种时选择真实币种，金额按该币种录入。历史导入币种未知时保留空值待核实，不能用 EUR 替代来源事实。
-3. **补人员：** 负责人默认进入 Warning Recipients 与 Risk Responsible。负责人/管理员可添加有效业务用户作为 Additional Warning Recipients。Risk Responsible Persons 来源于风险记录责任人。Contract Related People 由两类关系并集自动计算，只读显示。
+3. **补人员：** 负责人默认进入 Warning Recipients 与 Risk Responsible。合同负责人/管理员可在合同 Form 的 Additional Warning Recipients 中添加有效业务用户。风险责任人不是合同级输入项；打开某条 Performance Risk，在其未关闭时维护 Primary Risk Responsible / Additional Risk Responsible Persons。系统从全部风险记录汇总 Risk Responsible Persons。Contract Related People 是预警接收人和风险责任人的去重并集，只读显示。
 4. **记录业务状态和日期：** 签署、有效、履约三个状态分别处理。记录签订/生效/原始期限及当前主终止日期；不确定日期留空并说明待核实，不推算。
 5. **保存：** 草稿信息可后续补齐。正式登记时系统检查必填项：合同名称、分类、我方公司、对方名称、负责人、币种和明确签署状态。正式档案登记后仍可修改，但必须保持完整必填条件。
 
@@ -95,6 +97,8 @@
 
 正式登记后的记录可按权限编辑；必填项不得清空。合同编号、变更历史、附件版本和来源记录保留。正式档案一般不物理删除；错误记录应通过 **Void** 填写作废原因，正常完成的记录使用 **Archive**。归档隐藏于默认工作台/列表查询，**Restore** 可恢复查询可见性；归档不会关闭未完成履约风险或抹去业务历史。
 
+![合同生命周期状态与可用登记操作](../technical/evidence/cc09/hvr04-lifecycle-status-redacted-20261223.png)
+
 ## 6. 期限、续约与生命周期
 
 ### 自动到期
@@ -110,6 +114,8 @@
 
 续约候选周期根据当前结束日次日和日历周期生成。月末或闰年无对应日时按目标月末截尾。合同约定的不续约通知截止日与系统提前预警天数是两个独立项目；前者按合同内容维护，后者用于安排内部任务。
 
+![续约候选及合同约定通知期限](../technical/evidence/cc09/hvr03-renewal-candidate-20261223.jpg)
+
 ### 终止、作废和补充协议
 
 打开合同后点击 **Record Lifecycle Action**，在向导中选择操作并填写事实与依据：
@@ -118,6 +124,8 @@
 - **Void a Contract Record**：仅用于档案错误或不再成立，必须说明原因；不等同于正常履行终止。
 - **Record a Supplement**：记录补充协议日期、说明和相关附件。系统保留原期限和变更历史，并重新计算未完成预警；已完成事项历史不被改写。
 - 未确认续约不阻止自动到期，候选记录留在 Renewal History 中，供负责人后续处理。
+
+![提前终止操作后的状态与审计记录](../technical/evidence/cc09/hvr04-termination-audit-redacted-20261223.png)
 
 ## 7. 预警事项处理
 
@@ -131,17 +139,21 @@
 
 系统第一期仅提供 Odoo 内部提醒和 Activity，不代表已经向合同对方发送法律通知或外部邮件。
 
+![预警从待处理到已处理的记录](../technical/evidence/cc09/hvr03-warning-handled-detail-20261223.png)
+
 ## 8. 人工履约风险
 
 履约风险由业务人员发现和记录，AI 不自动认定风险。
 
 1. 从合同 Form 的 **Performance Risks** 创建，或进入菜单 **Performance Risks**。
 2. 填写风险标题、分类、事实/条款依据、发现日期、等级、处理措施、目标日期和责任人。
-3. 负责人默认是风险责任人；可选择其他具备该合同读取权限的责任人。风险责任人关系只允许查看合同及附件，不自动授予合同写权或风险写权。
+3. 每条风险记录的负责人默认是合同负责人。合同负责人/管理员可在该风险仍为 Pending 或 In Progress 时指定其他有效且具备合同业务角色、允许访问本公司的用户；保存时系统自动授予其该合同及附件只读权。该授权不赋予合同编辑权或风险写权。风险责任人由风险记录汇总，不可在合同 Form 单独维护。
 4. 按实际进度更新 Pending / In Progress 等处理状态；关闭时记录处理结果/说明。
 5. 风险处理逾期与合同到期、warning 逾期分别管理。合同到期、终止、作废、归档不会自动关闭风险。
 
 工作台 **Performance Risks** 卡片统计存在未解决风险的合同并去重；风险事项也可显示在近期事项中。
+
+![风险事实、等级、责任人及处理状态](../technical/evidence/cc09/HVR02_Test_Risk_Resolved_UI_20261224.png)
 
 ## 9. AI 辅助提取
 
@@ -155,9 +167,15 @@
 
 AI 不能更新合同生命周期/签署/履约状态，不能替用户建立正式风险，也不能自动作法律或业务判断。请始终以原始合同和业务审核为准。调用失败时核对 Agent 权限、Skill 发布状态、Provider 配额及附件访问；未确认的数据不会写入正式档案。
 
+![合同主页 Agent 入口和 AI Extraction History 页签；截图未展示候选审核表单](../technical/evidence/cc09/HVR09_Owner_Full_Sample_20261224.png)
+
+CC-06 的真实 Provider 调用、候选修改和确认写入见 [CC-06 ATR v1.1](../technical/BeeSmart_3PL_Contract_Management_CC-06_ATR_v1.1.md) 与 [IHR v1.1](../technical/BeeSmart_3PL_Contract_Management_CC-06_IHR_v1.1.md)。本次可用证据目录中没有保留 AI 候选审核表单的真实浏览器截图；现有 HVR-09 截图只显示合同的 AI Extraction History 页签，不能代表候选审核界面。本手册不以该图冒充审核截图，也不为补截图重新调用 Provider。
+
 ## 10. 历史合同导入
 
 历史导入建议由公司合同管理员或授权负责人执行。批次及源文件只对发起人和目标公司管理员可见，关联合同仍执行独立权限。
+
+请先下载[导入模板 v1.0](BeeSmart_Contract_Import_Template_v1.0.xlsx)，并按[中文导入指南 v1.0](BeeSmart_Contract_Import_Guide_v1.0.md)准备字段和运行原生预检。模板里的 `Contracts` 是空白导入页；其他页仅供字段参考和合成示例。
 
 1. 进入 **Import Batches** 建立批次，选定目标公司并上传整理好的 Excel。
 2. 点 **Open Odoo Import** 使用原生导入器映射字段、预览数据并检查行错误。
@@ -166,6 +184,8 @@ AI 不能更新合同生命周期/签署/履约状态，不能替用户建立正
 5. 导入币种无法匹配时保留原值及异常说明，合同币种留空，不使用新建合同 EUR 默认填补。
 6. 疑似重复只提醒用户复核，不自动合并、覆盖或删除主体/档案。
 
+![CC-09 原生导入批次完成结果](../technical/evidence/cc09/HVR10_Native_Import_Batch_Completed_20261224.png)
+
 ## 11. 管理员配置
 
 - **用户与公司：** 在 Odoo 用户管理中分配最少业务角色和公司。系统管理员不隐式拥有合同访问权。
@@ -173,6 +193,7 @@ AI 不能更新合同生命周期/签署/履约状态，不能替用户建立正
 - **状态：** Contracts → Configuration → Contract Statuses。状态维度不可混淆；被业务记录引用的语义不能重定义或物理删除。
 - **Scheduled Actions：** 确认两个合同 Cron 使用普通 `Contract Lifecycle Service` 用户且其公司范围恰好覆盖负责处理的公司，再启用；不使用 Administrator/超级用户。
 - **Agent/Provider：** 使用现有 BeeSmart Agent 管理 Provider 和 Business Skill。模块预置六类合同 Skill code；发布/启用 Agent 对应 Skill 并确认分类映射可用。自定义分类再由管理员补充映射。Provider 密钥不可写入普通备注或共享文档。
+- **合同 Business Skill：** 在 Agent 知识模型、现有权限和 Provider Runtime 已安装并确认后，系统管理员可按[部署指南 §6](BeeSmart_3PL_Contract_Management_Deployment_Guide_v1.0.md#6-自动初始化与管理员手工配置)的 Odoo Shell 命令运行 `scripts/initialize_cc06_skills.py`。该脚本只补缺失的合同 Skill 与空分类映射，不覆盖已发布内容或用户配置；不调用 Provider。
 - **OnlyOffice：** 通过现有 `onlyoffice_odoo` 管理入口配置 Document Server URL/JWT 和附件访问；JWT 密钥仅由授权运维人员配置。合同主页卡片上的 OnlyOffice 图标来自插件，网络/服务不可用时图标出现不代表预览服务器已连通。
 - **语言：** 为用户启用所需 Odoo 语言，用户个人偏好可切换 English、简体中文或 Nederlands。
 - **备份：** 使用 Odoo 18 官方备份流程同时保护数据库与 filestore。部署、备份、升级和故障恢复步骤见[部署指南](BeeSmart_3PL_Contract_Management_Deployment_Guide_v1.0.md)。
