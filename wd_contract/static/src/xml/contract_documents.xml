@@ -85,9 +85,12 @@
 
     <!-- 使用 extension 保留 ONLYOFFICE 插件对原生 AttachmentList 的既有扩展。 -->
     <t t-inherit="mail.AttachmentList" t-inherit-mode="extension" owl="1">
-        <xpath expr="//div[hasclass('o-mail-AttachmentCard-aside')]" position="inside">
-            <ContractDocumentActionMenu t-if="attachment.documentId and attachment.canChangeDocumentType"
-                                        attachment="attachment" onChangeType="props.onChangeType"/>
+        <!-- ONLYOFFICE 也使用相同 aside 类；排除其 title，避免把菜单插进预览按钮的覆盖层。 -->
+        <xpath expr="//div[hasclass('o-mail-AttachmentCard-aside') and not(@title='Open in ONLYOFFICE')]" position="inside">
+            <div t-if="attachment.documentId and attachment.canChangeDocumentType"
+                 class="o_wd_contract_document_action_menu">
+                <ContractDocumentActionMenu attachment="attachment" onChangeType="props.onChangeType"/>
+            </div>
         </xpath>
     </t>
 

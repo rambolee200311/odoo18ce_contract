@@ -93,6 +93,42 @@
                 white-space: normal;
             }
         }
+
+        // 负责人分类菜单和 Odoo 下载入口并排固定显示；ONLYOFFICE 图标仍由原插件单独提供。
+        .o-mail-AttachmentCard-aside:not([title="Open in ONLYOFFICE"]):has(.o_wd_contract_document_action_menu) {
+            display: flex !important;
+            flex-direction: row;
+            width: 4.5rem;
+            min-width: 4.5rem;
+            overflow: visible !important;
+            z-index: 2;
+        }
+
+        .o_wd_contract_document_action_menu {
+            display: flex;
+            flex: 0 0 2.25rem;
+            align-items: stretch;
+            width: 2.25rem;
+
+            .dropdown,
+            .o-dropdown {
+                display: flex;
+                width: 100%;
+                height: 100%;
+            }
+
+            button {
+                width: 100%;
+                min-width: 2.25rem;
+                min-height: 2.25rem;
+                padding: 0.25rem;
+            }
+        }
+
+        .o-mail-AttachmentCard-aside:not([title="Open in ONLYOFFICE"]):has(.o_wd_contract_document_action_menu) > button[title="Download"] {
+            flex: 0 0 2.25rem;
+            width: 2.25rem;
+        }
     }
 
     &__empty,

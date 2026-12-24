@@ -279,7 +279,7 @@ Codex 模拟 HVR 的记录**不是**业务 UAT 的验收签署。Codex 不替用
 
 ## 10. 2026-12-24 合同文件主页整改补充
 
-用户确认的文件主页/分类操作规则及实现边界见[CC-09 合同文件档案界面与分类操作补充设计 v0.1](BeeSmart_Contract_CC09_Document_Gallery_UI_Amendment_v0.1.md)。该补充优先于本工作包早期关于可点击文件夹的历史交互描述，纳入当前 CC-09 验收：合同主页按非空分类直接显示原生附件卡片；Upload 对话框默认 `Other` 并支持多文件；负责人通过卡片操作菜单更改普通附件分类；只读相关人仅能查看/预览/下载；签署原件保护、版本链和权限继续由既有模型/ORM 强制；分类变更记入合同 Chatter，不新增业务模型。ONLYOFFICE 仅核对现有 Widget 图标，不执行预览或网络配置变更。
+用户确认的文件主页/分类操作规则及实现边界见[CC-09 合同文件档案界面与分类操作补充设计 v0.2](BeeSmart_Contract_CC09_Document_Gallery_UI_Amendment_v0.2.md)（保留[v0.1](BeeSmart_Contract_CC09_Document_Gallery_UI_Amendment_v0.1.md)历史版本）。该补充优先于本工作包早期关于可点击文件夹的历史交互描述，纳入当前 CC-09 验收：合同主页按非空分类直接显示原生附件卡片；Upload 对话框默认 `Other` 并支持多文件；负责人通过卡片操作菜单更改普通附件分类；只读相关人仅能查看/预览/下载；签署原件保护、版本链和权限继续由既有模型/ORM 强制；分类变更记入合同 Chatter，不新增业务模型。ONLYOFFICE 仅核对现有 Widget 图标，不执行预览或网络配置变更。
 
 ## 9. CC-09 技术关闭与业务 UAT 状态
 
@@ -308,3 +308,4 @@ Codex 模拟 HVR 的记录**不是**业务 UAT 的验收签署。Codex 不替用
 - 卡片复用 Odoo `mail.AttachmentList` 与 ONLYOFFICE 插件现有扩展，显示文件类型、文件名、OnlyOffice 图标和原生下载图标。主页可直接上传、浏览；档案维护页面用于文件分类、版本和档案字段维护。
 - 不新增持久模型，不实现独立预览/下载组件，不保留自研 Preview/重复 Download 按钮。实际 OnlyOffice 预览、Nginx、域名、ngrok、Document Server 和 JWT 配置均不在本次验收范围；CC-04 已通过的预览证据继续有效。
 - HVR 必须通过真实浏览器展示至少一份含多个分类及多个附件的合同 Form 并保存截图；另核验原生下载、文件版本、签署原件只读和附件 ACL。OnlyOffice 图标正确显示即满足本次组件界面集成验收。
+- 负责人卡片上的可见 `⋮` 菜单放在原生下载按钮旁边；点击 `Change Document Type` 后保存并立即重新分组。不得把菜单注入 OnlyOffice 的整块图标覆盖区域。该修正只澄清菜单可见性，不改变模型、权限及业务范围。
