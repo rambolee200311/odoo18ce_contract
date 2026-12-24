@@ -162,7 +162,8 @@ class WdContract(models.Model):
         # 人员展示从预警接收配置和风险责任字段汇总，不再维护重复的相关人关系表。
         for record in self:
             warning_people = record.owner_id | record.alert_recipient_ids
-            risk_people = self.env["res.users"]
+            # 风险责任集合默认包含合同负责人；其他成员由该合同的风险记录责任字段聚合。
+            risk_people = record.owner_id
             for risk in record.risk_ids:
                 risk_people |= risk.responsible_user_id | risk.additional_responsible_user_ids
             record.warning_recipient_ids = warning_people

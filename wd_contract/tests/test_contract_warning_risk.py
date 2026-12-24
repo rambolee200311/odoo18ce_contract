@@ -326,6 +326,14 @@ class TestContractWarningAndRisk(TransactionCase):
             ).check_access("read")
         self.assertEqual(risk.responsible_user_id, self.owner)
 
+    def test_contract_owner_is_default_risk_responsible_without_risk_records(self):
+        contract = self._create_registered_contract()
+
+        # 合同负责人默认属于风险责任人集合，即使尚未登记任何风险，也应在主页显示。
+        self.assertFalse(contract.risk_ids)
+        self.assertEqual(contract.risk_responsible_ids, self.owner)
+        self.assertEqual(contract.related_person_ids, self.owner)
+
     def test_warning_and_risk_people_union_keeps_read_access_until_last_relation_is_removed(self):
         contract = self._create_registered_contract()
         contract.write({"alert_recipient_ids": [(6, 0, [self.reader.id])]})

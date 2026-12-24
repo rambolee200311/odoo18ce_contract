@@ -83,7 +83,7 @@
 - `signature_date`, `effective_date`, `original_start_date`, `original_end_date`, `current_start_date`, `main_end_date`, `actual_termination_date`。除名称/公司等登记必填项外日期可为空。
 - `renewal_method`, `renewal_interval`, `renewal_unit`, `notice_clause_text`, `renewal_notice_deadline`（仅保存负责人核实的合同约定不续约通知截止日期），`warning_advance_days`（仅正数作为系统主终止日期预警的合同覆盖值；Odoo Integer 空值/0 沿用分类值，分类空值再用系统30日）。合同通知截止日不得用系统预警提前天数反推。
 - `alert_recipient_ids`：只保存负责人以外的额外预警接收人；用户须有效、具有合同业务角色并可访问合同所属公司。读取权限由受控关系授权同步提供。
-- `warning_recipient_ids`、`risk_responsible_ids`、`related_person_ids`：非存储计算字段；预警接收人并入合同负责人，风险人员由该合同风险记录聚合，相关人是二者去重并集。
+- `warning_recipient_ids`、`risk_responsible_ids`、`related_person_ids`：非存储计算字段；预警接收人与风险责任人均默认包含合同负责人，风险责任人再并入该合同风险记录中的其他责任人，相关人是二者去重并集。
 - `active`/归档和完整性标记独立于签署、有效、履约状态。
 
 合同编号由一条不分公司的 `ir.sequence` 产生，日期前缀按 Odoo 业务日期形成 `CT` + `YYYYMM`，序号五位补零；序号超出五位时自然扩位，不重复。编号首次保存时分配且不重算。模型声明式唯一约束覆盖 `code` 全库，发生冲突需安全重试并记录。并发、月边界和多 Worker 场景通过实现测试验证；允许序号有空号，不承诺无间隙。
@@ -124,7 +124,7 @@
 
 - `wd.contract.owner_id` 是唯一具有合同编辑、续约确认和终止业务权限的负责人字段；其权限由现有负责人角色与公司记录规则实现。
 - `alert_recipient_ids` 保存可配置的额外预警接收人；有效预警接收人由 `owner_id ∪ alert_recipient_ids` 计算。风险模型保留既有 `responsible_user_id` 主责任字段，并增加 `additional_responsible_user_ids` 多选字段，避免重命名或迁移既有主责任记录。新风险默认主责任人为合同负责人。
-- `warning_recipient_ids`、`risk_responsible_ids` 和 `related_person_ids` 均为非存储、只读计算字段；合同相关人为有效预警接收人和风险责任人的并集。不得新增人员关系持久模型或允许用户单独编辑 related people。
+- `warning_recipient_ids`、`risk_responsible_ids` 和 `related_person_ids` 均为非存储、只读计算字段；前两者都默认包含合同负责人，风险责任人再并入该合同风险记录中的其他责任人；合同相关人为两者的去重并集。不得新增人员关系持久模型或允许用户单独编辑 related people。
 - 新增/移除接收人或风险责任人后，合同服务在同一 ORM 事务中按合同及公司校验、计算职责并集并同步共享审计行。符合条件者只取得读取合同及附件的权限；既有业务组写权限不因人员关系改变。
 - 同一用户同时属于预警接收人与风险责任人时只维护一条有效关系授权。移除一个职责但另一个仍在时保留授权；两类关系均不存在时，只撤销 `relationship_managed=True` 的有效授权。独立显式共享不受影响。
 - 用户须为有效内部业务用户，属于合同公司的 `company_ids` 并具有合同管理员、合同负责人或授权查阅角色。共享来源不能扩大公司访问范围。关系产生的权限不可由普通 CRUD/RPC 直接构造、改写或伪造。
