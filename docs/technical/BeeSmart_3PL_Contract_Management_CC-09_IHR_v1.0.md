@@ -3,12 +3,12 @@
 | 项目 | 内容 |
 |---|---|
 | CC | CC-09 最终集成及 HVR/UAT |
-| 状态 | `IN PROGRESS`：远程 EE HVR 部分完成；独立 Odoo 18 CE 安装、升级及71项回归通过，浏览器 smoke 待完成 |
+| 状态 | `IN PROGRESS`：远程 EE HVR 部分完成；独立 Odoo 18 CE 门禁已 PASS（升级至 `a505a76`、78项回归及普通用户浏览器 smoke） |
 | 工作包 | [CC-09 v1.0](BeeSmart_3PL_Contract_Management_CC-09_v1.0.md) |
 | ATR | [CC-09 ATR v1.0](BeeSmart_3PL_Contract_Management_CC-09_ATR_v1.0.md) |
 | 本地目标库 | `odoo18ce_contract` |
 | 远程目标 | SSH `ubuntu@3.79.7.8`；隔离数据库 `odoo18ce_cc09_hvr_20261223` |
-| 代码版本 | EE HVR 当前为 `1a62ca7`（上一 HVR 版本 `a38f265`）；独立 CE 使用 Git `main` commit `f2c2cbb` |
+| 代码版本 | EE HVR 当前为 `a505a76`（上一 HVR 版本 `1a62ca7`；更早版本 `a38f265`）；独立 CE 使用 Git `main` commit `f2c2cbb` |
 
 ## 1. 实施过程
 
@@ -58,7 +58,7 @@
 - 首次 CE suite 加载暴露现有 ONLYOFFICE addon 声明的 Python 依赖 `pyjwt` 在 Community venv 缺失；仅在隔离 CE venv 安装与同机现有集成 venv 一致的 `PyJWT 2.15.1`。没有改动 Odoo 源码、EE venv 或其它运行环境。
 - 独立 CE 全量命令在 `-u wd_contract --test-enable --test-tags /wd_contract --stop-after-init --workers=0 --max-cron-threads=0` 下完成：71 post-tests，0 failed，0 error，日志 `/tmp/cc09-ce-test6.log`。期间没有真实触发 CE Cron。
 - 为消除负向 OnlyOffice 回调单测对外部 JWT secret 的耦合，本地隔离 fixture 提供本测试专属 secret 并 patch 同一校验端。该测试修改提交并推送为 `f2c2cbb`；本地 Docker 和独立 CE 各 71 项均通过。没有修改第三方插件源码或生产密钥。
-- CE 普通用户浏览器 smoke、最终提交时重跑回归及 CE 环境专项 HVR 尚未完成，故 CE 证据为部分通过而非最终关闭。
+- CE 普通用户浏览器 smoke 已完成并通过：负责人165从工作台进入合同列表及合同318表单；无权用户166直接打开同一记录链接后未获合同详情访问。当前 CE 库仍部署在 `f2c2cbb`；`a505a76` 升级和结束前最终回归尚未完成，故 CE 证据为部分通过而非最终关闭。
 
 ### 1.2.5 真实调度隔离、重复执行及外发队列检查
 
@@ -104,6 +104,45 @@
 - 截图：[卡片上的可见三点菜单](evidence/cc09/CC09_HVR_Contract_Document_Actions_Visible.jpg)；[已打开的 Change Document Type 菜单](evidence/cc09/CC09_HVR_Contract_Document_Change_Type_Menu.jpg)。OnlyOffice 仅核对图标，不打开实际预览。
 - 通过 Browser Plugin 的只读 DOM 检查确认普通下载 aside 实际宽72px、overflow可见，OnlyOffice aside 独立保持50px；页面脚本未用于交互或写入。
 
+### 1.2.10 HVR-10 原生历史导入失败行修正及重试
+
+- 2026-12-24 本地 `odoo18ce_contract` 回归发现 Odoo 18 `base_import` 期望的导入行错误响应结构未同时提供 `priority`、零基 `record` 及 `rows.from/to`。修复 `wd.contract.import.batch._process_native_rows` 错误适配并补充单测断言，提交 `a505a76` 推送至 GitHub `main`。
+- 本地 Docker Odoo 测试实例对 `odoo18ce_contract` 执行合同模块回归，78 post-tests，0 failed、0 error；日志 `/tmp/cc09_native_import_test.log`。随后将该已推送版本部署到独立远程 HVR release `/home/ubuntu/cc09/releases/a505a76`，只升级项目模块并重启 HVR 端口18069的隔离 Odoo 进程。部署后 `/web/login` HTTP 200；未修改远程数据库配置、固定测试主数据、OnlyOffice/Nginx 或其它服务。
+- 通过内置浏览器以合同负责人访问原生导入 UI，对批次41进行导入。第一轮空签署状态行按预期失败，另外两行成功；修正源 Excel 的同一稳定行后在原批次重试，失败行第二次尝试成功，原成功行跳过且没有重复创建/覆盖。未知币种 `ZZZ` 被保留为复核提示，目标合同币种为空，没有创建新币种。最终批次 `done`，成功3、失败0、跳过2；相关合同保持草稿登记。
+- 对合同352通过标准 Odoo List View 归档，再启用“Include archived”检索后执行 Unarchive；普通列表恢复显示该合同。未删除合同、附件、批次或导入审计。截图：[导入批次完成](evidence/cc09/HVR10_Native_Import_Batch_Completed_20261224.png)、[归档](evidence/cc09/HVR10_Contract_Archived_20261224.png)、[恢复](evidence/cc09/HVR10_Contract_Restored_20261224.png)。AI06 最低可用性检查仍未执行。
+
+### 1.2.11 HVR-05 共享读取授权、撤销及附件访问
+
+- 目标数据库已再次确认为 `odoo18ce_cc09_hvr_20261223`。用户授权仅为隔离 HVR 数据库临时读者设置登录凭证并用于测试；通过 `odoo-bin shell` 对临时用户171执行 Odoo ORM `res.users.write({'password': ...})`。凭证值未写入日志或报告；通过内置浏览器登录成功。合同负责人用户9与任何非测试用户密码均未修改。
+- 在 HVR-05 合同324的普通合同 Form 中，负责人将用户171添加至 `Additional Warning Recipients` 并保存。用户171仅属于 World Depot 公司和 `Authorized Contract Reader` 组。浏览器以该读者打开合同，显示5张附件卡片、OnlyOffice Widget 图标和原生下载按钮；无 Upload、Edit、Change Document Type。点击下载按钮时浏览器未产生可确认的下载完成事件，故仅将下载控件可见/启用记录为部分证据，不声称文件已下载。
+- 负责人随后在同一表单移除用户171并保存。内置浏览器显示 Warning Recipients/Contract Related People 已不再包含读者。只读 Odoo Shell ORM 核对 `alert_recipient_ids`/`related_person_ids` 均不含用户171，关系共享记录ID42、41、36均保留且有撤销时间。没有影响合同负责人或其他独立授权。
+- 用户171重新真实登录并打开原合同 URL 后收到 Odoo 拒绝读取提示，合同正文和附件卡片不再可见。只读 ORM 以 `with_user(reader)` 检查合同记录返回 `AccessError`；`wd.contract.document` 读取与其 `file_data` 二进制字段读取也被拒绝。未打印或导出文件内容。截图：[负责人保存撤权](evidence/cc09/HVR05_Relationship_Access_Revoked_UI_20261224.png)、[同公司读者拒绝访问](evidence/cc09/HVR05_Shared_Reader_Access_Denied_20261224.png)。
+- 为避免让用户手工处理 CC09 临时账号，本轮按已授权范围通过 Odoo ORM 核对并更新 HVR 临时用户170（公司管理员）、172（同公司无权）、173（跨公司无权）的测试登录凭证；身份校验确认三个账号名称均以 `CC09 HVR Temp` 开头且登录名属于 `cc09.hvr.*`。凭证值未输出或记录。真实浏览器登录验证：用户170公司管理员可读取合同324及档案，并显示 Upload；用户172属于 World Depot 但没有合同业务组，用户173仅属于 BeeSmart Logistics 且没有合同业务组，两者直接访问 World Depot 合同324均显示 Access Error。截图：[公司管理员](evidence/cc09/HVR05_Company_Admin_Contract_Read_20261224.png)、[同公司无权限](evidence/cc09/HVR05_SameCompany_NoAccess_20261224.png)、[跨公司无权限](evidence/cc09/HVR05_CrossCompany_NoAccess_20261224.png)。
+- ORM 权限矩阵（只检查，不写业务记录）：负责人9及公司管理员170对合同324和文件档案87均 `ALLOW`；撤权后的共享读者171、同公司未授权172、跨公司未授权173均对 `wd.contract` 与 `wd.contract.document` 返回 `AccessError`。矩阵无 `sudo()` 业务访问或权限组变更。
+- HVR-05 下载补查：五档案中三个 CC09 占位 PDF 的 ORM `file_data` 均为0字节；非空支持文件为13,979,379字节。对非空文件的浏览器 Download 先后等待30秒及70秒，均未获得下载完成事件；第二次等待后页面仍停留合同 Form，未再点击第三次。附件下载结论保留 `INCOMPLETE`，测试数据原样保留。
+- 当前 HVR-05 的读权限链路通过，档案日期仍未核实；同公司/跨公司权限证据保留。附件实际下载未通过，本样本为 `PARTIAL`。HVR 数据及历史保留供 UAT。
+
+### 1.2.12 HVR-02 签署原件与人工风险闭环
+
+- 在合同323（CT20261200328）测试副本的普通负责人 UI 中打开 `Performance Risks`，新增 `TEST ONLY — cargo ownership/operational-authority control simulation`。类别为 `Goods, Inventory or Operational Authority`，内部等级High，负责人9，目标日2026-12-31；事实和来源说明均声明其为合成流程夹具，不是实际货权/放货事件。通过 UI 执行 `Start Handling` 后 `Mark Resolved`，在处理说明中记录测试目的。
+- Odoo Shell ORM 只读复核风险34最终 `resolved`，responsible_user_id=9、resolved_by=9、resolved_at已写入，resolution_note保留 TEST ONLY 声明；合同323仍为 Draft。
+- 负责人打开 Signed Original 档案63详情，确认签署原件勾选框为只读、没有编辑按钮，版本历史列出独立 amendment64。通过UI试开 `Add New Version` 的空白版本记录后使用 `Discard all changes`，不保存、不覆盖原附件。ORM 复核原件63仍 `signed_original/version 1`；64为 `amendment/version 2`、previous_document_id=63。
+- 证据：[风险完成截图](evidence/cc09/HVR02_Test_Risk_Resolved_UI_20261224.png)、[合同附件与风险表](evidence/cc09/HVR02_Owner_Documents_and_Risk_20261224.png)、[原件详情](evidence/cc09/HVR02_Signed_Original_ReadOnly_Detail_20261224.png)。
+
+### 1.2.13 HVR-09 模拟保险样本及权限矩阵
+
+- 使用 CC-09 用例表给出的模拟值维护合同353/CT20261200361：World Depot B.V.、TEST对方、Insurance分类、保险期间2026-11-24至2027-11-24、EUR18,000年保费及EUR2,000,000责任限额；不添加表外条款、不使用真实签章。负责人通过普通 UI 登记后，将独立签署、有效、履约状态设置为 `Signed / Valid / In Progress`。合同主页上传两个明确标注TEST的Supporting Document PDF；显示OnlyOffice图标和原生下载控件。
+- 用户171通过临时额外预警接收关系获显式共享只读权限。内置浏览器显示合同与两个附件、没有Upload；对合成 Schedule PDF的Download产生浏览器 download event。ORM只读确认合同/文档读权限ALLOW、写权限AccessError。公司管理员170对合同/文档可读写；同公司无权172和跨公司无权173对记录读取AccessError。
+- 负责人从 UI 移除171并保存；ORM只读确认关系共享审计43/44保留且均有 revoked_at，当前提醒接收人和相关人均不含171；读者在浏览器重开已观察合同地址显示Access Error，ORM合同/文件档案读取均AccessError。
+- HVR-09生成一条系统expiry warning221，`Pending`、due=2027-11-24、advance_days=30。只读ORM核对 `initial_notified_at`、`advance_notified_at`、`due_notified_at`、`followup_notified_at`均为空，测试当日未提前投递。未创建人工履约风险、未调用AI Provider；AI05可用性检查仍未执行，遵守用户“不追加真实Provider调用轮次”的指示。
+- 测试文件：[模拟保险安排](evidence/cc09/HVR09_Test_Insurance_Schedule.pdf)，截图：[负责人](evidence/cc09/HVR09_Owner_Full_Sample_20261224.png)、[读者下载](evidence/cc09/HVR09_Shared_ReadOnly_Registered_20261224.png)、[撤权后拒绝](evidence/cc09/HVR09_Shared_Reader_Revoked_Browser_Denial_20261224.png)。
+
+### 1.2.14 HVR-05 SLA风险、未推断日期及工作台去重
+
+- HVR-05合同324的普通负责人 UI 中已存在一条 `CC-09 TEST — Personnel access validation (not a business risk)`；本轮按用例另建明确标记的 `TEST ONLY — HVR-05 SLA verification pending source review`，类别 `service_sla`、等级Medium、责任人9、目标日2026-12-31、状态Pending。描述说明未核实原文SLA/KPI，也不声称存在服务事故；将待确认项留给UAT。保存后使用 `Save manually` 完成合同表单持久化。
+- ORM只读核对签署日2024-10-30；`effective_date`、`original_start_date`、`original_end_date`、`current_start_date`、`main_end_date`、`renewal_notice_deadline`均为空；合同324 warning数为0。未从未读条款推导起止日期，未产生期限预警。
+- 在内置浏览器从合同模块默认工作台检查：Performance Risks卡计数2，对应两份不同合同。点击后 List View 两行分别为合同320及HVR-05合同324；HVR-05虽有两条风险仍只计一次。Overdue Items卡仍为0；SLA目标日事项列在Recent Items中，不混为逾期warning。截图：[SLA风险行](evidence/cc09/HVR05_SLA_Risk_Pending_UI_20261224.png)、[风险卡及Recent Items](evidence/cc09/HVR05_Workbench_Risk_Card_20261224.png)、[去重合同列表](evidence/cc09/HVR05_Workbench_Performance_Risk_List_20261224.png)。
+
 ### 1.3 本地 Docker 8070 与数据库状态
 
 - 按 `odoo-docker-dev` Skill 和 Docker Odoo Development Guide 核验：Docker context `desktop-linux`，Docker Desktop `running`；Compose Odoo 服务 `bee-smart-ipcc03-l2-odoo-1` 在 `127.0.0.1:8070` 运行。
@@ -124,12 +163,21 @@
 - 仅通过 Odoo Shell ORM 读取本地历史文档、AI Run、预警、导入批次和合同归档状态；无其他 ORM 写入。
 - 本地固定测试主数据未改变；CC-07 批次及行审计保留。
 - 本次附件菜单修复中，EE HVR 仅按已授权范围升级项目模块 `wd_contract` 并重启隔离的18069进程；未改 Odoo/网络配置或其他实例。独立 CE 验证库则按 CC-09 范围安装/升级了 `wd_contract`、补齐隔离 CE venv 的既有插件依赖，并通过 ORM 初始化固定主数据基线；未修改固定基线内容。
-- 10 个计划 HVR 样本尚未全部完成；合同负责人主页上的原生附件卡片、OnlyOffice 图标、下载和分类菜单已用真实浏览器验证。关联只读用户的浏览器附件权限、其他 AI Skill 最低限度可用性、CE 普通用户 smoke、Hosted CI、日志安全和真实业务用户 UAT 仍待执行。实际远程 PDF 预览按用户决定延期且不阻断 CC-09；不调整网络配置。
+- 10 个计划 HVR 样本尚未全部完成。HVR-02人工风险及签署原件版本链、HVR-09模拟合同及共享读取/撤权、模拟文件下载已取得实际 UI/ORM 证据；HVR-05 SLA测试风险及工作台合同去重已完成，日期事实仍未核实，非空PDF下载未确认。CE普通用户浏览器 smoke 已通过；CE最终版本升级/回归、其余 HVR、Hosted CI、日志安全和真实业务用户 UAT仍待执行。AI按用户要求不增加 Provider 调用轮次。实际远程PDF预览延期且不阻断CC-09；不调整网络配置。
 
 ## 3. 当前遗留与状态
 
-**CC-09 = `IN PROGRESS`（尚未关闭）**。远程部分真实 HVR 和独立 CE 安装/升级/71项回归已完成；十个样本、CE 普通用户浏览器 smoke、OnlyOffice/附件权限/日志安全等验收仍未完成。必须继续按冻结 CC-09 交付 ATR、IHR、HVR、CE 验证与 UAT 材料；任何必需项 `BLOCKED` 或 `INCOMPLETE` 时不得标记 PASS。真实业务用户 UAT 仍由业务用户执行和签署。
+**CC-09 = `IN PROGRESS`（尚未关闭）**。远程部分真实 HVR、HVR-02模拟风险/原件版本证据、HVR-05人工风险工作台去重及权限矩阵、HVR-09角色访问、HVR-10导入重试、独立CE清洁安装/最新版本升级/78项回归及普通用户浏览器 smoke 均有证据，CE门禁已PASS。HVR-05非空PDF下载及10个样本完整HVR、附件下载余项、日志安全、Hosted CI仍未全部完成。必须继续按冻结CC-09交付ATR、IHR、HVR、CE验证与UAT材料；任何必需项 `BLOCKED` 或 `INCOMPLETE` 时不得标记PASS。真实业务用户UAT仍由业务用户独立执行和签署。
+
+### 1.2.15 最新候选版本独立 CE 最终回归
+
+- 2026-12-24 在隔离 CE 数据库 `odoo18ce_cc09_ce_20261223` 上，将 `a505a76` release 置于专用测试进程 addons path 首位，执行 `-u wd_contract --test-enable --test-tags=/wd_contract --stop-after-init --workers=0 --max-cron-threads=0`。
+- Odoo 日志摘要：**78 post-tests，0 failed，0 error**；日志 `/home/ubuntu/cc09/logs/cc09-ce-final-a505a76.log`。数据库未重建，未直接访问 PostgreSQL。
+- 仅重启独立 CE HTTP 端口18070进程，使它与该模块升级使用同一 `a505a76` release。未改服务器配置，未触发 Cron。
+- 内置浏览器以临时普通负责人165从 Contracts 默认首页进入合同318（CT20261200323）的 List View 和 Form，九卡片合计 All Contracts=1、其余8卡=0；没有编辑记录。再用普通无合同业务组用户166请求相同合同记录地址，页面未呈现合同详情并显示访问提示。两账号在浏览器正常登出。
+- 截图：[CE工作台](evidence/cc09/CE_Owner_Workbench_a505a76_20261224.png)、[CE合同Form](evidence/cc09/CE_Owner_Contract_Form_a505a76_20261224.png)、[无权访问反馈](evidence/cc09/CE_NoAccess_Workbench_Denied_a505a76_20261224.png)。
+- 独立 CE 技术门禁满足清洁安装、最新代码升级、核心 suite 与普通用户浏览器 smoke；其结论为 `PASS`。CC-09整体仍因其他必需项目未完而保持 `IN PROGRESS`。
 
 ### 2026-12-24 合同主页附件界面整改
 
-已依据用户截图核对 ONLYOFFICE 插件源码：`onlyoffice_odoo` 扩展 Odoo `mail.AttachmentList`，为支持格式显示插件图标按钮；Odoo 原生卡片提供下载入口。合同主页按分类显示卡片，支持上传、改分类、下载及档案维护列表。2026-12-24 已部署 `1a62ca7` 并用普通负责人内置浏览器核验四分类卡片、图标/下载/可见 `⋮` 和 `Change Document Type` 菜单；截图见上文。签署原件不提供分类菜单。只核对 OnlyOffice 图标，不打开实际预览或改网络配置。关联只读用户的浏览器权限用例仍未完成；附件权限自动化证据保留，因此该子项部分完成、整体 CC-09 仍 `IN PROGRESS`。CC-04 既有 PDF 预览证据保留。
+已依据用户截图核对 ONLYOFFICE 插件源码：`onlyoffice_odoo` 扩展 Odoo `mail.AttachmentList`，为支持格式显示插件图标按钮；Odoo 原生卡片提供下载入口。合同主页按分类显示卡片，支持上传、改分类、下载及档案维护列表。2026-12-24 已部署 `1a62ca7` 并用普通负责人内置浏览器核验四分类卡片、图标/下载/可见 `⋮` 和 `Change Document Type` 菜单；截图见上文。签署原件不提供分类菜单。HVR-05 的只读关系授权、附件卡片可见及关系撤销后的合同/档案读取阻断已通过真实浏览器与 ORM 核验；读者下载操作没有可确认的浏览器下载完成事件，故下载功能仍待验证。只核对 OnlyOffice 图标，不打开实际预览或改网络配置。CC-04 既有 PDF 预览证据保留。
