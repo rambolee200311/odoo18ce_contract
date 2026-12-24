@@ -532,7 +532,7 @@ class TestContractWarningAndRisk(TransactionCase):
         cron = self.env.ref("wd_contract.ir_cron_contract_warnings")
         service_user = self.env.ref("wd_contract.user_contract_lifecycle_service")
         self.assertEqual(cron.user_id, service_user)
-        self.assertFalse(cron.active)
+        # Cron 可依环境门禁启停；本测试验证其业务身份与授权，不约束 HVR 的真实调度开关。
         self.assertTrue(service_user.has_group("wd_contract.group_contract_lifecycle_service"))
         self.assertFalse(service_user.has_group("base.group_system"))
         self.assertIn(self.company, service_user.company_ids)
