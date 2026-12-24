@@ -454,6 +454,12 @@ class WdContract(models.Model):
                 [("res_model", "=", self._name), ("res_id", "=", self.id)], limit=1
             )
         if not attachments:
+            # 正式档案文件存于 wd.contract.document.file_data，不挂在合同本身的 chatter 附件关系上。
+            # 该模型创建时已强制要求文件内容；只检查当前用户可读的档案记录，不读取文件字节或使用 sudo。
+            attachments = self.env["wd.contract.document"].search(
+                [("contract_id", "=", self.id)], limit=1
+            )
+        if not attachments:
             missing.append(self.env._("Contract attachment"))
         return missing
 

@@ -1,3 +1,4 @@
+import base64
 import re
 import uuid
 
@@ -432,6 +433,29 @@ class TestContractSecurity(TransactionCase):
                 lambda message: "source attachment is not applicable" in (message.body or "")
             )
         )
+
+    def test_formal_contract_document_satisfies_archive_attachment_check(self):
+        # 正式档案附件关联到 wd.contract.document，不能被误报为合同附件缺失。
+        contract = self._complete_contract()
+        self.assertIn("Contract attachment", contract._get_archive_completeness_missing())
+
+        self.env["wd.contract.document"].with_user(self.owner_a).with_context(
+            allowed_company_ids=self.owner_a.company_ids.ids
+        ).create(
+            {
+                "contract_id": contract.id,
+                "name": "Archive checklist fixture",
+                "document_type": "other",
+                "file_name": "archive-checklist.pdf",
+                "file_data": base64.b64encode(b"%PDF-1.7\nCC-09 archive checklist fixture"),
+            }
+        )
+
+        self.assertNotIn("Contract attachment", contract._get_archive_completeness_missing())
+        contract.register()
+        activity = contract._find_archive_completion_activities()
+        self.assertEqual(len(activity), 1)
+        self.assertNotIn("Contract attachment", activity.note)
 
     def test_owner_transfer_reassigns_open_activity_without_creating_share(self):
         # 转交原活动并保留历史；旧负责人不得因转移自动获得共享授权。
