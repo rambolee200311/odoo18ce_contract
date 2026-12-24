@@ -36,7 +36,8 @@
 
     &__folders {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        // 为最长的预置分类名留出空间，避免“Supporting Document”被截断。
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
         gap: 0.65rem;
         margin-bottom: 1rem;
     }
