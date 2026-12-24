@@ -117,6 +117,10 @@ class TestContractImportBatch(TransactionCase):
         row = batch.row_results["CSV:00000002"]
         self.assertEqual(row["status"], "failed")
         self.assertTrue(row.get("message"))
+        # 原生 Import 客户端使用 rows 范围渲染失败行；缺少它会在浏览器端崩溃。
+        self.assertEqual(result["messages"][0]["rows"], {"from": 0, "to": 0})
+        self.assertEqual(result["messages"][0]["record"], 0)
+        self.assertEqual(result["messages"][0]["priority"], "error")
         self.assertFalse(self.env["wd.contract"].with_user(self.owner).search(
             [("original_contract_number", "=", "CC07-SIGNATURE-MISSING")]
         ))

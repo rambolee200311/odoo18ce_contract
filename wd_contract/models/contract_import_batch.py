@@ -288,7 +288,17 @@ class WdContractImportBatch(models.Model):
         return {
             "ids": [row.get("contract_id") for row in attempted if row.get("contract_id") and row.get("status") == "succeeded" and row.get("last_action") != "skipped"],
             "messages": [
-                {"type": "error", "message": row.get("message"), "record": False}
+                {
+                    "type": "error",
+                    "priority": "error",
+                    "message": row.get("message"),
+                    # base_import 客户端按数据行索引显示失败；rows 是前端分组错误所需的完整范围。
+                    "record": int(row.get("source_row", 1)) - header_offset - 1,
+                    "rows": {
+                        "from": int(row.get("source_row", 1)) - header_offset - 1,
+                        "to": int(row.get("source_row", 1)) - header_offset - 1,
+                    },
+                }
                 for row in attempted if row.get("status") in ("failed", "duplicate")
             ],
             "nextrow": offset + processed,
