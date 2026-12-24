@@ -1516,8 +1516,16 @@ msgid "Files are organized by document type."
 msgstr "文件按文件类型归档。"
 
 #. module: wd_contract
-msgid "Upload to Folder"
-msgstr "上传到文件夹"
+msgid "Document type for upload"
+msgstr "上传文件类型"
+
+#. module: wd_contract
+msgid "Choose a document type…"
+msgstr "选择文件类型…"
+
+#. module: wd_contract
+msgid "Upload"
+msgstr "上传"
 
 #. module: wd_contract
 msgid "Open Archive"
@@ -1544,12 +1552,12 @@ msgid "Retry"
 msgstr "重试"
 
 #. module: wd_contract
-msgid "No files in this folder."
-msgstr "此文件夹中没有文件。"
+msgid "No contract files have been uploaded yet."
+msgstr "尚未上传合同文件。"
 
 #. module: wd_contract
-msgid "Files uploaded to the selected folder."
-msgstr "文件已上传到所选文件夹。"
+msgid "Files uploaded to the selected document type."
+msgstr "文件已上传到所选文件类型。"
 
 #. module: wd_contract
 msgid "The files could not be uploaded. Check your contract access and try again."

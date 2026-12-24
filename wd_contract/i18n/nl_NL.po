@@ -1516,8 +1516,16 @@ msgid "Files are organized by document type."
 msgstr "Bestanden zijn geordend op documenttype."
 
 #. module: wd_contract
-msgid "Upload to Folder"
-msgstr "Uploaden naar map"
+msgid "Document type for upload"
+msgstr "Documenttype voor upload"
+
+#. module: wd_contract
+msgid "Choose a document type…"
+msgstr "Kies een documenttype…"
+
+#. module: wd_contract
+msgid "Upload"
+msgstr "Uploaden"
 
 #. module: wd_contract
 msgid "Open Archive"
@@ -1544,12 +1552,12 @@ msgid "Retry"
 msgstr "Opnieuw proberen"
 
 #. module: wd_contract
-msgid "No files in this folder."
-msgstr "Geen bestanden in deze map."
+msgid "No contract files have been uploaded yet."
+msgstr "Er zijn nog geen contractbestanden geüpload."
 
 #. module: wd_contract
-msgid "Files uploaded to the selected folder."
-msgstr "Bestanden geüpload naar de geselecteerde map."
+msgid "Files uploaded to the selected document type."
+msgstr "Bestanden geüpload naar het geselecteerde documenttype."
 
 #. module: wd_contract
 msgid "The files could not be uploaded. Check your contract access and try again."

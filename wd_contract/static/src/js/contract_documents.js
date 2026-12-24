@@ -1,7 +1,7 @@
 /** @odoo-module **/
 
 import { AttachmentList } from "@mail/core/common/attachment_list";
-import { Component, onWillStart, onWillUpdateProps, useState } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
@@ -25,9 +25,10 @@ export class ContractDocumentGallery extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
+        this.fileInput = useRef("fileInput");
         this.state = useState({
             folders: [],
-            activeFolder: false,
+            selectedDocumentType: "",
             canUpload: false,
             canManage: false,
             loading: true,
@@ -58,11 +59,8 @@ export class ContractDocumentGallery extends Component {
             this.state.folders = payload.folders;
             this.state.canUpload = payload.can_upload;
             this.state.canManage = payload.can_manage;
-            if (!this.state.folders.some((folder) => folder.key === this.state.activeFolder)) {
-                this.state.activeFolder =
-                    this.state.folders.find((folder) => folder.count > 0)?.key ||
-                    this.state.folders[0]?.key ||
-                    false;
+            if (!this.state.folders.some((folder) => folder.key === this.state.selectedDocumentType)) {
+                this.state.selectedDocumentType = "";
             }
         } catch {
             this.state.folders = [];
@@ -74,18 +72,18 @@ export class ContractDocumentGallery extends Component {
         }
     }
 
-    get activeFolder() {
-        return this.state.folders.find((folder) => folder.key === this.state.activeFolder);
+    get visibleFolders() {
+        return this.state.folders.filter((folder) => folder.count > 0);
     }
 
-    selectFolder(key) {
-        this.state.activeFolder = key;
+    triggerFilePicker() {
+        this.fileInput.el?.click();
     }
 
     async onFilesSelected(event) {
         const files = Array.from(event.target.files || []);
         event.target.value = "";
-        if (!files.length || !this.activeFolder) {
+        if (!files.length || !this.state.selectedDocumentType) {
             return;
         }
         this.state.loading = true;
@@ -94,13 +92,13 @@ export class ContractDocumentGallery extends Component {
                 files.map(async (file) => ({
                     contract_id: this.props.record.resId,
                     name: file.name,
-                    document_type: this.activeFolder.key,
+                    document_type: this.state.selectedDocumentType,
                     file_name: file.name,
                     file_data: await this.readFile(file),
                 }))
             );
             await this.orm.create("wd.contract.document", values);
-            this.notification.add(_t("Files uploaded to the selected folder."), { type: "success" });
+            this.notification.add(_t("Files uploaded to the selected document type."), { type: "success" });
             await this.loadFolders();
         } catch {
             this.notification.add(_t("The files could not be uploaded. Check your contract access and try again."), {
